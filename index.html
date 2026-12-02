@@ -41,11 +41,11 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Diari Hujan Hulu & Hilir • 3 CCTV JPS Selangor</div>
+      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Sambungan Terus JPS (Auto 3 Min) • 3 CCTV</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-      Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
-      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren: <b style="color:#22c55e;">Selamat (24 Stesen)</b>
+      Semakan Langsung: <b id="masa-semak" style="color:#22c55e;">Menyambung...</b><br>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS (Live)</b> • Siren: <b style="color:#22c55e;">Selamat (24 Stesen)</b>
     </div>
   </div>
 
@@ -62,7 +62,7 @@
       <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.000m KEKAL</div>
     </div>
     <div id="main-prev" class="prev-note">Bacaan Sebelumnya: -</div>
-    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini Pelayan: -</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini Rasmi JPS: -</div>
     <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
     <div class="thresholds">
       <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>21.227m</b></div>
@@ -126,6 +126,79 @@
 </div>
 
 <script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxxC8fVqkEMtX4BwlSbI0ome3_iTEA7BUPWe7A3I2Fcmba0W6htia3i9Yv2ywC-oJLV/exec";
+let prevAras = null;
+let prevMasa = null;
+
+function paparkanAras(aras, masaJps, sebAras, sebMasa) {
+  let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
+  if (aras >= 23.7) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
+  else if (aras >= 23.2) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
+  else if (aras >= 22.7) { label = "WASPADA"; color = "#eab308"; bg = "#713f12"; pct = 65; }
+
+  document.getElementById("main-level").innerHTML = `${aras.toFixed(3)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
+  document.getElementById("main-level").style.color = color;
+  document.getElementById("main-badge").innerText = label;
+  document.getElementById("main-badge").style.background = bg;
+  document.getElementById("main-badge").style.border = `1px solid ${color}`;
+
+  const b = (sebAras !== null) ? (aras - sebAras) : 0;
+  const trEl = document.getElementById("main-trend");
+  if (b > 0.0005) {
+    trEl.innerText = `▲ +${b.toFixed(3)}m (Naik)`;
+    trEl.style.background = "#7f1d1d"; trEl.style.color = "#fecaca";
+  } else if (b < -0.0005) {
+    trEl.innerText = `▼ ${b.toFixed(3)}m (Surut)`;
+    trEl.style.background = "#14532d"; trEl.style.color = "#bbf7d0";
+  } else {
+    trEl.innerText = `▬ 0.000m (Kekal)`;
+    trEl.style.background = "#1e293b"; trEl.style.color = "#94a3b8";
+  }
+
+  const sVal = (sebAras !== null ? sebAras : aras).toFixed(3);
+  document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${sVal} m</b> (${sebMasa || '-'})`;
+  document.getElementById("main-time").innerHTML = `Kemaskini Rasmi JPS: <b>${masaJps}</b>`;
+  document.getElementById("main-bar").style.width = pct + "%";
+  document.getElementById("main-bar").style.background = color;
+}
+
+async function tarikSungaiLive() {
+  try {
+    const res = await fetch(GAS_URL + "?t=" + Date.now());
+    if (!res.ok) return;
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const rows = doc.querySelectorAll("tr");
+
+    for (const r of rows) {
+      const cells = Array.from(r.querySelectorAll("td")).map(td => td.innerText.trim());
+      if (cells.length >= 6 && (cells[1].includes("BGBK0034") || cells[2].toUpperCase().includes("SERI KUNDANG"))) {
+        const masaJps = cells[4];
+        const arasBaru = parseFloat(cells[5]);
+        if (!isNaN(arasBaru)) {
+          if (prevAras !== null && prevMasa !== masaJps) {
+            localStorage.setItem("trj_prev_aras", prevAras);
+            localStorage.setItem("trj_prev_masa", prevMasa);
+          }
+          const savedAras = parseFloat(localStorage.getItem("trj_prev_aras"));
+          const savedMasa = localStorage.getItem("trj_prev_masa");
+          const sA = !isNaN(savedAras) ? savedAras : arasBaru;
+          const sM = savedMasa || masaJps;
+
+          prevAras = arasBaru;
+          prevMasa = masaJps;
+          paparkanAras(arasBaru, masaJps, sA, sM);
+
+          const kini = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById("masa-semak").innerText = `Live (${kini})`;
+          document.getElementById("sumber-aktif").innerText = "JPS Selangor (Langsung)";
+        }
+        break;
+      }
+    }
+  } catch (e) {}
+}
+
 function muatCctv() {
   const ts = Math.floor(Date.now() / 1000);
   const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
@@ -148,41 +221,12 @@ async function muatData() {
     if (!res.ok) return;
     const data = await res.json();
 
-    document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
-    document.getElementById("sumber-aktif").innerText = data.sumber_aktif || "InfoBanjir JPS Selangor";
-
     const utama = data.water_level && data.water_level.kundang_f2;
-    if (utama) {
-      const aras = Number(utama.aras);
-      let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
-      if (aras >= 23.7) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
-      else if (aras >= 23.2) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
-      else if (aras >= 22.7) { label = "WASPADA"; color = "#eab308"; bg = "#713f12"; pct = 65; }
-
-      document.getElementById("main-level").innerHTML = `${aras.toFixed(3)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
-      document.getElementById("main-level").style.color = color;
-      document.getElementById("main-badge").innerText = label;
-      document.getElementById("main-badge").style.background = bg;
-      document.getElementById("main-badge").style.border = `1px solid ${color}`;
-
-      const b = Number(utama.beza || 0);
-      const trEl = document.getElementById("main-trend");
-      if (b > 0) {
-        trEl.innerText = `▲ +${b.toFixed(3)}m (Naik)`;
-        trEl.style.background = "#7f1d1d"; trEl.style.color = "#fecaca";
-      } else if (b < 0) {
-        trEl.innerText = `▼ ${b.toFixed(3)}m (Surut)`;
-        trEl.style.background = "#14532d"; trEl.style.color = "#bbf7d0";
-      } else {
-        trEl.innerText = `▬ 0.000m (Kekal)`;
-        trEl.style.background = "#1e293b"; trEl.style.color = "#94a3b8";
-      }
-
-      const seb = Number(utama.aras_sebelum || aras).toFixed(3);
-      document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
-      document.getElementById("main-time").innerHTML = `Kemaskini Pelayan: <b>${utama.masa_jps}</b>`;
-      document.getElementById("main-bar").style.width = pct + "%";
-      document.getElementById("main-bar").style.background = color;
+    if (utama && prevAras === null) {
+      prevAras = Number(utama.aras);
+      prevMasa = utama.masa_jps;
+      paparkanAras(Number(utama.aras), utama.masa_jps, Number(utama.aras_sebelum || utama.aras), utama.masa_sebelum);
+      document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
     }
 
     const rf = data.rainfall || {};
@@ -231,7 +275,9 @@ async function muatData() {
 
 muatCctv();
 muatData();
+tarikSungaiLive();
 setInterval(muatCctv, 180000);
+setInterval(tarikSungaiLive, 180000);
 setInterval(muatData, 60000);
 </script>
 </body>
