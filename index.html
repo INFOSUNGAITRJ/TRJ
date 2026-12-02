@@ -166,35 +166,27 @@ async function tarikSungaiLive() {
   try {
     const res = await fetch(GAS_URL + "?t=" + Date.now());
     if (!res.ok) return;
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const rows = doc.querySelectorAll("tr");
+    const d = await res.json();
+    if (d && d.ok && !isNaN(d.aras)) {
+      const arasBaru = parseFloat(d.aras);
+      const masaJps = d.masa_jps;
 
-    for (const r of rows) {
-      const cells = Array.from(r.querySelectorAll("td")).map(td => td.innerText.trim());
-      if (cells.length >= 6 && (cells[1].includes("BGBK0034") || cells[2].toUpperCase().includes("SERI KUNDANG"))) {
-        const masaJps = cells[4];
-        const arasBaru = parseFloat(cells[5]);
-        if (!isNaN(arasBaru)) {
-          if (prevAras !== null && prevMasa !== masaJps) {
-            localStorage.setItem("trj_prev_aras", prevAras);
-            localStorage.setItem("trj_prev_masa", prevMasa);
-          }
-          const savedAras = parseFloat(localStorage.getItem("trj_prev_aras"));
-          const savedMasa = localStorage.getItem("trj_prev_masa");
-          const sA = !isNaN(savedAras) ? savedAras : arasBaru;
-          const sM = savedMasa || masaJps;
-
-          prevAras = arasBaru;
-          prevMasa = masaJps;
-          paparkanAras(arasBaru, masaJps, sA, sM);
-
-          const kini = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          document.getElementById("masa-semak").innerText = `Live (${kini})`;
-          document.getElementById("sumber-aktif").innerText = "JPS Selangor (Langsung)";
-        }
-        break;
+      if (prevAras !== null && prevMasa !== masaJps) {
+        localStorage.setItem("trj_prev_aras", prevAras);
+        localStorage.setItem("trj_prev_masa", prevMasa);
       }
+      const savedAras = parseFloat(localStorage.getItem("trj_prev_aras"));
+      const savedMasa = localStorage.getItem("trj_prev_masa");
+      const sA = !isNaN(savedAras) ? savedAras : arasBaru;
+      const sM = savedMasa || masaJps;
+
+      prevAras = arasBaru;
+      prevMasa = masaJps;
+      paparkanAras(arasBaru, masaJps, sA, sM);
+
+      const kini = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById("masa-semak").innerText = `Live (${kini})`;
+      document.getElementById("sumber-aktif").innerText = "JPS Malaysia (Langsung)";
     }
   } catch (e) {}
 }
