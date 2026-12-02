@@ -31,7 +31,6 @@
     .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
     .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cam-fallback { padding: 14px; text-align: center; font-size: 12px; color: #94a3b8; display: none; flex-direction: column; align-items: center; gap: 8px; }
     .cam-time { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid #334155; }
     .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; display: inline-block; }
     .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
@@ -43,11 +42,11 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Tarikan Langsung JPS + Sandaran 24 Jam • 3 CCTV</div>
+      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Diari Hujan Hulu & Hilir • 3 CCTV JPS Selangor</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-      Semakan Skrin: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
-      Mod: <b id="sumber-aktif" style="color:#22c55e;">Langsung JPS Selangor</b> • Siren: <b id="status-siren" style="color:#22c55e;">Selamat (24 Stesen)</b>
+      Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren: <b id="status-siren" style="color:#22c55e;">Selamat (24 Stesen)</b>
     </div>
   </div>
 
@@ -100,11 +99,7 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya" onerror="this.style.display='none'; document.getElementById('fb-cam1').style.display='flex';">
-        <div id="fb-cam1" class="cam-fallback">
-          <span>Gagal memuatkan gambar kamera 232.</span>
-          <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Buka CCTV JPS Selangor ↗</a>
-        </div>
+        <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya">
         <span class="cam-time" id="time-cam1">JPS • Auto 3 Min</span>
       </div>
     </div>
@@ -115,11 +110,7 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang" onerror="this.style.display='none'; document.getElementById('fb-cam2').style.display='flex';">
-        <div id="fb-cam2" class="cam-fallback">
-          <span>Gagal memuatkan gambar kamera 3.</span>
-          <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
-        </div>
+        <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang">
         <span class="cam-time" id="time-cam2">JPS • Auto 3 Min</span>
       </div>
     </div>
@@ -130,11 +121,7 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang" onerror="this.style.display='none'; document.getElementById('fb-cam3').style.display='flex';">
-        <div id="fb-cam3" class="cam-fallback">
-          <span>Gagal memuatkan gambar kamera 230.</span>
-          <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
-        </div>
+        <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang">
         <span class="cam-time" id="time-cam3">JPS • Auto 3 Min</span>
       </div>
     </div>
@@ -142,9 +129,113 @@
 </div>
 
 <script>
-let cacheData = null;
-
 function muatCctv() {
   const ts = Math.floor(Date.now() / 1000);
   const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
-  const cams = [
+  const list = [
+    { img: "img-cam1", txt: "time-cam1", id: "232" },
+    { img: "img-cam2", txt: "time-cam2", id: "3" },
+    { img: "img-cam3", txt: "time-cam3", id: "230" }
+  ];
+  list.forEach(c => {
+    const el = document.getElementById(c.img);
+    const tx = document.getElementById(c.txt);
+    if (el) el.src = `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/${c.id}.jpg?ts=${ts}`;
+    if (tx) tx.innerText = `JPS Live • ${masa}`;
+  });
+}
+
+async function muatData() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now());
+    if (!res.ok) return;
+    const data = await res.json();
+
+    document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
+    document.getElementById("sumber-aktif").innerText = data.sumber_aktif || "InfoBanjir JPS Selangor";
+
+    const utama = data.water_level && data.water_level.kundang_f2;
+    if (utama) {
+      const aras = Number(utama.aras);
+      let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
+      if (aras >= 23.7) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
+      else if (aras >= 23.2) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
+      else if (aras >= 22.7) { label = "WASPADA"; color = "#eab308"; bg = "#713f12"; pct = 65; }
+
+      document.getElementById("main-level").innerHTML = `${aras.toFixed(3)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
+      document.getElementById("main-level").style.color = color;
+      document.getElementById("main-badge").innerText = label;
+      document.getElementById("main-badge").style.background = bg;
+      document.getElementById("main-badge").style.border = `1px solid ${color}`;
+
+      const b = Number(utama.beza || 0);
+      const trEl = document.getElementById("main-trend");
+      if (b > 0) {
+        trEl.innerText = `▲ +${b.toFixed(3)}m (Naik)`;
+        trEl.style.background = "#7f1d1d"; trEl.style.color = "#fecaca";
+      } else if (b < 0) {
+        trEl.innerText = `▼ ${b.toFixed(3)}m (Surut)`;
+        trEl.style.background = "#14532d"; trEl.style.color = "#bbf7d0";
+      } else {
+        trEl.innerText = `▬ 0.000m (Kekal)`;
+        trEl.style.background = "#1e293b"; trEl.style.color = "#94a3b8";
+      }
+
+      const seb = Number(utama.aras_sebelum || aras).toFixed(3);
+      document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
+      document.getElementById("main-time").innerHTML = `Kemaskini JPS: <b>${utama.masa_jps}</b>`;
+      document.getElementById("main-bar").style.width = pct + "%";
+      document.getElementById("main-bar").style.background = color;
+    }
+
+    const rf = data.rainfall || {};
+    const rfList = [rf.rf_desa_kundang, rf.rf_batu_arang, rf.rf_sri_kundang, rf.rf_setia_kuang].filter(Boolean);
+    if (rfList.length > 0) {
+      document.getElementById("rf-grid").innerHTML = rfList.map(r => {
+        const mm = Number(r.hujan_1jam || 0);
+        const aktif = mm > 0;
+        let rLabel = "TIADA HUJAN", rColor = "#22c55e", rBg = "#14532d";
+        if (mm > 60) { rLabel = "SANGAT LEBAT"; rColor = "#ef4444"; rBg = "#7f1d1d"; }
+        else if (mm > 30) { rLabel = "HUJAN LEBAT"; rColor = "#f97316"; rBg = "#7c2d12"; }
+        else if (mm > 10) { rLabel = "SEDERHANA"; rColor = "#eab308"; rBg = "#713f12"; }
+        else if (mm > 0) { rLabel = "RENYAI / AKTIF"; rColor = "#38bdf8"; rBg = "#0c4a6e"; }
+
+        const tamatTxt = aktif ? `<b style="color:#38bdf8;">Sedang Hujan</b>` : `<b>${r.tamat_teks && r.tamat_teks !== 'Sedang Hujan' ? r.tamat_teks : 'Tamat'}</b>`;
+        return `<div class="sub-card" style="${aktif ? 'border-color:#38bdf8;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:13px;">${r.nama}</b>
+            <span class="badge" style="background:${rBg}; border:1px solid ${rColor};">${rLabel}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:6px 0;">
+            <div><span style="font-size:24px; font-weight:900; color:${rColor};">${mm}</span> <span style="font-size:12px; color:#94a3b8;">mm (1 Jam)</span></div>
+            <div style="font-size:12px; color:#cbd5e1;">Harian: <b>${r.hujan_harian} mm</b></div>
+          </div>
+          <div class="rain-diary">
+            Mula Hujan: <b>${r.mula_teks || '-'}</b><br>
+            Tamat Hujan: ${tamatTxt} • Tempoh: <b>${r.tempoh || '-'}</b>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    const fc = data.ramalan_cuaca || [];
+    if (fc.length > 0) {
+      document.getElementById("forecast-grid").innerHTML = fc.map(f => {
+        const mmColor = f.mm >= 5 ? "#f97316" : (f.mm > 0 ? "#38bdf8" : "#22c55e");
+        return `<div class="f-box">
+          <div style="color:#94a3b8; font-weight:700;">${f.jam}</div>
+          <div style="font-size:16px; font-weight:900; color:${mmColor}; margin:3px 0;">${f.mm} mm</div>
+          <div style="font-size:11px; color:#cbd5e1;">Peluang: ${f.kebarangkalian}%</div>
+        </div>`;
+      }).join("");
+    }
+  } catch (e) {}
+}
+
+muatCctv();
+muatData();
+setInterval(muatCctv, 180000);
+setInterval(muatData, 60000);
+</script>
+</body>
+</html>
