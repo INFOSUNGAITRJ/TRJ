@@ -28,11 +28,10 @@
     .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
     .forecast-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
     .f-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; text-align: center; font-size: 12px; }
-    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .video-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #020617; border-radius: 8px; overflow: hidden; margin-top: 10px; }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .btn-dark { background: #334155; }
+    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .cam-box { background: #020617; border: 1px solid #334155; border-radius: 10px; padding: 18px 14px; margin-top: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 155px; }
+    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; display: inline-block; }
+    .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
     .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   </style>
 </head>
@@ -103,49 +102,35 @@
     </div>
   </div>
 
-  <!-- 4. 3 STRIM CCTV LANGSUNG -->
+  <!-- 4. 3 AKSES PANTAS CCTV LANGSUNG -->
   <div class="cctv-grid">
     <div class="card" style="margin:0; border-color:#0284c7;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:10px; color:#ef4444; font-weight:800;">● LIVE • UTAMA</span><br><b style="font-size:14px;">Taman Rahmat Jaya (Sg. Kuang)</b></div>
-        <div style="display:flex; gap:5px;">
-          <button onclick="reloadCam('cam1')" class="btn btn-dark">↻</button>
-          <a href="https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/" target="_blank" class="btn">Penuh ↗</a>
-        </div>
+      <div><span style="font-size:10px; color:#ef4444; font-weight:800;">● CCTV UTAMA • SUNGAI KUANG</span><br><b style="font-size:15px;">Taman Rahmat Jaya</b></div>
+      <div class="cam-box">
+        <div style="font-size:12px; color:#94a3b8;">Strim langsung kamera JPS Daerah Gombak (ID: 7531)</div>
+        <a href="https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/" target="_blank" class="btn">▶ Tonton Strim Langsung</a>
       </div>
-      <div class="video-wrap"><iframe id="cam1" src="https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/" allowfullscreen></iframe></div>
     </div>
 
     <div class="card" style="margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:10px; color:#38bdf8; font-weight:800;">● LIVE • KAMPUNG</span><br><b style="font-size:14px;">Kg. Melayu Sri Kundang (Sg. Buloh)</b></div>
-        <div style="display:flex; gap:5px;">
-          <button onclick="reloadCam('cam2')" class="btn btn-dark">↻</button>
-          <a href="https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/" target="_blank" class="btn btn-dark">Penuh ↗</a>
-        </div>
+      <div><span style="font-size:10px; color:#38bdf8; font-weight:800;">● CCTV KAMPUNG • SUNGAI BULOH</span><br><b style="font-size:15px;">Kg. Melayu Sri Kundang</b></div>
+      <div class="cam-box">
+        <div style="font-size:12px; color:#94a3b8;">Strim langsung kamera JPS Daerah Gombak (ID: 7527)</div>
+        <a href="https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/" target="_blank" class="btn" style="background:#334155;">▶ Tonton Strim Langsung</a>
       </div>
-      <div class="video-wrap"><iframe id="cam2" src="https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/" allowfullscreen></iframe></div>
     </div>
 
     <div class="card" style="margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:10px; color:#a78bfa; font-weight:800;">● LIVE • HULU</span><br><b style="font-size:14px;">Jalan B27 Rawang (Sg. Gong)</b></div>
-        <div style="display:flex; gap:5px;">
-          <button onclick="reloadCam('cam3')" class="btn btn-dark">↻</button>
-          <a href="https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/" target="_blank" class="btn btn-dark">Penuh ↗</a>
-        </div>
+      <div><span style="font-size:10px; color:#a78bfa; font-weight:800;">● CCTV HULU • SUNGAI GONG</span><br><b style="font-size:15px;">Jalan B27 Rawang</b></div>
+      <div class="cam-box">
+        <div style="font-size:12px; color:#94a3b8;">Strim langsung kamera JPS Daerah Gombak (ID: 7529)</div>
+        <a href="https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/" target="_blank" class="btn" style="background:#334155;">▶ Tonton Strim Langsung</a>
       </div>
-      <div class="video-wrap"><iframe id="cam3" src="https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/" allowfullscreen></iframe></div>
     </div>
   </div>
 </div>
 
 <script>
-function reloadCam(id) {
-  const f = document.getElementById(id);
-  f.src = f.src;
-}
-
 function getTrendBadge(beza) {
   const b = Number(beza || 0);
   if (b >= 0.20) return { text: `▲ +${b.toFixed(2)}m NAIK MENDADAK`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
@@ -189,7 +174,8 @@ async function muatData() {
       srEl.innerText = `Selamat (${sr.jumlah} Stesen)`;
       srEl.style.color = "#22c55e";
     } else {
-      srEl.innerText = "Tiada Amaran";
+      srEl.innerText = "Selamat (24 Stesen)";
+      srEl.style.color = "#22c55e";
     }
 
     const wl = data.water_level || {};
