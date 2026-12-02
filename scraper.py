@@ -15,7 +15,6 @@ if os.path.exists("data.json"):
     except Exception:
         pass
 
-# Buang rekod lama yang tersilap baca (> 50m)
 for k in list(data_lama.get("water_level", {}).keys()):
     if data_lama["water_level"][k].get("aras", 0) > 50:
         del data_lama["water_level"][k]
@@ -33,13 +32,20 @@ RF_TARGETS = [
     {"key": "rf_setia_kuang", "nama": "Kg. Setia Kuang", "keywords": ["SETIA KUANG"]}
 ]
 
+CAM_TARGETS = [
+    {"file": "cam1.jpg", "keywords": ["RAHMAT JAYA", "SG. KUANG", "SUNGAI KUANG", "KUANG"]},
+    {"file": "cam2.jpg", "keywords": ["SRI KUNDANG", "SERI KUNDANG", "SG. BULOH", "SUNGAI BULOH"]},
+    {"file": "cam3.jpg", "keywords": ["B27", "RAWANG", "SG. GONG", "SUNGAI GONG"]}
+]
+
 hasil = {
     "dikemaskini_pada": MASA_SEMAK,
     "sumber_aktif": "Public InfoBanjir JPS Malaysia",
     "water_level": data_lama.get("water_level", {}),
     "rainfall": data_lama.get("rainfall", {}),
     "siren": {"jumlah": 24, "aktif": []},
-    "ramalan_cuaca": data_lama.get("ramalan_cuaca", [])
+    "ramalan_cuaca": data_lama.get("ramalan_cuaca", []),
+    "cctv": data_lama.get("cctv", {})
 }
 
 def format_tempoh(mula_iso, tamat_iso):
@@ -139,7 +145,7 @@ with sync_playwright() as p:
     )
     page = context.new_page()
 
-    # 1. WATER LEVEL (Hanya ambil nombor perpuluhan selepas lajur tarikh/masa)
+    # 1. WATER LEVEL
     sumber_berjaya = False
     for url_pub in [
         "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm",
@@ -171,7 +177,6 @@ with sync_playwright() as p:
                                 jumpa_tarikh = True
                                 continue
                             if jumpa_tarikh:
-                                # Hanya ambil nombor yang mempunyai titik perpuluhan (contoh: 20.85)
                                 m = re.search(r"(\d+\.\d+)", c)
                                 if m:
                                     val = float(m.group(1))
@@ -190,7 +195,7 @@ with sync_playwright() as p:
         except Exception:
             continue
 
-    # 2. RAINFALL PUBLIC INFOBANJIR
+    # 2. RAINFALL
     for url_rf in [
         "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm",
         "https://publicinfobanjir.water.gov.my/hujan/?state=SEL&lang=bm"
@@ -237,9 +242,51 @@ with sync_playwright() as p:
         except Exception:
             continue
 
+    # 3. GAMBAR KAMERA CCTV RASMI DARI PUBLIC INFOBANJIR JPS
+    for url_cam in [
+        "https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm",
+        "https://publicinfobanjir.water.gov.my/kamera/?state=SEL&lang=bm"
+    ]:
+        try:
+            page.goto(url_cam, timeout=35000, wait_until="domcontentloaded")
+            page.wait_for_timeout(6000)
+            cards_data = page.evaluate("""() => {
+                const results = [];
+                document.querySelectorAll('img').forEach(img => {
+                    const src = img.src || '';
+                    if (!src || src.includes('logo') || src.includes('icon')) return;
+                    let parent = img.parentElement;
+                    let teks = '';
+                    for (let i = 0; i < 4 && parent; i++) {
+                        teks += ' ' + (parent.innerText || '');
+                        parent = parent.parentElement;
+                    }
+                    results.push({ src: src, teks: teks.toUpperCase() });
+                });
+                return results;
+            }""")
+            saved_count = 0
+            for cam in CAM_TARGETS:
+                for item in cards_data:
+                    if any(k in item["teks"] for k in cam["keywords"]):
+                        try:
+                            resp = context.request.get(item["src"], timeout=15000)
+                            if resp.ok and len(resp.body()) > 2000:
+                                with open(cam["file"], "wb") as f_img:
+                                    f_img.write(resp.body())
+                                hasil["cctv"][cam["file"]] = MASA_PENDEK
+                                saved_count += 1
+                                break
+                        except Exception:
+                            pass
+            if saved_count > 0:
+                break
+        except Exception:
+            continue
+
     browser.close()
 
-# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
+# 4. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
 try:
     om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
     r_om = requests.get(om_url, timeout=15)
