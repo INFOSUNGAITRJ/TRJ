@@ -100,7 +100,7 @@
     </div>
   </div>
 
-  <!-- 4. 3 CCTV RASMI JPS SELANGOR (DAERAH GOMBAK) -->
+  <!-- 4. 3 CCTV RASMI JPS SELANGOR (AUTO REFRESH SETIAP 4 MINIT) -->
   <div class="cctv-grid">
     <div class="card" style="margin:0; border-color:#0284c7;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -108,12 +108,12 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/cctv/Taman_Rahmat_Jaya.jpg" alt="CCTV Taman Rahmat Jaya" onerror="cubaAlternatif(this, ['https://infobanjirjps.selangor.gov.my/cctv/7531.jpg', 'cam1.jpg'], 'fb-cam1')">
+        <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya" onerror="this.style.display='none'; document.getElementById('fb-cam1').style.display='flex';">
         <div id="fb-cam1" class="cam-fallback">
-          <span>Klik butang di bawah untuk buka paparan rasmi JPS Selangor:</span>
+          <span>Gagal memuatkan gambar kamera 232.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time">JPS Selangor Live</span>
+        <span class="cam-time" id="time-cam1">JPS • Auto 4 Min</span>
       </div>
     </div>
 
@@ -123,12 +123,12 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/cctv/Kg_Melayu_Sri_Kundang.jpg" alt="CCTV Kg. Melayu Sri Kundang" onerror="cubaAlternatif(this, ['https://infobanjirjps.selangor.gov.my/cctv/7527.jpg', 'cam2.jpg'], 'fb-cam2')">
+        <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang" onerror="this.style.display='none'; document.getElementById('fb-cam2').style.display='flex';">
         <div id="fb-cam2" class="cam-fallback">
-          <span>Klik butang di bawah untuk buka paparan rasmi JPS Selangor:</span>
+          <span>Gagal memuatkan gambar kamera 3.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time">JPS Selangor Live</span>
+        <span class="cam-time" id="time-cam2">JPS • Auto 4 Min</span>
       </div>
     </div>
 
@@ -138,27 +138,37 @@
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-wrap">
-        <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/cctv/Jalan_B27_Rawang.jpg" alt="CCTV Jalan B27 Rawang" onerror="cubaAlternatif(this, ['https://infobanjirjps.selangor.gov.my/cctv/7529.jpg', 'cam3.jpg'], 'fb-cam3')">
+        <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang" onerror="this.style.display='none'; document.getElementById('fb-cam3').style.display='flex';">
         <div id="fb-cam3" class="cam-fallback">
-          <span>Klik butang di bawah untuk buka paparan rasmi JPS Selangor:</span>
+          <span>Gagal memuatkan gambar kamera 230.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time">JPS Selangor Live</span>
+        <span class="cam-time" id="time-cam3">JPS • Auto 4 Min</span>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-function cubaAlternatif(img, senaraiUrl, fbId) {
-  let idx = Number(img.dataset.idx || 0);
-  if (idx < senaraiUrl.length) {
-    img.dataset.idx = idx + 1;
-    img.src = senaraiUrl[idx] + "?t=" + Date.now();
-  } else {
-    img.style.display = "none";
-    document.getElementById(fbId).style.display = "flex";
-  }
+function muatCctv() {
+  const ts = Math.floor(Date.now() / 1000);
+  const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+  const cams = [
+    { id: "img-cam1", t: "time-cam1", fb: "fb-cam1", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg?ts=${ts}` },
+    { id: "img-cam2", t: "time-cam2", fb: "fb-cam2", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg?ts=${ts}` },
+    { id: "img-cam3", t: "time-cam3", fb: "fb-cam3", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg?ts=${ts}` }
+  ];
+  cams.forEach(c => {
+    const img = document.getElementById(c.id);
+    const fb = document.getElementById(c.fb);
+    const tEl = document.getElementById(c.t);
+    if (img) {
+      img.style.display = "block";
+      if (fb) fb.style.display = "none";
+      img.src = c.url;
+    }
+    if (tEl) tEl.innerText = `JPS Live • ${masa}`;
+  });
 }
 
 function getTrendBadge(beza) {
@@ -311,8 +321,10 @@ async function muatData() {
   } catch (e) {}
 }
 
+muatCctv();
 muatData();
-setInterval(muatData, 60000);
+setInterval(muatCctv, 240000); // Kemaskini gambar CCTV setiap 4 minit
+setInterval(muatData, 60000);   // Semak data sungai setiap 1 minit
 </script>
 </body>
 </html>
