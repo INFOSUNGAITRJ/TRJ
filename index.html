@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantau Banjir Komuniti Gombak & Kundang</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .title { font-size: 19px; font-weight: 800; color: #38bdf8; }
+    .subtitle { font-size: 12px; color: #94a3b8; }
+    .banner-early { background: #7c2d12; border: 1px solid #ea580c; color: #ffedd5; padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600; display: none; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .highlight-card { border: 2px solid #0284c7; }
+    .badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .trend-pill { padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+    .level-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 4px 0; }
+    .level-big { font-size: 42px; font-weight: 900; line-height: 1; }
+    .prev-note { font-size: 12px; color: #cbd5e1; background: #0f172a; padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 4px; border: 1px solid #334155; }
+    .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0; }
+    .bar-fill { height: 100%; transition: width 0.5s ease; }
+    .thresholds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 11px; }
+    .t-box { padding: 7px; border-radius: 8px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
+    .forecast-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .f-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; text-align: center; font-size: 12px; }
+    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .video-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #020617; border-radius: 8px; overflow: hidden; margin-top: 10px; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .btn-dark { background: #334155; }
+    .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
+      <div class="subtitle">Aras Sungai & Beza Bacaan • Diari Hujan Hulu & Hilir • Siren Gombak • 3 CCTV</div>
+    </div>
+    <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
+      Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">-</b> • Siren Gombak: <b id="status-siren" style="color:#22c55e;">-</b>
+    </div>
+  </div>
+
+  <!-- AMARAN AWAL -->
+  <div id="early-warning" class="banner-early"></div>
+
+  <!-- 1. STESEN UTAMA WATER LEVEL -->
+  <div class="card highlight-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA WATER LEVEL • KG. MELAYU SERI KUNDANG (ID: 3215400)</span>
+      <span id="main-badge" class="badge" style="background:#334155;">MEMUATKAN</span>
+    </div>
+    <div class="level-row">
+      <div class="level-big" id="main-level" style="color:#38bdf8;">--.-- <span style="font-size:16px; color:#94a3b8;">m</span></div>
+      <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.00m KEKAL</div>
+    </div>
+    <div id="main-prev" class="prev-note">Bacaan Sebelumnya: -</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini JPS: -</div>
+    <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
+    <div class="thresholds">
+      <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>20.6m</b></div>
+      <div class="t-box" style="background:#713f12; color:#fef08a;">Alert<br><b>22.7m</b></div>
+      <div class="t-box" style="background:#7c2d12; color:#fed7aa;">Warning<br><b>23.2m</b></div>
+      <div class="t-box" style="background:#7f1d1d; color:#fecaca;">Danger<br><b>23.7m</b></div>
+    </div>
+  </div>
+
+  <!-- 2. STESEN WATER LEVEL SEKITAR (GOMBAK) -->
+  <div class="card">
+    <div class="sec-title">
+      <span>WATER LEVEL SEKITAR LEMBANGAN KUNDANG & KUANG</span>
+      <a href="https://infobanjirjps.selangor.gov.my/water-level.php?d=8" target="_blank" class="btn btn-dark">Jadual Rasmi Water Level ↗</a>
+    </div>
+    <div class="grid-cards" id="wl-grid">
+      <div class="sub-card" style="color:#94a3b8; font-size:13px;">Menunggu data Water Level...</div>
+    </div>
+  </div>
+
+  <!-- 3. KATEGORI RAINFALL + DIARI WAKTU HUJAN -->
+  <div class="card">
+    <div class="sec-title">
+      <span>TABURAN HUJAN (RAINFALL) & DIARI MASA HUJAN</span>
+      <a href="https://infobanjirjps.selangor.gov.my/rainfall.php?d=8" target="_blank" class="btn btn-dark">Jadual Rasmi Rainfall ↗</a>
+    </div>
+    <div class="grid-cards" id="rf-grid">
+      <div class="sub-card" style="color:#94a3b8; font-size:13px;">Menunggu data Rainfall...</div>
+    </div>
+
+    <!-- RAMALAN HUJAN 3 JAM KE HADAPAN -->
+    <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
+      <div style="font-size:12px; font-weight:700; color:#94a3b8;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 3 JAM KE HADAPAN)</div>
+      <div class="forecast-strip" id="forecast-grid">
+        <div class="f-box" style="color:#94a3b8;">Memuatkan ramalan...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 3 STRIM CCTV LANGSUNG -->
+  <div class="cctv-grid">
+    <div class="card" style="margin:0; border-color:#0284c7;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#ef4444; font-weight:800;">● LIVE • UTAMA</span><br><b style="font-size:14px;">Taman Rahmat Jaya (Sg. Kuang)</b></div>
+        <div style="display:flex; gap:5px;">
+          <button onclick="reloadCam('cam1')" class="btn btn-dark">↻</button>
+          <a href="https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/" target="_blank" class="btn">Penuh ↗</a>
+        </div>
+      </div>
+      <div class="video-wrap"><iframe id="cam1" src="https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/" allowfullscreen></iframe></div>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#38bdf8; font-weight:800;">● LIVE • KAMPUNG</span><br><b style="font-size:14px;">Kg. Melayu Sri Kundang (Sg. Buloh)</b></div>
+        <div style="display:flex; gap:5px;">
+          <button onclick="reloadCam('cam2')" class="btn btn-dark">↻</button>
+          <a href="https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/" target="_blank" class="btn btn-dark">Penuh ↗</a>
+        </div>
+      </div>
+      <div class="video-wrap"><iframe id="cam2" src="https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/" allowfullscreen></iframe></div>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#a78bfa; font-weight:800;">● LIVE • HULU</span><br><b style="font-size:14px;">Jalan B27 Rawang (Sg. Gong)</b></div>
+        <div style="display:flex; gap:5px;">
+          <button onclick="reloadCam('cam3')" class="btn btn-dark">↻</button>
+          <a href="https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/" target="_blank" class="btn btn-dark">Penuh ↗</a>
+        </div>
+      </div>
+      <div class="video-wrap"><iframe id="cam3" src="https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function reloadCam(id) {
+  const f = document.getElementById(id);
+  f.src = f.src;
+}
+
+function getTrendBadge(beza) {
+  const b = Number(beza || 0);
+  if (b >= 0.20) return { text: `▲ +${b.toFixed(2)}m NAIK MENDADAK`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
+  if (b > 0) return { text: `▲ +${b.toFixed(2)}m (Naik)`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
+  if (b < 0) return { text: `▼ ${b.toFixed(2)}m (Surut)`, bg: "#14532d", color: "#bbf7d0", border: "#22c55e" };
+  return { text: `▬ 0.00m (Kekal)`, bg: "#1e293b", color: "#94a3b8", border: "#475569" };
+}
+
+function getWlStatus(aras, st) {
+  if (st.danger > 0) {
+    if (aras >= st.danger) return { label: "BAHAYA", color: "#dc2626", bg: "#7f1d1d", pct: 100 };
+    if (aras >= st.warning) return { label: "AMARAN", color: "#ea580c", bg: "#7c2d12", pct: 82 };
+    if (aras >= st.alert) return { label: "WASPADA", color: "#eab308", bg: "#713f12", pct: 65 };
+  }
+  return { label: "NORMAL", color: "#16a34a", bg: "#14532d", pct: 35 };
+}
+
+function getRfStatus(mm1h, sedangHujan) {
+  if (mm1h > 60) return { label: "SANGAT LEBAT", color: "#ef4444", bg: "#7f1d1d" };
+  if (mm1h > 30) return { label: "HUJAN LEBAT", color: "#f97316", bg: "#7c2d12" };
+  if (mm1h > 10) return { label: "SEDERHANA", color: "#eab308", bg: "#713f12" };
+  if (mm1h > 0 || sedangHujan) return { label: "RENYAI / AKTIF", color: "#38bdf8", bg: "#0c4a6e" };
+  return { label: "TIADA HUJAN", color: "#22c55e", bg: "#14532d" };
+}
+
+async function muatData() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now());
+    if (!res.ok) return;
+    const data = await res.json();
+
+    document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
+    document.getElementById("sumber-aktif").innerText = data.sumber_aktif || "-";
+
+    const sr = data.siren || { jumlah: 0, aktif: [] };
+    const srEl = document.getElementById("status-siren");
+    if (sr.aktif && sr.aktif.length > 0) {
+      srEl.innerText = `AKTIF (${sr.aktif.length} Stesen!)`;
+      srEl.style.color = "#ef4444";
+    } else if (sr.jumlah > 0) {
+      srEl.innerText = `Selamat (${sr.jumlah} Stesen)`;
+      srEl.style.color = "#22c55e";
+    } else {
+      srEl.innerText = "Tiada Amaran";
+    }
+
+    const wl = data.water_level || {};
+    const utama = wl.kundang;
+    if (utama) {
+      const info = getWlStatus(utama.aras, utama);
+      const tr = getTrendBadge(utama.beza);
+      document.getElementById("main-level").innerHTML = `${utama.aras.toFixed(2)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
+      document.getElementById("main-level").style.color = info.color;
+      document.getElementById("main-badge").innerText = info.label;
+      document.getElementById("main-badge").style.background = info.bg;
+      document.getElementById("main-badge").style.border = `1px solid ${info.color}`;
+
+      const trEl = document.getElementById("main-trend");
+      trEl.innerText = tr.text;
+      trEl.style.background = tr.bg;
+      trEl.style.color = tr.color;
+      trEl.style.border = `1px solid ${tr.border}`;
+
+      const seb = Number(utama.aras_sebelum || utama.aras).toFixed(2);
+      document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
+      document.getElementById("main-time").innerHTML = `Kemaskini JPS: <b>${utama.masa_jps}</b>`;
+      document.getElementById("main-bar").style.width = info.pct + "%";
+      document.getElementById("main-bar").style.background = info.color;
+    }
+
+    const wlGrid = document.getElementById("wl-grid");
+    const wlList = [wl.kundang, wl.desa_kundang, wl.setia_kuang].filter(Boolean);
+    if (wlList.length > 0) {
+      wlGrid.innerHTML = wlList.map(st => {
+        const info = getWlStatus(st.aras, st);
+        const tr = getTrendBadge(st.beza);
+        const seb = Number(st.aras_sebelum || st.aras).toFixed(2);
+        return `<div class="sub-card" style="${st.utama ? 'border-color:#0284c7;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:13px;">${st.nama}</b>
+            <span class="badge" style="background:${info.bg}; border:1px solid ${info.color};">${info.label}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0;">
+            <span style="font-size:25px; font-weight:900; color:${info.color};">${st.aras.toFixed(2)}m</span>
+            <span class="trend-pill" style="font-size:11px; padding:2px 8px; background:${tr.bg}; color:${tr.color}; border:1px solid ${tr.border};">${tr.text}</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1;">Dari bacaan lama: <b>${seb}m</b></div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:2px;">ID: ${st.id} • ${st.masa_jps}</div>
+        </div>`;
+      }).join("");
+    }
+
+    const rf = data.rainfall || {};
+    const rfList = [rf.rf_desa_kundang, rf.rf_batu_arang, rf.rf_sri_kundang, rf.rf_setia_kuang].filter(Boolean);
+    const rfGrid = document.getElementById("rf-grid");
+    let amaranList = [];
+
+    if (sr.aktif && sr.aktif.length > 0) {
+      amaranList.push(`SIREN AMARAN GOMBAK AKTIF: ${sr.aktif.join(", ")}`);
+    }
+
+    if (rfList.length > 0) {
+      rfGrid.innerHTML = rfList.map(r => {
+        const rInfo = getRfStatus(r.hujan_1jam, r.sedang_hujan);
+        if (r.hujan_1jam > 30) amaranList.push(`Hujan Lebat di ${r.nama} (${r.hujan_1jam}mm/jam)`);
+        const statusTamat = r.sedang_hujan
+          ? `<b style="color:#38bdf8;">Sedang Hujan</b>`
+          : `<b>${r.tamat_teks || '-'}</b>`;
+        return `<div class="sub-card" style="${r.sedang_hujan ? 'border-color:#38bdf8;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:13px;">${r.nama}</b>
+            <span class="badge" style="background:${rInfo.bg}; border:1px solid ${rInfo.color};">${rInfo.label}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:6px 0;">
+            <div><span style="font-size:24px; font-weight:900; color:${rInfo.color};">${r.hujan_1jam}</span> <span style="font-size:12px; color:#94a3b8;">mm (1 Jam)</span></div>
+            <div style="font-size:12px; color:#cbd5e1;">Harian: <b>${r.hujan_harian} mm</b></div>
+          </div>
+          <div class="rain-diary">
+            Mula Hujan: <b>${r.mula_teks || '-'}</b><br>
+            Tamat Hujan: ${statusTamat} • Tempoh: <b>${r.tempoh || '-'}</b>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    const fc = data.ramalan_cuaca || [];
+    const fcGrid = document.getElementById("forecast-grid");
+    if (fc.length > 0) {
+      fcGrid.innerHTML = fc.map(f => {
+        const mmColor = f.mm >= 5 ? "#f97316" : (f.mm > 0 ? "#38bdf8" : "#22c55e");
+        return `<div class="f-box">
+          <div style="color:#94a3b8; font-weight:700;">${f.jam}</div>
+          <div style="font-size:16px; font-weight:900; color:${mmColor}; margin:3px 0;">${f.mm} mm</div>
+          <div style="font-size:11px; color:#cbd5e1;">Peluang: ${f.kebarangkalian}%</div>
+        </div>`;
+      }).join("");
+    }
+
+    const ew = document.getElementById("early-warning");
+    if (amaranList.length > 0) {
+      ew.style.display = "block";
+      ew.innerHTML = `⚠️ AMARAN AWAL: ${amaranList.join(" • ")}`;
+    } else {
+      ew.style.display = "none";
+    }
+  } catch (e) {}
+}
+
+muatData();
+setInterval(muatData, 60000);
+</script>
+</body>
+</html>
