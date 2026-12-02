@@ -2,7 +2,7 @@ name: Auto Sedut Data JPS Selangor
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "JPS Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A
+          git add data.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Kemaskini data" && git push)
