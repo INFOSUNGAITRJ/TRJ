@@ -22,10 +22,10 @@ for k in list(data_lama.get("water_level", {}).keys()):
 WL_TARGETS = [
     {
         "key": "kundang_f2",
-        "id": "38K0036",
+        "id": "BGBK0036",
         "nama": "KG. MELAYU SERI KUNDANG (F2)",
         "utama": True,
-        "keywords": ["38K0036", "(F2)", "SERI KUNDANG (F2)", "SRI KUNDANG (F2)"]
+        "keywords": ["BGBK0036", "(F2)", "SERI KUNDANG (F2)", "SRI KUNDANG (F2)"]
     }
 ]
 
@@ -38,6 +38,7 @@ RF_TARGETS = [
 
 hasil = {
     "dikemaskini_pada": MASA_SEMAK,
+    "dikemaskini_iso": NOW.isoformat(),
     "sumber_aktif": "InfoBanjir JPS Selangor",
     "water_level": data_lama.get("water_level", {}),
     "rainfall": data_lama.get("rainfall", {}),
@@ -50,8 +51,8 @@ def format_tempoh(mula_iso, tamat_iso):
         t1 = datetime.fromisoformat(mula_iso)
         t2 = datetime.fromisoformat(tamat_iso)
         minit = int((t2 - t1).total_seconds() // 60)
-        if minit < 15:
-            return "< 15 minit"
+        if minit < 5:
+            return "< 5 minit"
         jam, baki = divmod(minit, 60)
         if jam > 0:
             return f"{jam} jam {baki} minit" if baki else f"{jam} jam"
@@ -59,15 +60,15 @@ def format_tempoh(mula_iso, tamat_iso):
     except Exception:
         return "-"
 
-def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.23, alert=22.7, warning=23.2, danger=23.7):
+def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger=23.7):
     if normal == 0.0:
-        normal, alert, warning, danger = 21.23, 22.7, 23.2, 23.7
+        normal, alert, warning, danger = 21.227, 22.7, 23.2, 23.7
 
     lama = data_lama.get("water_level", {}).get(t["key"], {})
     aras_lama = lama.get("aras", aras)
     if aras_lama > 50:
         aras_lama = aras
-    beza_semasa = round(aras - aras_lama, 2)
+    beza_semasa = round(aras - aras_lama, 3)
 
     if beza_semasa != 0:
         beza_papar = beza_semasa
@@ -80,25 +81,29 @@ def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.23, alert=22.7, warning=23
 
     hasil["water_level"][t["key"]] = {
         "key": t["key"],
-        "id": stesen_id,
+        "id": "BGBK0036",
         "nama": t["nama"],
         "utama": t["utama"],
-        "aras": aras,
-        "beza": beza_papar,
-        "aras_sebelum": rekod_sebelum,
+        "aras": round(aras, 3),
+        "beza": round(beza_papar, 3),
+        "aras_sebelum": round(rekod_sebelum, 3),
         "masa_sebelum": masa_sebelum,
         "masa_jps": masa_jps,
-        "normal": normal,
+        "normal": round(normal, 3),
         "alert": alert,
         "warning": warning,
         "danger": danger
     }
 
-def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
+def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps, sumber_satelit=False):
     lama_rf = data_lama.get("rainfall", {}).get(rf["key"], {})
     sedang_hujan_lama = lama_rf.get("sedang_hujan", False)
     harian_lama = lama_rf.get("hujan_harian", 0.0)
-    sedang_hujan = (hujan_1jam > 0) or (hujan_harian > harian_lama)
+
+    if sumber_satelit:
+        sedang_hujan = hujan_1jam > 0
+    else:
+        sedang_hujan = (hujan_1jam > 0) or (hujan_harian > harian_lama)
 
     mula_teks = lama_rf.get("mula_teks", "-")
     mula_iso = lama_rf.get("mula_iso", "")
@@ -118,14 +123,14 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
         tempoh = format_tempoh(mula_iso, NOW.isoformat())
     elif not sedang_hujan and sedang_hujan_lama:
         tamat_teks = MASA_PENDEK
-        tempoh = format_tempoh(mula_iso, NOW.isoformat())
+        tempoh = format_tempoh(mula_iso, NOW.isoformat()) if mula_iso else "-"
 
     hasil["rainfall"][rf["key"]] = {
         "key": rf["key"],
         "id": stesen_id,
         "nama": rf["nama"],
-        "hujan_1jam": hujan_1jam,
-        "hujan_harian": hujan_harian,
+        "hujan_1jam": round(hujan_1jam, 1),
+        "hujan_harian": round(hujan_harian, 1),
         "masa_jps": masa_jps,
         "sedang_hujan": sedang_hujan,
         "mula_teks": mula_teks,
@@ -164,12 +169,9 @@ with sync_playwright() as p:
                 for t in WL_TARGETS:
                     if any(k in teks for k in t["keywords"]):
                         masa_jps = "-"
-                        stesen_id = t["id"]
                         jumpa_tarikh = False
                         angka_selepas_tarikh = []
                         for c in cols:
-                            if re.match(r"^[A-Z0-9]{7}$", c.strip()) and c.strip() != "KUNDANG":
-                                stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
                                 jumpa_tarikh = True
@@ -184,17 +186,18 @@ with sync_playwright() as p:
                             sumber_berjaya = True
                             hasil["sumber_aktif"] = nama_sumber
                             aras = angka_selepas_tarikh[0]
-                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 21.23
+                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 21.227
                             al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 22.7
                             wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 23.2
                             da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 23.7
-                            simpan_wl(t, stesen_id, aras, masa_jps, n, al, wa, da)
+                            simpan_wl(t, "BGBK0036", aras, masa_jps, n, al, wa, da)
             if sumber_berjaya:
                 break
         except Exception:
             continue
 
     # 2. RAINFALL (INFOBANJIR JPS SELANGOR + SANDARAN)
+    jumpa_rf = False
     for url_rf in [
         "https://infobanjirjps.selangor.gov.my/rainfall-data.html?districtId=8&lang=en",
         "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm"
@@ -207,7 +210,6 @@ with sync_playwright() as p:
                     Array.from(tr.querySelectorAll('td, th')).map(td => td.innerText.trim())
                 );
             }""")
-            jumpa_rf = False
             for cols in rows:
                 teks = " ".join(cols).upper()
                 if len(cols) < 5:
@@ -219,7 +221,7 @@ with sync_playwright() as p:
                         jumpa_tarikh = False
                         angka_hujan = []
                         for c in cols:
-                            if re.match(r"^[A-Z0-9]{7}$", c.strip()):
+                            if re.match(r"^[A-Z0-9]{7,9}$", c.strip()):
                                 stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
@@ -235,7 +237,7 @@ with sync_playwright() as p:
                             jumpa_rf = True
                             h1 = angka_hujan[-2] if len(angka_hujan) >= 2 else angka_hujan[-1]
                             hd = angka_hujan[-1]
-                            simpan_rf(rf, stesen_id, h1, hd, masa_jps)
+                            simpan_rf(rf, stesen_id, h1, hd, masa_jps, sumber_satelit=False)
             if jumpa_rf:
                 break
         except Exception:
@@ -264,10 +266,10 @@ try:
                 })
         hasil["ramalan_cuaca"] = slot
 
-        if not hasil["rainfall"]:
+        if not jumpa_rf:
             cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
             for rf in RF_TARGETS:
-                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK)
+                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK, sumber_satelit=True)
 except Exception:
     pass
 
