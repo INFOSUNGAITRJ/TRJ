@@ -16,13 +16,17 @@ if os.path.exists("data.json"):
         pass
 
 for k in list(data_lama.get("water_level", {}).keys()):
-    if data_lama["water_level"][k].get("aras", 0) > 50:
+    if data_lama["water_level"][k].get("aras", 0) > 50 or k != "kundang_f2":
         del data_lama["water_level"][k]
 
 WL_TARGETS = [
-    {"key": "kundang", "id": "3215400", "nama": "KG. MELAYU SERI KUNDANG", "utama": True, "keywords": ["3215400", "SERI KUNDANG", "SRI KUNDANG"]},
-    {"key": "desa_kundang", "id": "GMB-TDK", "nama": "TAMAN DESA KUNDANG", "utama": False, "keywords": ["DESA KUNDANG"]},
-    {"key": "setia_kuang", "id": "GMB-KSK", "nama": "KG. SETIA KUANG", "utama": False, "keywords": ["SETIA KUANG"]}
+    {
+        "key": "kundang_f2",
+        "id": "38K0036",
+        "nama": "KG. MELAYU SERI KUNDANG (F2)",
+        "utama": True,
+        "keywords": ["38K0036", "(F2)", "SERI KUNDANG (F2)", "SRI KUNDANG (F2)"]
+    }
 ]
 
 RF_TARGETS = [
@@ -32,20 +36,13 @@ RF_TARGETS = [
     {"key": "rf_setia_kuang", "nama": "Kg. Setia Kuang", "keywords": ["SETIA KUANG"]}
 ]
 
-CAM_STREAMS = [
-    {"file": "cam1.jpg", "url": "https://player.webcamera24.com/camera/malaysia/7531-taman-rahmat-jaya-sungai-kuang/stream/"},
-    {"file": "cam2.jpg", "url": "https://player.webcamera24.com/camera/malaysia/7527-kg-melayu-sri-kundang-sg-buloh/stream/"},
-    {"file": "cam3.jpg", "url": "https://player.webcamera24.com/camera/malaysia/7529-jalan-b-rawang-sungai-gong/stream/"}
-]
-
 hasil = {
     "dikemaskini_pada": MASA_SEMAK,
-    "sumber_aktif": "Public InfoBanjir JPS Malaysia",
+    "sumber_aktif": "InfoBanjir JPS Selangor",
     "water_level": data_lama.get("water_level", {}),
     "rainfall": data_lama.get("rainfall", {}),
     "siren": {"jumlah": 24, "aktif": []},
-    "ramalan_cuaca": data_lama.get("ramalan_cuaca", []),
-    "cctv": data_lama.get("cctv", {})
+    "ramalan_cuaca": data_lama.get("ramalan_cuaca", [])
 }
 
 def format_tempoh(mula_iso, tamat_iso):
@@ -62,9 +59,9 @@ def format_tempoh(mula_iso, tamat_iso):
     except Exception:
         return "-"
 
-def simpan_wl(t, stesen_id, aras, masa_jps, normal=0.0, alert=0.0, warning=0.0, danger=0.0):
-    if normal == 0.0 and t["key"] == "kundang":
-        normal, alert, warning, danger = 20.6, 22.7, 23.2, 23.7
+def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.23, alert=22.7, warning=23.2, danger=23.7):
+    if normal == 0.0:
+        normal, alert, warning, danger = 21.23, 22.7, 23.2, 23.7
 
     lama = data_lama.get("water_level", {}).get(t["key"], {})
     aras_lama = lama.get("aras", aras)
@@ -140,20 +137,20 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     context = browser.new_context(
-        viewport={"width": 1280, "height": 720},
         ignore_https_errors=True,
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     )
     page = context.new_page()
 
-    # 1. WATER LEVEL
+    # 1. WATER LEVEL (INFOBANJIR JPS SELANGOR + SANDARAN)
     sumber_berjaya = False
-    for url_pub in [
-        "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/aras-air/?state=SEL&lang=bm"
-    ]:
+    sumber_list = [
+        ("InfoBanjir JPS Selangor", "https://infobanjirjps.selangor.gov.my/water-level-data.html?districtId=8&lang=en"),
+        ("InfoBanjir JPS Selangor (Sandaran)", "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm")
+    ]
+    for nama_sumber, url_wl in sumber_list:
         try:
-            page.goto(url_pub, timeout=35000, wait_until="domcontentloaded")
+            page.goto(url_wl, timeout=35000, wait_until="domcontentloaded")
             page.wait_for_timeout(6000)
             rows = page.evaluate("""() => {
                 return Array.from(document.querySelectorAll('tr')).map(tr =>
@@ -171,7 +168,7 @@ with sync_playwright() as p:
                         jumpa_tarikh = False
                         angka_selepas_tarikh = []
                         for c in cols:
-                            if re.match(r"^\d{7}$", c.strip()):
+                            if re.match(r"^[A-Z0-9]{7}$", c.strip()) and c.strip() != "KUNDANG":
                                 stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
@@ -185,21 +182,22 @@ with sync_playwright() as p:
                                         angka_selepas_tarikh.append(val)
                         if len(angka_selepas_tarikh) >= 1:
                             sumber_berjaya = True
+                            hasil["sumber_aktif"] = nama_sumber
                             aras = angka_selepas_tarikh[0]
-                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 0.0
+                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 21.23
+                            al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 22.7
+                            wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 23.2
+                            da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 23.7
                             simpan_wl(t, stesen_id, aras, masa_jps, n, al, wa, da)
             if sumber_berjaya:
                 break
         except Exception:
             continue
 
-    # 2. RAINFALL
+    # 2. RAINFALL (INFOBANJIR JPS SELANGOR + SANDARAN)
     for url_rf in [
-        "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/hujan/?state=SEL&lang=bm"
+        "https://infobanjirjps.selangor.gov.my/rainfall-data.html?districtId=8&lang=en",
+        "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm"
     ]:
         try:
             page.goto(url_rf, timeout=35000, wait_until="domcontentloaded")
@@ -221,7 +219,7 @@ with sync_playwright() as p:
                         jumpa_tarikh = False
                         angka_hujan = []
                         for c in cols:
-                            if re.match(r"^\d{7}$", c.strip()):
+                            if re.match(r"^[A-Z0-9]{7}$", c.strip()):
                                 stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
@@ -243,19 +241,9 @@ with sync_playwright() as p:
         except Exception:
             continue
 
-    # 3. TANGKAP SKRIN LANGSUNG DARI 3 STRIM CCTV SUNGAI
-    for cam in CAM_STREAMS:
-        try:
-            page.goto(cam["url"], timeout=30000, wait_until="domcontentloaded")
-            page.wait_for_timeout(8000)
-            page.screenshot(path=cam["file"], type="jpeg", quality=80)
-            hasil["cctv"][cam["file"]] = MASA_PENDEK
-        except Exception:
-            pass
-
     browser.close()
 
-# 4. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
+# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
 try:
     om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
     r_om = requests.get(om_url, timeout=15)
@@ -277,7 +265,6 @@ try:
         hasil["ramalan_cuaca"] = slot
 
         if not hasil["rainfall"]:
-            hasil["sumber_aktif"] = "Public InfoBanjir + Open-Meteo Live"
             cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
             for rf in RF_TARGETS:
                 simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK)
