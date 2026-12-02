@@ -20,8 +20,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Pasang pustaka penyedut
-        run: pip install requests beautifulsoup4 urllib3
+      - name: Pasang Playwright & Chromium
+        run: |
+          pip install requests playwright
+          playwright install chromium
 
       - name: Jalankan scraper JPS
         run: python scraper.py
