@@ -15,17 +15,23 @@ if os.path.exists("data.json"):
     except Exception:
         pass
 
+# Bersihkan rekod lama jika tersimpan nilai palsu luar julat 18m - 30m
 for k in list(data_lama.get("water_level", {}).keys()):
-    if data_lama["water_level"][k].get("aras", 0) > 50 or k != "kundang_f2":
+    st = data_lama["water_level"][k]
+    if k != "kundang_f2" or not (18.0 <= st.get("aras", 0) <= 30.0):
         del data_lama["water_level"][k]
+    else:
+        if not (18.0 <= st.get("aras_sebelum", 0) <= 30.0):
+            st["aras_sebelum"] = st["aras"]
+            st["beza"] = 0.0
 
 WL_TARGETS = [
     {
         "key": "kundang_f2",
-        "id": "BGBK0036",
+        "id": "BGBK0034",
         "nama": "KG. MELAYU SERI KUNDANG (F2)",
         "utama": True,
-        "keywords": ["BGBK0036", "(F2)", "SERI KUNDANG (F2)", "SRI KUNDANG (F2)"]
+        "keywords": ["BGBK0034", "(F2)", "SERI KUNDANG (F2)", "SRI KUNDANG (F2)"]
     }
 ]
 
@@ -60,13 +66,15 @@ def format_tempoh(mula_iso, tamat_iso):
     except Exception:
         return "-"
 
-def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger=23.7):
-    if normal == 0.0:
+def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger=23.7):
+    if not (18.0 <= aras <= 30.0):
+        return
+    if not (18.0 <= normal <= 30.0):
         normal, alert, warning, danger = 21.227, 22.7, 23.2, 23.7
 
     lama = data_lama.get("water_level", {}).get(t["key"], {})
     aras_lama = lama.get("aras", aras)
-    if aras_lama > 50:
+    if not (18.0 <= aras_lama <= 30.0):
         aras_lama = aras
     beza_semasa = round(aras - aras_lama, 3)
 
@@ -81,7 +89,7 @@ def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.227, alert=22.7, warning=2
 
     hasil["water_level"][t["key"]] = {
         "key": t["key"],
-        "id": "BGBK0036",
+        "id": "BGBK0034",
         "nama": t["nama"],
         "utama": t["utama"],
         "aras": round(aras, 3),
@@ -95,15 +103,10 @@ def simpan_wl(t, stesen_id, aras, masa_jps, normal=21.227, alert=22.7, warning=2
         "danger": danger
     }
 
-def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps, sumber_satelit=False):
+def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
     lama_rf = data_lama.get("rainfall", {}).get(rf["key"], {})
     sedang_hujan_lama = lama_rf.get("sedang_hujan", False)
-    harian_lama = lama_rf.get("hujan_harian", 0.0)
-
-    if sumber_satelit:
-        sedang_hujan = hujan_1jam > 0
-    else:
-        sedang_hujan = (hujan_1jam > 0) or (hujan_harian > harian_lama)
+    sedang_hujan = hujan_1jam > 0
 
     mula_teks = lama_rf.get("mula_teks", "-")
     mula_iso = lama_rf.get("mula_iso", "")
@@ -180,7 +183,7 @@ with sync_playwright() as p:
                                 m = re.search(r"(\d+\.\d+)", c)
                                 if m:
                                     val = float(m.group(1))
-                                    if 1.0 <= val <= 45.0:
+                                    if 18.0 <= val <= 30.0:
                                         angka_selepas_tarikh.append(val)
                         if len(angka_selepas_tarikh) >= 1:
                             sumber_berjaya = True
@@ -190,7 +193,7 @@ with sync_playwright() as p:
                             al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 22.7
                             wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 23.2
                             da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 23.7
-                            simpan_wl(t, "BGBK0036", aras, masa_jps, n, al, wa, da)
+                            simpan_wl(t, aras, masa_jps, n, al, wa, da)
             if sumber_berjaya:
                 break
         except Exception:
@@ -237,7 +240,7 @@ with sync_playwright() as p:
                             jumpa_rf = True
                             h1 = angka_hujan[-2] if len(angka_hujan) >= 2 else angka_hujan[-1]
                             hd = angka_hujan[-1]
-                            simpan_rf(rf, stesen_id, h1, hd, masa_jps, sumber_satelit=False)
+                            simpan_rf(rf, stesen_id, h1, hd, masa_jps)
             if jumpa_rf:
                 break
         except Exception:
@@ -269,7 +272,7 @@ try:
         if not jumpa_rf:
             cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
             for rf in RF_TARGETS:
-                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK, sumber_satelit=True)
+                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK)
 except Exception:
     pass
 
