@@ -1,319 +1,314 @@
-import json, os, re, requests
-from datetime import datetime, timezone, timedelta
-from playwright.sync_api import sync_playwright
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantau Banjir Komuniti Gombak & Kundang</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .title { font-size: 19px; font-weight: 800; color: #38bdf8; }
+    .subtitle { font-size: 12px; color: #94a3b8; }
+    .banner-early { background: #7c2d12; border: 1px solid #ea580c; color: #ffedd5; padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600; display: none; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .highlight-card { border: 2px solid #0284c7; }
+    .badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .trend-pill { padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+    .level-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 4px 0; }
+    .level-big { font-size: 42px; font-weight: 900; line-height: 1; }
+    .prev-note { font-size: 12px; color: #cbd5e1; background: #0f172a; padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 4px; border: 1px solid #334155; }
+    .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0; }
+    .bar-fill { height: 100%; transition: width 0.5s ease; }
+    .thresholds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 11px; }
+    .t-box { padding: 7px; border-radius: 8px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
+    .forecast-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .f-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; text-align: center; font-size: 12px; }
+    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
+    .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-fallback { padding: 14px; text-align: center; font-size: 12px; color: #94a3b8; display: none; flex-direction: column; align-items: center; gap: 8px; }
+    .cam-time { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid #334155; }
+    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
+    .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
+      <div class="subtitle">Aras Sungai & Beza Bacaan • Diari Hujan Hulu & Hilir • Siren Gombak • 3 CCTV</div>
+    </div>
+    <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
+      Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">-</b> • Siren Gombak: <b id="status-siren" style="color:#22c55e;">-</b>
+    </div>
+  </div>
 
-TZ_MY = timezone(timedelta(hours=8))
-NOW = datetime.now(TZ_MY)
-MASA_SEMAK = NOW.strftime("%d/%m/%Y %H:%M:%S")
-MASA_PENDEK = NOW.strftime("%d/%m %I:%M %p")
+  <div id="early-warning" class="banner-early"></div>
 
-data_lama = {"water_level": {}, "rainfall": {}, "siren": {"jumlah": 24, "aktif": []}}
-if os.path.exists("data.json"):
-    try:
-        with open("data.json", "r", encoding="utf-8") as f:
-            data_lama = json.load(f)
-    except Exception:
-        pass
+  <div class="card highlight-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA WATER LEVEL • KG. MELAYU SERI KUNDANG (ID: 3215400)</span>
+      <span id="main-badge" class="badge" style="background:#334155;">MEMUATKAN</span>
+    </div>
+    <div class="level-row">
+      <div class="level-big" id="main-level" style="color:#38bdf8;">--.-- <span style="font-size:16px; color:#94a3b8;">m</span></div>
+      <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.00m KEKAL</div>
+    </div>
+    <div id="main-prev" class="prev-note">Bacaan Sebelumnya: -</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini JPS: -</div>
+    <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
+    <div class="thresholds">
+      <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>20.6m</b></div>
+      <div class="t-box" style="background:#713f12; color:#fef08a;">Alert<br><b>22.7m</b></div>
+      <div class="t-box" style="background:#7c2d12; color:#fed7aa;">Warning<br><b>23.2m</b></div>
+      <div class="t-box" style="background:#7f1d1d; color:#fecaca;">Danger<br><b>23.7m</b></div>
+    </div>
+  </div>
 
-for k in list(data_lama.get("water_level", {}).keys()):
-    if data_lama["water_level"][k].get("aras", 0) > 50:
-        del data_lama["water_level"][k]
+  <div class="card">
+    <div class="sec-title">
+      <span>WATER LEVEL SEKITAR LEMBANGAN KUNDANG & KUANG</span>
+      <a href="https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Jadual Rasmi Water Level ↗</a>
+    </div>
+    <div class="grid-cards" id="wl-grid">
+      <div class="sub-card" style="color:#94a3b8; font-size:13px;">Menunggu data Water Level...</div>
+    </div>
+  </div>
 
-WL_TARGETS = [
-    {"key": "kundang", "id": "3215400", "nama": "KG. MELAYU SERI KUNDANG", "utama": True, "keywords": ["3215400", "SERI KUNDANG", "SRI KUNDANG"]},
-    {"key": "desa_kundang", "id": "GMB-TDK", "nama": "TAMAN DESA KUNDANG", "utama": False, "keywords": ["DESA KUNDANG"]},
-    {"key": "setia_kuang", "id": "GMB-KSK", "nama": "KG. SETIA KUANG", "utama": False, "keywords": ["SETIA KUANG"]}
-]
+  <div class="card">
+    <div class="sec-title">
+      <span>TABURAN HUJAN (RAINFALL) & DIARI MASA HUJAN</span>
+      <a href="https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Jadual Rasmi Rainfall ↗</a>
+    </div>
+    <div class="grid-cards" id="rf-grid">
+      <div class="sub-card" style="color:#94a3b8; font-size:13px;">Menunggu data Rainfall...</div>
+    </div>
 
-RF_TARGETS = [
-    {"key": "rf_desa_kundang", "nama": "Taman Desa Kundang", "keywords": ["DESA KUNDANG"]},
-    {"key": "rf_batu_arang", "nama": "Batu Arang", "keywords": ["BATU ARANG"]},
-    {"key": "rf_sri_kundang", "nama": "Kg. Melayu Sri Kundang", "keywords": ["SERI KUNDANG", "SRI KUNDANG"]},
-    {"key": "rf_setia_kuang", "nama": "Kg. Setia Kuang", "keywords": ["SETIA KUANG"]}
-]
+    <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
+      <div style="font-size:12px; font-weight:700; color:#94a3b8;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 3 JAM KE HADAPAN)</div>
+      <div class="forecast-strip" id="forecast-grid">
+        <div class="f-box" style="color:#94a3b8;">Memuatkan ramalan...</div>
+      </div>
+    </div>
+  </div>
 
-CAM_TARGETS = [
-    {"file": "cam1.jpg", "keywords": ["RAHMAT JAYA", "SG. KUANG", "SUNGAI KUANG", "KUANG"]},
-    {"file": "cam2.jpg", "keywords": ["SRI KUNDANG", "SERI KUNDANG", "SG. BULOH", "SUNGAI BULOH"]},
-    {"file": "cam3.jpg", "keywords": ["B27", "RAWANG", "SG. GONG", "SUNGAI GONG"]}
-]
+  <div class="cctv-grid">
+    <div class="card" style="margin:0; border-color:#0284c7;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#ef4444; font-weight:800;">● CCTV UTAMA • SUNGAI KUANG</span><br><b style="font-size:14px;">Taman Rahmat Jaya</b></div>
+        <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn">Portal JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam1" src="cam1.jpg" alt="CCTV Taman Rahmat Jaya" onerror="this.style.display='none'; document.getElementById('fb-cam1').style.display='flex';">
+        <div id="fb-cam1" class="cam-fallback">
+          <span>Menunggu gambar kamera dari Public InfoBanjir...</span>
+          <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Buka Kamera Rasmi ↗</a>
+        </div>
+        <span class="cam-time" id="time-cam1">JPS Snapshot</span>
+      </div>
+    </div>
 
-hasil = {
-    "dikemaskini_pada": MASA_SEMAK,
-    "sumber_aktif": "Public InfoBanjir JPS Malaysia",
-    "water_level": data_lama.get("water_level", {}),
-    "rainfall": data_lama.get("rainfall", {}),
-    "siren": {"jumlah": 24, "aktif": []},
-    "ramalan_cuaca": data_lama.get("ramalan_cuaca", []),
-    "cctv": data_lama.get("cctv", {})
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#38bdf8; font-weight:800;">● CCTV KAMPUNG • SUNGAI BULOH</span><br><b style="font-size:14px;">Kg. Melayu Sri Kundang</b></div>
+        <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Portal JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam2" src="cam2.jpg" alt="CCTV Kg. Melayu Sri Kundang" onerror="this.style.display='none'; document.getElementById('fb-cam2').style.display='flex';">
+        <div id="fb-cam2" class="cam-fallback">
+          <span>Menunggu gambar kamera dari Public InfoBanjir...</span>
+          <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Buka Kamera Rasmi ↗</a>
+        </div>
+        <span class="cam-time" id="time-cam2">JPS Snapshot</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#a78bfa; font-weight:800;">● CCTV HULU • SUNGAI GONG</span><br><b style="font-size:14px;">Jalan B27 Rawang</b></div>
+        <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Portal JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam3" src="cam3.jpg" alt="CCTV Jalan B27 Rawang" onerror="this.style.display='none'; document.getElementById('fb-cam3').style.display='flex';">
+        <div id="fb-cam3" class="cam-fallback">
+          <span>Menunggu gambar kamera dari Public InfoBanjir...</span>
+          <a href="https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm" target="_blank" class="btn btn-dark">Buka Kamera Rasmi ↗</a>
+        </div>
+        <span class="cam-time" id="time-cam3">JPS Snapshot</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function getTrendBadge(beza) {
+  const b = Number(beza || 0);
+  if (b >= 0.20) return { text: `▲ +${b.toFixed(2)}m NAIK MENDADAK`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
+  if (b > 0) return { text: `▲ +${b.toFixed(2)}m (Naik)`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
+  if (b < 0) return { text: `▼ ${b.toFixed(2)}m (Surut)`, bg: "#14532d", color: "#bbf7d0", border: "#22c55e" };
+  return { text: `▬ 0.00m (Kekal)`, bg: "#1e293b", color: "#94a3b8", border: "#475569" };
 }
 
-def format_tempoh(mula_iso, tamat_iso):
-    try:
-        t1 = datetime.fromisoformat(mula_iso)
-        t2 = datetime.fromisoformat(tamat_iso)
-        minit = int((t2 - t1).total_seconds() // 60)
-        if minit < 15:
-            return "< 15 minit"
-        jam, baki = divmod(minit, 60)
-        if jam > 0:
-            return f"{jam} jam {baki} minit" if baki else f"{jam} jam"
-        return f"{baki} minit"
-    except Exception:
-        return "-"
+function getWlStatus(aras, st) {
+  if (st.danger > 0) {
+    if (aras >= st.danger) return { label: "BAHAYA", color: "#dc2626", bg: "#7f1d1d", pct: 100 };
+    if (aras >= st.warning) return { label: "AMARAN", color: "#ea580c", bg: "#7c2d12", pct: 82 };
+    if (aras >= st.alert) return { label: "WASPADA", color: "#eab308", bg: "#713f12", pct: 65 };
+  }
+  return { label: "NORMAL", color: "#16a34a", bg: "#14532d", pct: 35 };
+}
 
-def simpan_wl(t, stesen_id, aras, masa_jps, normal=0.0, alert=0.0, warning=0.0, danger=0.0):
-    if normal == 0.0 and t["key"] == "kundang":
-        normal, alert, warning, danger = 20.6, 22.7, 23.2, 23.7
+function getRfStatus(mm1h, sedangHujan) {
+  if (mm1h > 60) return { label: "SANGAT LEBAT", color: "#ef4444", bg: "#7f1d1d" };
+  if (mm1h > 30) return { label: "HUJAN LEBAT", color: "#f97316", bg: "#7c2d12" };
+  if (mm1h > 10) return { label: "SEDERHANA", color: "#eab308", bg: "#713f12" };
+  if (mm1h > 0 || sedangHujan) return { label: "RENYAI / AKTIF", color: "#38bdf8", bg: "#0c4a6e" };
+  return { label: "TIADA HUJAN", color: "#22c55e", bg: "#14532d" };
+}
 
-    lama = data_lama.get("water_level", {}).get(t["key"], {})
-    aras_lama = lama.get("aras", aras)
-    if aras_lama > 50:
-        aras_lama = aras
-    beza_semasa = round(aras - aras_lama, 2)
+async function muatData() {
+  try {
+    const ts = Date.now();
+    const res = await fetch("data.json?t=" + ts);
+    if (!res.ok) return;
+    const data = await res.json();
 
-    if beza_semasa != 0:
-        beza_papar = beza_semasa
-        rekod_sebelum = aras_lama
-        masa_sebelum = lama.get("masa_jps", "-")
-    else:
-        beza_papar = lama.get("beza", 0.0)
-        rekod_sebelum = lama.get("aras_sebelum", aras)
-        masa_sebelum = lama.get("masa_sebelum", masa_jps)
+    document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
+    document.getElementById("sumber-aktif").innerText = data.sumber_aktif || "-";
 
-    hasil["water_level"][t["key"]] = {
-        "key": t["key"],
-        "id": stesen_id,
-        "nama": t["nama"],
-        "utama": t["utama"],
-        "aras": aras,
-        "beza": beza_papar,
-        "aras_sebelum": rekod_sebelum,
-        "masa_sebelum": masa_sebelum,
-        "masa_jps": masa_jps,
-        "normal": normal,
-        "alert": alert,
-        "warning": warning,
-        "danger": danger
+    const cctv = data.cctv || {};
+    ["cam1", "cam2", "cam3"].forEach(c => {
+      const imgEl = document.getElementById("img-" + c);
+      const timeEl = document.getElementById("time-" + c);
+      if (imgEl) imgEl.src = `${c}.jpg?t=${ts}`;
+      if (timeEl && cctv[c + ".jpg"]) timeEl.innerText = "JPS • " + cctv[c + ".jpg"];
+    });
+
+    const sr = data.siren || { jumlah: 0, aktif: [] };
+    const srEl = document.getElementById("status-siren");
+    if (sr.aktif && sr.aktif.length > 0) {
+      srEl.innerText = `AKTIF (${sr.aktif.length} Stesen!)`;
+      srEl.style.color = "#ef4444";
+    } else if (sr.jumlah > 0) {
+      srEl.innerText = `Selamat (${sr.jumlah} Stesen)`;
+      srEl.style.color = "#22c55e";
+    } else {
+      srEl.innerText = "Selamat (24 Stesen)";
+      srEl.style.color = "#22c55e";
     }
 
-def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
-    lama_rf = data_lama.get("rainfall", {}).get(rf["key"], {})
-    sedang_hujan_lama = lama_rf.get("sedang_hujan", False)
-    harian_lama = lama_rf.get("hujan_harian", 0.0)
-    sedang_hujan = (hujan_1jam > 0) or (hujan_harian > harian_lama)
+    const wl = data.water_level || {};
+    const utama = wl.kundang;
+    if (utama) {
+      const info = getWlStatus(utama.aras, utama);
+      const tr = getTrendBadge(utama.beza);
+      document.getElementById("main-level").innerHTML = `${utama.aras.toFixed(2)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
+      document.getElementById("main-level").style.color = info.color;
+      document.getElementById("main-badge").innerText = info.label;
+      document.getElementById("main-badge").style.background = info.bg;
+      document.getElementById("main-badge").style.border = `1px solid ${info.color}`;
 
-    mula_teks = lama_rf.get("mula_teks", "-")
-    mula_iso = lama_rf.get("mula_iso", "")
-    tamat_teks = lama_rf.get("tamat_teks", "-")
-    tempoh = lama_rf.get("tempoh", "-")
+      const trEl = document.getElementById("main-trend");
+      trEl.innerText = tr.text;
+      trEl.style.background = tr.bg;
+      trEl.style.color = tr.color;
+      trEl.style.border = `1px solid ${tr.border}`;
 
-    if sedang_hujan and not sedang_hujan_lama:
-        mula_teks = MASA_PENDEK
-        mula_iso = NOW.isoformat()
-        tamat_teks = "Sedang Hujan"
-        tempoh = format_tempoh(mula_iso, NOW.isoformat())
-    elif sedang_hujan and sedang_hujan_lama:
-        if not mula_iso:
-            mula_teks = MASA_PENDEK
-            mula_iso = NOW.isoformat()
-        tamat_teks = "Sedang Hujan"
-        tempoh = format_tempoh(mula_iso, NOW.isoformat())
-    elif not sedang_hujan and sedang_hujan_lama:
-        tamat_teks = MASA_PENDEK
-        tempoh = format_tempoh(mula_iso, NOW.isoformat())
-
-    hasil["rainfall"][rf["key"]] = {
-        "key": rf["key"],
-        "id": stesen_id,
-        "nama": rf["nama"],
-        "hujan_1jam": hujan_1jam,
-        "hujan_harian": hujan_harian,
-        "masa_jps": masa_jps,
-        "sedang_hujan": sedang_hujan,
-        "mula_teks": mula_teks,
-        "mula_iso": mula_iso,
-        "tamat_teks": tamat_teks,
-        "tempoh": tempoh
+      const seb = Number(utama.aras_sebelum || utama.aras).toFixed(2);
+      document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
+      document.getElementById("main-time").innerHTML = `Kemaskini JPS: <b>${utama.masa_jps}</b>`;
+      document.getElementById("main-bar").style.width = info.pct + "%";
+      document.getElementById("main-bar").style.background = info.color;
     }
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
-    context = browser.new_context(
-        ignore_https_errors=True,
-        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    )
-    page = context.new_page()
+    const wlGrid = document.getElementById("wl-grid");
+    const wlList = [wl.kundang, wl.desa_kundang, wl.setia_kuang].filter(Boolean);
+    if (wlList.length > 0) {
+      wlGrid.innerHTML = wlList.map(st => {
+        const info = getWlStatus(st.aras, st);
+        const tr = getTrendBadge(st.beza);
+        const seb = Number(st.aras_sebelum || st.aras).toFixed(2);
+        return `<div class="sub-card" style="${st.utama ? 'border-color:#0284c7;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:13px;">${st.nama}</b>
+            <span class="badge" style="background:${info.bg}; border:1px solid ${info.color};">${info.label}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0;">
+            <span style="font-size:25px; font-weight:900; color:${info.color};">${st.aras.toFixed(2)}m</span>
+            <span class="trend-pill" style="font-size:11px; padding:2px 8px; background:${tr.bg}; color:${tr.color}; border:1px solid ${tr.border};">${tr.text}</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1;">Dari bacaan lama: <b>${seb}m</b></div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:2px;">ID: ${st.id} • ${st.masa_jps}</div>
+        </div>`;
+      }).join("");
+    }
 
-    # 1. WATER LEVEL
-    sumber_berjaya = False
-    for url_pub in [
-        "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/aras-air/?state=SEL&lang=bm"
-    ]:
-        try:
-            page.goto(url_pub, timeout=35000, wait_until="domcontentloaded")
-            page.wait_for_timeout(6000)
-            rows = page.evaluate("""() => {
-                return Array.from(document.querySelectorAll('tr')).map(tr =>
-                    Array.from(tr.querySelectorAll('td, th')).map(td => td.innerText.trim())
-                );
-            }""")
-            for cols in rows:
-                teks = " ".join(cols).upper()
-                if len(cols) < 5:
-                    continue
-                for t in WL_TARGETS:
-                    if any(k in teks for k in t["keywords"]):
-                        masa_jps = "-"
-                        stesen_id = t["id"]
-                        jumpa_tarikh = False
-                        angka_selepas_tarikh = []
-                        for c in cols:
-                            if re.match(r"^\d{7}$", c.strip()):
-                                stesen_id = c.strip()
-                            if re.search(r"\d{2}/\d{2}/\d{4}", c):
-                                masa_jps = c
-                                jumpa_tarikh = True
-                                continue
-                            if jumpa_tarikh:
-                                m = re.search(r"(\d+\.\d+)", c)
-                                if m:
-                                    val = float(m.group(1))
-                                    if 1.0 <= val <= 45.0:
-                                        angka_selepas_tarikh.append(val)
-                        if len(angka_selepas_tarikh) >= 1:
-                            sumber_berjaya = True
-                            aras = angka_selepas_tarikh[0]
-                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 0.0
-                            simpan_wl(t, stesen_id, aras, masa_jps, n, al, wa, da)
-            if sumber_berjaya:
-                break
-        except Exception:
-            continue
+    const rf = data.rainfall || {};
+    const rfList = [rf.rf_desa_kundang, rf.rf_batu_arang, rf.rf_sri_kundang, rf.rf_setia_kuang].filter(Boolean);
+    const rfGrid = document.getElementById("rf-grid");
+    let amaranList = [];
 
-    # 2. RAINFALL
-    for url_rf in [
-        "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/hujan/?state=SEL&lang=bm"
-    ]:
-        try:
-            page.goto(url_rf, timeout=35000, wait_until="domcontentloaded")
-            page.wait_for_timeout(6000)
-            rows = page.evaluate("""() => {
-                return Array.from(document.querySelectorAll('tr')).map(tr =>
-                    Array.from(tr.querySelectorAll('td, th')).map(td => td.innerText.trim())
-                );
-            }""")
-            jumpa_rf = False
-            for cols in rows:
-                teks = " ".join(cols).upper()
-                if len(cols) < 5:
-                    continue
-                for rf in RF_TARGETS:
-                    if any(k in teks for k in rf["keywords"]):
-                        masa_jps = "-"
-                        stesen_id = "-"
-                        jumpa_tarikh = False
-                        angka_hujan = []
-                        for c in cols:
-                            if re.match(r"^\d{7}$", c.strip()):
-                                stesen_id = c.strip()
-                            if re.search(r"\d{2}/\d{2}/\d{4}", c):
-                                masa_jps = c
-                                jumpa_tarikh = True
-                                continue
-                            if jumpa_tarikh:
-                                m = re.search(r"(\d+(?:\.\d+)?)", c)
-                                if m:
-                                    val = float(m.group(1))
-                                    if 0.0 <= val <= 500.0:
-                                        angka_hujan.append(val)
-                        if len(angka_hujan) >= 1:
-                            jumpa_rf = True
-                            h1 = angka_hujan[-2] if len(angka_hujan) >= 2 else angka_hujan[-1]
-                            hd = angka_hujan[-1]
-                            simpan_rf(rf, stesen_id, h1, hd, masa_jps)
-            if jumpa_rf:
-                break
-        except Exception:
-            continue
+    if (sr.aktif && sr.aktif.length > 0) {
+      amaranList.push(`SIREN AMARAN GOMBAK AKTIF: ${sr.aktif.join(", ")}`);
+    }
 
-    # 3. GAMBAR KAMERA CCTV RASMI DARI PUBLIC INFOBANJIR JPS
-    for url_cam in [
-        "https://publicinfobanjir.water.gov.my/kamera/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/kamera/?state=SEL&lang=bm"
-    ]:
-        try:
-            page.goto(url_cam, timeout=35000, wait_until="domcontentloaded")
-            page.wait_for_timeout(6000)
-            cards_data = page.evaluate("""() => {
-                const results = [];
-                document.querySelectorAll('img').forEach(img => {
-                    const src = img.src || '';
-                    if (!src || src.includes('logo') || src.includes('icon')) return;
-                    let parent = img.parentElement;
-                    let teks = '';
-                    for (let i = 0; i < 4 && parent; i++) {
-                        teks += ' ' + (parent.innerText || '');
-                        parent = parent.parentElement;
-                    }
-                    results.push({ src: src, teks: teks.toUpperCase() });
-                });
-                return results;
-            }""")
-            saved_count = 0
-            for cam in CAM_TARGETS:
-                for item in cards_data:
-                    if any(k in item["teks"] for k in cam["keywords"]):
-                        try:
-                            resp = context.request.get(item["src"], timeout=15000)
-                            if resp.ok and len(resp.body()) > 2000:
-                                with open(cam["file"], "wb") as f_img:
-                                    f_img.write(resp.body())
-                                hasil["cctv"][cam["file"]] = MASA_PENDEK
-                                saved_count += 1
-                                break
-                        except Exception:
-                            pass
-            if saved_count > 0:
-                break
-        except Exception:
-            continue
+    if (rfList.length > 0) {
+      rfGrid.innerHTML = rfList.map(r => {
+        const rInfo = getRfStatus(r.hujan_1jam, r.sedang_hujan);
+        if (r.hujan_1jam > 30) amaranList.push(`Hujan Lebat di ${r.nama} (${r.hujan_1jam}mm/jam)`);
+        const statusTamat = r.sedang_hujan
+          ? `<b style="color:#38bdf8;">Sedang Hujan</b>`
+          : `<b>${r.tamat_teks || '-'}</b>`;
+        return `<div class="sub-card" style="${r.sedang_hujan ? 'border-color:#38bdf8;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:13px;">${r.nama}</b>
+            <span class="badge" style="background:${rInfo.bg}; border:1px solid ${rInfo.color};">${rInfo.label}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:6px 0;">
+            <div><span style="font-size:24px; font-weight:900; color:${rInfo.color};">${r.hujan_1jam}</span> <span style="font-size:12px; color:#94a3b8;">mm (1 Jam)</span></div>
+            <div style="font-size:12px; color:#cbd5e1;">Harian: <b>${r.hujan_harian} mm</b></div>
+          </div>
+          <div class="rain-diary">
+            Mula Hujan: <b>${r.mula_teks || '-'}</b><br>
+            Tamat Hujan: ${statusTamat} • Tempoh: <b>${r.tempoh || '-'}</b>
+          </div>
+        </div>`;
+      }).join("");
+    }
 
-    browser.close()
+    const fc = data.ramalan_cuaca || [];
+    const fcGrid = document.getElementById("forecast-grid");
+    if (fc.length > 0) {
+      fcGrid.innerHTML = fc.map(f => {
+        const mmColor = f.mm >= 5 ? "#f97316" : (f.mm > 0 ? "#38bdf8" : "#22c55e");
+        return `<div class="f-box">
+          <div style="color:#94a3b8; font-weight:700;">${f.jam}</div>
+          <div style="font-size:16px; font-weight:900; color:${mmColor}; margin:3px 0;">${f.mm} mm</div>
+          <div style="font-size:11px; color:#cbd5e1;">Peluang: ${f.kebarangkalian}%</div>
+        </div>`;
+      }).join("");
+    }
 
-# 4. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
-try:
-    om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
-    r_om = requests.get(om_url, timeout=15)
-    if r_om.status_code == 200:
-        j_om = r_om.json()
-        om_data = j_om.get("hourly", {})
-        times = om_data.get("time", [])
-        precips = om_data.get("precipitation", [])
-        probs = om_data.get("precipitation_probability", [])
-        jam_semasa = NOW.strftime("%Y-%m-%dT%H:00")
-        slot = []
-        for i, t_str in enumerate(times):
-            if t_str >= jam_semasa and len(slot) < 4:
-                slot.append({
-                    "jam": t_str.split("T")[1],
-                    "mm": precips[i] if i < len(precips) else 0,
-                    "kebarangkalian": probs[i] if i < len(probs) else 0
-                })
-        hasil["ramalan_cuaca"] = slot
+    const ew = document.getElementById("early-warning");
+    if (amaranList.length > 0) {
+      ew.style.display = "block";
+      ew.innerHTML = `⚠️ AMARAN AWAL: ${amaranList.join(" • ")}`;
+    } else {
+      ew.style.display = "none";
+    }
+  } catch (e) {}
+}
 
-        if not hasil["rainfall"]:
-            hasil["sumber_aktif"] = "Public InfoBanjir + Open-Meteo Live"
-            cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
-            for rf in RF_TARGETS:
-                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK)
-except Exception:
-    pass
-
-with open("data.json", "w", encoding="utf-8") as f:
-    json.dump(hasil, f, indent=2, ensure_ascii=False)
+muatData();
+setInterval(muatData, 60000);
+</script>
+</body>
+</html>
