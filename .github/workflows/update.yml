@@ -2,7 +2,7 @@ name: Auto Sedut Data JPS Selangor
 
 on:
   schedule:
-    - cron: '3,18,33,48 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
