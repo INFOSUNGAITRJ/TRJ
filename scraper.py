@@ -15,6 +15,11 @@ if os.path.exists("data.json"):
     except Exception:
         pass
 
+# Buang rekod lama yang tersilap baca (> 50m)
+for k in list(data_lama.get("water_level", {}).keys()):
+    if data_lama["water_level"][k].get("aras", 0) > 50:
+        del data_lama["water_level"][k]
+
 WL_TARGETS = [
     {"key": "kundang", "id": "3215400", "nama": "KG. MELAYU SERI KUNDANG", "utama": True, "keywords": ["3215400", "SERI KUNDANG", "SRI KUNDANG"]},
     {"key": "desa_kundang", "id": "GMB-TDK", "nama": "TAMAN DESA KUNDANG", "utama": False, "keywords": ["DESA KUNDANG"]},
@@ -57,6 +62,8 @@ def simpan_wl(t, stesen_id, aras, masa_jps, normal=0.0, alert=0.0, warning=0.0, 
 
     lama = data_lama.get("water_level", {}).get(t["key"], {})
     aras_lama = lama.get("aras", aras)
+    if aras_lama > 50:
+        aras_lama = aras
     beza_semasa = round(aras - aras_lama, 2)
 
     if beza_semasa != 0:
@@ -132,13 +139,11 @@ with sync_playwright() as p:
     )
     page = context.new_page()
 
-    # CUBA 1: PUBLIC INFOBANJIR JPS MALAYSIA (SELANGOR WATER LEVEL & RAINFALL)
+    # 1. WATER LEVEL (Hanya ambil nombor perpuluhan selepas lajur tarikh/masa)
     sumber_berjaya = False
     for url_pub in [
         "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/aras-air/?state=SEL&lang=bm",
-        "https://www.infobanjirselangor.cloud/water-level.php?d=8",
-        "https://infobanjirjps.selangor.gov.my/water-level.php?d=8"
+        "https://publicinfobanjir.water.gov.my/aras-air/?state=SEL&lang=bm"
     ]:
         try:
             page.goto(url_pub, timeout=35000, wait_until="domcontentloaded")
@@ -150,43 +155,45 @@ with sync_playwright() as p:
             }""")
             for cols in rows:
                 teks = " ".join(cols).upper()
-                if len(cols) < 4:
+                if len(cols) < 5:
                     continue
                 for t in WL_TARGETS:
                     if any(k in teks for k in t["keywords"]):
                         masa_jps = "-"
                         stesen_id = t["id"]
-                        angka = []
+                        jumpa_tarikh = False
+                        angka_selepas_tarikh = []
                         for c in cols:
                             if re.match(r"^\d{7}$", c.strip()):
                                 stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
-                            try:
-                                val = float(c)
-                                if 5.0 <= val <= 120.0:
-                                    angka.append(val)
-                            except ValueError:
-                                pass
-                        if len(angka) >= 1:
+                                jumpa_tarikh = True
+                                continue
+                            if jumpa_tarikh:
+                                # Hanya ambil nombor yang mempunyai titik perpuluhan (contoh: 20.85)
+                                m = re.search(r"(\d+\.\d+)", c)
+                                if m:
+                                    val = float(m.group(1))
+                                    if 1.0 <= val <= 45.0:
+                                        angka_selepas_tarikh.append(val)
+                        if len(angka_selepas_tarikh) >= 1:
                             sumber_berjaya = True
-                            hasil["sumber_aktif"] = "Public InfoBanjir JPS" if "publicinfobanjir" in url_pub else "JPS Selangor"
-                            n = angka[1] if len(angka) >= 5 else 0.0
-                            al = angka[2] if len(angka) >= 5 else 0.0
-                            wa = angka[3] if len(angka) >= 5 else 0.0
-                            da = angka[4] if len(angka) >= 5 else 0.0
-                            simpan_wl(t, stesen_id, angka[0], masa_jps, n, al, wa, da)
+                            aras = angka_selepas_tarikh[0]
+                            n = angka_selepas_tarikh[1] if len(angka_selepas_tarikh) >= 5 else 0.0
+                            al = angka_selepas_tarikh[2] if len(angka_selepas_tarikh) >= 5 else 0.0
+                            wa = angka_selepas_tarikh[3] if len(angka_selepas_tarikh) >= 5 else 0.0
+                            da = angka_selepas_tarikh[4] if len(angka_selepas_tarikh) >= 5 else 0.0
+                            simpan_wl(t, stesen_id, aras, masa_jps, n, al, wa, da)
             if sumber_berjaya:
                 break
         except Exception:
             continue
 
-    # CUBA 2: RAINFALL PUBLIC INFOBANJIR & SELANGOR
+    # 2. RAINFALL PUBLIC INFOBANJIR
     for url_rf in [
         "https://publicinfobanjir.water.gov.my/hujan/data-taburan-hujan/?state=SEL&district=Gombak&lang=bm",
-        "https://publicinfobanjir.water.gov.my/hujan/?state=SEL&lang=bm",
-        "https://www.infobanjirselangor.cloud/rainfall.php?d=8",
-        "https://infobanjirjps.selangor.gov.my/rainfall.php?d=8"
+        "https://publicinfobanjir.water.gov.my/hujan/?state=SEL&lang=bm"
     ]:
         try:
             page.goto(url_rf, timeout=35000, wait_until="domcontentloaded")
@@ -199,24 +206,27 @@ with sync_playwright() as p:
             jumpa_rf = False
             for cols in rows:
                 teks = " ".join(cols).upper()
-                if len(cols) < 4:
+                if len(cols) < 5:
                     continue
                 for rf in RF_TARGETS:
                     if any(k in teks for k in rf["keywords"]):
                         masa_jps = "-"
                         stesen_id = "-"
+                        jumpa_tarikh = False
                         angka_hujan = []
                         for c in cols:
                             if re.match(r"^\d{7}$", c.strip()):
                                 stesen_id = c.strip()
                             if re.search(r"\d{2}/\d{2}/\d{4}", c):
                                 masa_jps = c
-                            try:
-                                val = float(c)
-                                if 0.0 <= val <= 500.0:
-                                    angka_hujan.append(val)
-                            except ValueError:
-                                pass
+                                jumpa_tarikh = True
+                                continue
+                            if jumpa_tarikh:
+                                m = re.search(r"(\d+(?:\.\d+)?)", c)
+                                if m:
+                                    val = float(m.group(1))
+                                    if 0.0 <= val <= 500.0:
+                                        angka_hujan.append(val)
                         if len(angka_hujan) >= 1:
                             jumpa_rf = True
                             h1 = angka_hujan[-2] if len(angka_hujan) >= 2 else angka_hujan[-1]
@@ -229,7 +239,7 @@ with sync_playwright() as p:
 
     browser.close()
 
-# 3. RAMALAN CUACA & KEAMATAN HUJAN SEMASA (OPEN-METEO - KOORDINAT TEPAT STESEN GOMBAK)
+# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
 try:
     om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
     r_om = requests.get(om_url, timeout=15)
@@ -250,7 +260,6 @@ try:
                 })
         hasil["ramalan_cuaca"] = slot
 
-        # Jika JPS geo-block rainfall, guna bacaan hujan masa nyata Open-Meteo supaya kad tetap aktif
         if not hasil["rainfall"]:
             hasil["sumber_aktif"] = "Public InfoBanjir + Open-Meteo Live"
             cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
