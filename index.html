@@ -11,7 +11,6 @@
     .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .title { font-size: 19px; font-weight: 800; color: #38bdf8; }
     .subtitle { font-size: 12px; color: #94a3b8; }
-    .banner-early { background: #7c2d12; border: 1px solid #ea580c; color: #ffedd5; padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600; display: none; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
     .highlight-card { border: 2px solid #0284c7; }
     .badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-block; }
@@ -23,6 +22,8 @@
     .bar-fill { height: 100%; transition: width 0.5s ease; }
     .thresholds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 11px; }
     .t-box { padding: 7px; border-radius: 8px; }
+    .graph-wrap { position: relative; width: 100%; height: 420px; background: #ffffff; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+    .graph-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
     .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
@@ -35,6 +36,7 @@
     .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; display: inline-block; }
     .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
     .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 640px) { .graph-wrap { height: 310px; } }
   </style>
 </head>
 <body>
@@ -42,21 +44,19 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Diari Hujan Hulu & Hilir • 3 CCTV JPS Selangor</div>
+      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Graf Langsung JPS + Diari Hujan • 3 CCTV</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
       Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
-      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren: <b id="status-siren" style="color:#22c55e;">Selamat (24 Stesen)</b>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren: <b style="color:#22c55e;">Selamat (24 Stesen)</b>
     </div>
   </div>
-
-  <div id="early-warning" class="banner-early"></div>
 
   <div class="card highlight-card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA • KG. MELAYU SERI KUNDANG (F2) (ID: BGBK0034)</span>
       <div style="display:flex; align-items:center; gap:8px;">
-        <a href="https://infobanjirjps.selangor.gov.my/water-level-data.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Jadual JPS Selangor ↗</a>
+        <a href="https://infobanjirjps.selangor.gov.my/water-level-graph.html?station=1135&lang=en" target="_blank" class="btn btn-dark">Graf Penuh JPS ↗</a>
         <span id="main-badge" class="badge" style="background:#334155;">MEMUATKAN</span>
       </div>
     </div>
@@ -65,13 +65,23 @@
       <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.000m KEKAL</div>
     </div>
     <div id="main-prev" class="prev-note">Bacaan Sebelumnya: -</div>
-    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini JPS: -</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini Pelayan: -</div>
     <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
     <div class="thresholds">
       <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>21.227m</b></div>
       <div class="t-box" style="background:#713f12; color:#fef08a;">Alert<br><b>22.7m</b></div>
       <div class="t-box" style="background:#7c2d12; color:#fed7aa;">Warning<br><b>23.2m</b></div>
       <div class="t-box" style="background:#7f1d1d; color:#fecaca;">Danger<br><b>23.7m</b></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#0284c7;">
+    <div class="sec-title">
+      <span>📈 GRAF PARAS AIR LANGSUNG (STATION 1135 — AUTO KEMASKINI 3 MINIT)</span>
+      <span id="time-graph" style="font-size:11px; color:#22c55e; font-weight:700;">JPS Live • Memuatkan...</span>
+    </div>
+    <div class="graph-wrap">
+      <iframe id="frame-graph" src="https://infobanjirjps.selangor.gov.my/water-level-graph.html?station=1135&lang=en" title="Graf Aras Air Kg Melayu Seri Kundang F2"></iframe>
     </div>
   </div>
 
@@ -93,7 +103,7 @@
   </div>
 
   <div class="cctv-grid">
-    <div class="card" style="margin:0; border-color:#0284c7;">
+    <div class="card" style="margin:0; border-color:#22c55e;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div><span style="font-size:10px; color:#22c55e; font-weight:800;">● CCTV UTAMA • SUNGAI KUANG</span><br><b style="font-size:14px;">Taman Rahmat Jaya</b></div>
         <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
@@ -129,9 +139,15 @@
 </div>
 
 <script>
-function muatCctv() {
+function muatLangsung() {
   const ts = Math.floor(Date.now() / 1000);
   const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+
+  const gFrame = document.getElementById("frame-graph");
+  const gTime = document.getElementById("time-graph");
+  if (gFrame) gFrame.src = `https://infobanjirjps.selangor.gov.my/water-level-graph.html?station=1135&lang=en&ts=${ts}`;
+  if (gTime) gTime.innerText = `JPS Live • ${masa}`;
+
   const list = [
     { img: "img-cam1", txt: "time-cam1", id: "232" },
     { img: "img-cam2", txt: "time-cam2", id: "3" },
@@ -183,7 +199,7 @@ async function muatData() {
 
       const seb = Number(utama.aras_sebelum || aras).toFixed(3);
       document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
-      document.getElementById("main-time").innerHTML = `Kemaskini JPS: <b>${utama.masa_jps}</b>`;
+      document.getElementById("main-time").innerHTML = `Kemaskini Pelayan: <b>${utama.masa_jps}</b>`;
       document.getElementById("main-bar").style.width = pct + "%";
       document.getElementById("main-bar").style.background = color;
     }
@@ -232,9 +248,9 @@ async function muatData() {
   } catch (e) {}
 }
 
-muatCctv();
+muatLangsung();
 muatData();
-setInterval(muatCctv, 180000);
+setInterval(muatLangsung, 180000);
 setInterval(muatData, 60000);
 </script>
 </body>
