@@ -1,15 +1,13 @@
-import json, os, re, requests, urllib3
+import json, os, re, requests
 from datetime import datetime, timezone, timedelta
-from bs4 import BeautifulSoup
-
-urllib3.disable_warnings()
+from playwright.sync_api import sync_playwright
 
 TZ_MY = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ_MY)
 MASA_SEMAK = NOW.strftime("%d/%m/%Y %H:%M:%S")
 MASA_PENDEK = NOW.strftime("%d/%m %I:%M %p")
 
-data_lama = {"water_level": {}, "rainfall": {}, "siren": {}}
+data_lama = {"water_level": {}, "rainfall": {}, "siren": {"jumlah": 0, "aktif": []}}
 if os.path.exists("data.json"):
     try:
         with open("data.json", "r", encoding="utf-8") as f:
@@ -30,43 +28,14 @@ RF_TARGETS = [
     {"key": "rf_setia_kuang", "nama": "Kg. Setia Kuang", "keywords": ["SETIA KUANG"]}
 ]
 
-WL_URLS = [
-    "https://infobanjirjps.selangor.gov.my/water-level.php?d=8",
-    "https://www.infobanjirselangor.cloud/water-level.php?d=8",
-    "https://infobanjirjps.selangor.gov.my/"
-]
-
-RF_URLS = [
-    "https://infobanjirjps.selangor.gov.my/rainfall.php?d=8",
-    "https://www.infobanjirselangor.cloud/rainfall.php?d=8"
-]
-
-SIREN_URLS = [
-    "https://infobanjirjps.selangor.gov.my/siren-data.html?districtId=8",
-    "https://www.infobanjirselangor.cloud/siren-data.html?districtId=8"
-]
-
-headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-
 hasil = {
     "dikemaskini_pada": MASA_SEMAK,
-    "sumber_aktif": "Sandaran Tempatan",
+    "sumber_aktif": "JPS Selangor (Live Browser)",
     "water_level": data_lama.get("water_level", {}),
     "rainfall": data_lama.get("rainfall", {}),
-    "siren": data_lama.get("siren", {"jumlah": 0, "aktif": []}),
-    "ramalan_cuaca": data_lama.get("ramalan_cuaca", {})
+    "siren": {"jumlah": 0, "aktif": []},
+    "ramalan_cuaca": data_lama.get("ramalan_cuaca", [])
 }
-
-def fetch_soup(url_list):
-    for u in url_list:
-        try:
-            r = requests.get(u, headers=headers, timeout=20, verify=False)
-            if r.status_code == 200 and len(r.text) > 400:
-                sumber = "JPS Selangor (.gov.my)" if "gov.my" in u else "JPS Cloud (.cloud)"
-                return BeautifulSoup(r.text, "html.parser"), sumber
-        except Exception:
-            continue
-    return None, None
 
 def format_tempoh(mula_iso, tamat_iso):
     try:
@@ -82,11 +51,36 @@ def format_tempoh(mula_iso, tamat_iso):
     except Exception:
         return "-"
 
-soup_wl, sumber_wl = fetch_soup(WL_URLS)
-if soup_wl:
-    hasil["sumber_aktif"] = sumber_wl
-    for tr in soup_wl.find_all("tr"):
-        cols = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+def extract_rows(page, urls):
+    for u in urls:
+        try:
+            page.goto(u, timeout=30000, wait_until="networkidle")
+            page.wait_for_timeout(4000)
+            rows = page.evaluate("""() => {
+                return Array.from(document.querySelectorAll('table tr')).map(tr =>
+                    Array.from(tr.querySelectorAll('td, th')).map(td => td.innerText.trim())
+                );
+            }""")
+            if len(rows) > 3:
+                return rows, ("JPS Selangor (.gov.my)" if "gov.my" in u else "JPS Cloud (.cloud)")
+        except Exception:
+            continue
+    return [], None
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    context = browser.new_context(ignore_https_errors=True)
+    page = context.new_page()
+
+    # 1. WATER LEVEL DAERAH GOMBAK (d=8)
+    wl_rows, src_wl = extract_rows(page, [
+        "https://infobanjirjps.selangor.gov.my/water-level.php?d=8",
+        "https://www.infobanjirselangor.cloud/water-level.php?d=8"
+    ])
+    if src_wl:
+        hasil["sumber_aktif"] = src_wl
+
+    for cols in wl_rows:
         teks_baris = " ".join(cols).upper()
         if len(cols) < 4:
             continue
@@ -142,10 +136,12 @@ if soup_wl:
                         "danger": danger
                     }
 
-soup_rf, _ = fetch_soup(RF_URLS)
-if soup_rf:
-    for tr in soup_rf.find_all("tr"):
-        cols = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+    # 2. RAINFALL DAERAH GOMBAK (d=8)
+    rf_rows, _ = extract_rows(page, [
+        "https://infobanjirjps.selangor.gov.my/rainfall.php?d=8",
+        "https://www.infobanjirselangor.cloud/rainfall.php?d=8"
+    ])
+    for cols in rf_rows:
         teks_baris = " ".join(cols).upper()
         if len(cols) < 4:
             continue
@@ -209,20 +205,24 @@ if soup_rf:
                         "tempoh": tempoh
                     }
 
-soup_sr, _ = fetch_soup(SIREN_URLS)
-if soup_sr:
+    # 3. SIREN GOMBAK (Hanya tandakan jika status siren betul-betul berbunyi)
+    sr_rows, _ = extract_rows(page, [
+        "https://infobanjirjps.selangor.gov.my/siren-data.html?districtId=8",
+        "https://www.infobanjirselangor.cloud/siren-data.html?districtId=8"
+    ])
     siren_aktif = []
     jumlah_siren = 0
-    for tr in soup_sr.find_all("tr"):
-        cols = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
-        if len(cols) >= 3:
+    for cols in sr_rows:
+        if len(cols) >= 4 and re.search(r"\d{7}", " ".join(cols)):
             jumlah_siren += 1
-            teks = " ".join(cols).upper()
-            if any(w in teks for w in ["WARNING", "DANGER", "BAHAYA", "AMARAN", "ACTIVE", "ON"]):
-                siren_aktif.append(cols[1] if len(cols) > 1 else cols[0])
-    if jumlah_siren > 0:
-        hasil["siren"] = {"jumlah": jumlah_siren, "aktif": siren_aktif}
+            status_col = cols[-1].upper()
+            if any(w in status_col for w in ["WARNING", "DANGER", "BAHAYA", "AMARAN", "SOUNDING", "TRIGGERED"]):
+                siren_aktif.append(cols[1])
+    hasil["siren"] = {"jumlah": jumlah_siren, "aktif": siren_aktif}
 
+    browser.close()
+
+# 4. RAMALAN CUACA OPEN-METEO
 try:
     om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
     r_om = requests.get(om_url, timeout=15)
