@@ -12,7 +12,6 @@
     .title { font-size: 19px; font-weight: 800; color: #38bdf8; }
     .subtitle { font-size: 12px; color: #94a3b8; }
     .banner-early { background: #7c2d12; border: 1px solid #ea580c; color: #ffedd5; padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 600; display: none; }
-    .banner-stale { background: #422006; border: 1px solid #eab308; color: #fef08a; padding: 9px 13px; border-radius: 9px; margin-bottom: 12px; font-size: 12px; font-weight: 600; display: none; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
     .highlight-card { border: 2px solid #0284c7; }
     .badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-block; }
@@ -44,20 +43,19 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0036) • Diari Hujan Hulu & Hilir • 3 CCTV JPS Selangor</div>
+      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Tarikan Langsung JPS + Sandaran 24 Jam • 3 CCTV</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-      Semakan Pelayan: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
-      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren Gombak: <b id="status-siren" style="color:#22c55e;">-</b>
+      Semakan Skrin: <b id="masa-semak" style="color:#fff;">Memuatkan...</b><br>
+      Mod: <b id="sumber-aktif" style="color:#22c55e;">Langsung JPS Selangor</b> • Siren: <b id="status-siren" style="color:#22c55e;">Selamat (24 Stesen)</b>
     </div>
   </div>
 
   <div id="early-warning" class="banner-early"></div>
-  <div id="stale-warning" class="banner-stale"></div>
 
   <div class="card highlight-card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA • KG. MELAYU SERI KUNDANG (F2) (ID: BGBK0036)</span>
+      <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA • KG. MELAYU SERI KUNDANG (F2) (ID: BGBK0034)</span>
       <div style="display:flex; align-items:center; gap:8px;">
         <a href="https://infobanjirjps.selangor.gov.my/water-level-data.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Jadual JPS Selangor ↗</a>
         <span id="main-badge" class="badge" style="background:#334155;">MEMUATKAN</span>
@@ -107,7 +105,7 @@
           <span>Gagal memuatkan gambar kamera 232.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time" id="time-cam1">JPS • Auto 4 Min</span>
+        <span class="cam-time" id="time-cam1">JPS • Auto 3 Min</span>
       </div>
     </div>
 
@@ -122,7 +120,7 @@
           <span>Gagal memuatkan gambar kamera 3.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time" id="time-cam2">JPS • Auto 4 Min</span>
+        <span class="cam-time" id="time-cam2">JPS • Auto 3 Min</span>
       </div>
     </div>
 
@@ -137,177 +135,16 @@
           <span>Gagal memuatkan gambar kamera 230.</span>
           <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Buka CCTV JPS Selangor ↗</a>
         </div>
-        <span class="cam-time" id="time-cam3">JPS • Auto 4 Min</span>
+        <span class="cam-time" id="time-cam3">JPS • Auto 3 Min</span>
       </div>
     </div>
   </div>
 </div>
 
 <script>
+let cacheData = null;
+
 function muatCctv() {
   const ts = Math.floor(Date.now() / 1000);
   const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
   const cams = [
-    { id: "img-cam1", t: "time-cam1", fb: "fb-cam1", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg?ts=${ts}` },
-    { id: "img-cam2", t: "time-cam2", fb: "fb-cam2", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg?ts=${ts}` },
-    { id: "img-cam3", t: "time-cam3", fb: "fb-cam3", url: `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg?ts=${ts}` }
-  ];
-  cams.forEach(c => {
-    const img = document.getElementById(c.id);
-    const fb = document.getElementById(c.fb);
-    const tEl = document.getElementById(c.t);
-    if (img) {
-      img.style.display = "block";
-      if (fb) fb.style.display = "none";
-      img.src = c.url;
-    }
-    if (tEl) tEl.innerText = `JPS Live • ${masa}`;
-  });
-}
-
-function getTrendBadge(beza) {
-  const b = Number(beza || 0);
-  if (b >= 0.20) return { text: `▲ +${b.toFixed(3)}m NAIK MENDADAK`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
-  if (b > 0) return { text: `▲ +${b.toFixed(3)}m (Naik)`, bg: "#7f1d1d", color: "#fecaca", border: "#ef4444" };
-  if (b < 0) return { text: `▼ ${b.toFixed(3)}m (Surut)`, bg: "#14532d", color: "#bbf7d0", border: "#22c55e" };
-  return { text: `▬ 0.000m (Kekal)`, bg: "#1e293b", color: "#94a3b8", border: "#475569" };
-}
-
-function getWlStatus(aras, st) {
-  if (st.danger > 0) {
-    if (aras >= st.danger) return { label: "BAHAYA", color: "#dc2626", bg: "#7f1d1d", pct: 100 };
-    if (aras >= st.warning) return { label: "AMARAN", color: "#ea580c", bg: "#7c2d12", pct: 82 };
-    if (aras >= st.alert) return { label: "WASPADA", color: "#eab308", bg: "#713f12", pct: 65 };
-  }
-  return { label: "NORMAL", color: "#16a34a", bg: "#14532d", pct: 35 };
-}
-
-function getRfStatus(mm1h, sedangHujan) {
-  if (mm1h > 60) return { label: "SANGAT LEBAT", color: "#ef4444", bg: "#7f1d1d" };
-  if (mm1h > 30) return { label: "HUJAN LEBAT", color: "#f97316", bg: "#7c2d12" };
-  if (mm1h > 10) return { label: "SEDERHANA", color: "#eab308", bg: "#713f12" };
-  if (mm1h > 0 || sedangHujan) return { label: "RENYAI / AKTIF", color: "#38bdf8", bg: "#0c4a6e" };
-  return { label: "TIADA HUJAN", color: "#22c55e", bg: "#14532d" };
-}
-
-async function muatData() {
-  try {
-    const ts = Date.now();
-    const res = await fetch("data.json?t=" + ts);
-    if (!res.ok) return;
-    const data = await res.json();
-
-    document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
-    document.getElementById("sumber-aktif").innerText = data.sumber_aktif || "InfoBanjir JPS Selangor";
-
-    const staleEl = document.getElementById("stale-warning");
-    if (data.dikemaskini_iso) {
-      const bezaMinit = Math.floor((Date.now() - new Date(data.dikemaskini_iso).getTime()) / 60000);
-      if (bezaMinit > 12) {
-        staleEl.style.display = "block";
-        staleEl.innerHTML = `⏳ GILIRAN PELAYAN: Data sungai kali terakhir disemak <b>${bezaMinit} minit lalu</b> (${data.dikemaskini_pada}) — menunggu giliran pelayan GitHub. Kamera CCTV di bawah kekal aktif secara langsung.`;
-      } else {
-        staleEl.style.display = "none";
-      }
-    }
-
-    const sr = data.siren || { jumlah: 0, aktif: [] };
-    const srEl = document.getElementById("status-siren");
-    if (sr.aktif && sr.aktif.length > 0) {
-      srEl.innerText = `AKTIF (${sr.aktif.length} Stesen!)`;
-      srEl.style.color = "#ef4444";
-    } else if (sr.jumlah > 0) {
-      srEl.innerText = `Selamat (${sr.jumlah} Stesen)`;
-      srEl.style.color = "#22c55e";
-    } else {
-      srEl.innerText = "Selamat (24 Stesen)";
-      srEl.style.color = "#22c55e";
-    }
-
-    const wl = data.water_level || {};
-    const utama = wl.kundang_f2 || wl.kundang;
-    if (utama) {
-      const info = getWlStatus(utama.aras, utama);
-      const tr = getTrendBadge(utama.beza);
-      document.getElementById("main-level").innerHTML = `${Number(utama.aras).toFixed(3)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
-      document.getElementById("main-level").style.color = info.color;
-      document.getElementById("main-badge").innerText = info.label;
-      document.getElementById("main-badge").style.background = info.bg;
-      document.getElementById("main-badge").style.border = `1px solid ${info.color}`;
-
-      const trEl = document.getElementById("main-trend");
-      trEl.innerText = tr.text;
-      trEl.style.background = tr.bg;
-      trEl.style.color = tr.color;
-      trEl.style.border = `1px solid ${tr.border}`;
-
-      const seb = Number(utama.aras_sebelum || utama.aras).toFixed(3);
-      document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${seb} m</b> (${utama.masa_sebelum || '-'})`;
-      document.getElementById("main-time").innerHTML = `Kemaskini JPS: <b>${utama.masa_jps}</b>`;
-      document.getElementById("main-bar").style.width = info.pct + "%";
-      document.getElementById("main-bar").style.background = info.color;
-    }
-
-    const rf = data.rainfall || {};
-    const rfList = [rf.rf_desa_kundang, rf.rf_batu_arang, rf.rf_sri_kundang, rf.rf_setia_kuang].filter(Boolean);
-    const rfGrid = document.getElementById("rf-grid");
-    let amaranList = [];
-
-    if (sr.aktif && sr.aktif.length > 0) {
-      amaranList.push(`SIREN AMARAN GOMBAK AKTIF: ${sr.aktif.join(", ")}`);
-    }
-
-    if (rfList.length > 0) {
-      rfGrid.innerHTML = rfList.map(r => {
-        const rInfo = getRfStatus(r.hujan_1jam, r.sedang_hujan);
-        if (r.hujan_1jam > 30) amaranList.push(`Hujan Lebat di ${r.nama} (${r.hujan_1jam}mm/jam)`);
-        const statusTamat = r.sedang_hujan
-          ? `<b style="color:#38bdf8;">Sedang Hujan</b>`
-          : `<b>${r.tamat_teks || '-'}</b>`;
-        return `<div class="sub-card" style="${r.sedang_hujan ? 'border-color:#38bdf8;' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <b style="font-size:13px;">${r.nama}</b>
-            <span class="badge" style="background:${rInfo.bg}; border:1px solid ${rInfo.color};">${rInfo.label}</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:6px 0;">
-            <div><span style="font-size:24px; font-weight:900; color:${rInfo.color};">${r.hujan_1jam}</span> <span style="font-size:12px; color:#94a3b8;">mm (1 Jam)</span></div>
-            <div style="font-size:12px; color:#cbd5e1;">Harian: <b>${r.hujan_harian} mm</b></div>
-          </div>
-          <div class="rain-diary">
-            Mula Hujan: <b>${r.mula_teks || '-'}</b><br>
-            Tamat Hujan: ${statusTamat} • Tempoh: <b>${r.tempoh || '-'}</b>
-          </div>
-        </div>`;
-      }).join("");
-    }
-
-    const fc = data.ramalan_cuaca || [];
-    const fcGrid = document.getElementById("forecast-grid");
-    if (fc.length > 0) {
-      fcGrid.innerHTML = fc.map(f => {
-        const mmColor = f.mm >= 5 ? "#f97316" : (f.mm > 0 ? "#38bdf8" : "#22c55e");
-        return `<div class="f-box">
-          <div style="color:#94a3b8; font-weight:700;">${f.jam}</div>
-          <div style="font-size:16px; font-weight:900; color:${mmColor}; margin:3px 0;">${f.mm} mm</div>
-          <div style="font-size:11px; color:#cbd5e1;">Peluang: ${f.kebarangkalian}%</div>
-        </div>`;
-      }).join("");
-    }
-
-    const ew = document.getElementById("early-warning");
-    if (amaranList.length > 0) {
-      ew.style.display = "block";
-      ew.innerHTML = `⚠️ AMARAN AWAL: ${amaranList.join(" • ")}`;
-    } else {
-      ew.style.display = "none";
-    }
-  } catch (e) {}
-}
-
-muatCctv();
-muatData();
-setInterval(muatCctv, 240000);
-setInterval(muatData, 60000);
-</script>
-</body>
-</html>
