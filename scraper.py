@@ -87,6 +87,30 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
         rekod_sebelum = lama.get("aras_sebelum", aras)
         masa_sebelum = lama.get("masa_sebelum", masa_jps)
 
+    # Urus 5 sejarah bacaan unik berdasarkan masa_jps
+    sejarah = list(lama.get("sejarah", []))
+    if not sejarah and lama.get("masa_jps") and lama.get("masa_jps") != masa_jps:
+        sejarah.append({
+            "aras": round(aras_lama, 3),
+            "masa_jps": lama.get("masa_jps"),
+            "beza": round(lama.get("beza", 0.0), 3)
+        })
+
+    if not sejarah or sejarah[0].get("masa_jps") != masa_jps:
+        aras_rujuk = sejarah[0]["aras"] if sejarah else aras
+        beza_baru = round(aras - aras_rujuk, 3)
+        sejarah.insert(0, {
+            "aras": round(aras, 3),
+            "masa_jps": masa_jps,
+            "beza": beza_baru
+        })
+    else:
+        aras_rujuk = sejarah[1]["aras"] if len(sejarah) > 1 else aras
+        sejarah[0]["aras"] = round(aras, 3)
+        sejarah[0]["beza"] = round(aras - aras_rujuk, 3)
+
+    sejarah = sejarah[:5]
+
     hasil["water_level"][t["key"]] = {
         "key": t["key"],
         "id": "BGBK0034",
@@ -100,7 +124,8 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
         "normal": round(normal, 3),
         "alert": alert,
         "warning": warning,
-        "danger": danger
+        "danger": danger,
+        "sejarah": sejarah
     }
 
 def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
