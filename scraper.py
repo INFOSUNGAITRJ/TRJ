@@ -144,7 +144,6 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
 
     sedang_hujan = hujan_1jam > 0
 
-    # Kesan jika bacaan JPS pegun terlalu lama (> 2 jam) tanpa pertambahan hujan
     if sedang_hujan:
         if hujan_1jam == hujan_1jam_lama and hujan_harian == hujan_harian_lama:
             if not pegun_sejak:
@@ -331,52 +330,49 @@ try:
 except Exception:
     pass
 
-# 4. SNAPSHOT CCTV JPS (TERKINI & SEBELUM)
+# 4. GALERI 5 GAMBAR UNIK CCTV JPS (SIMPAN APABILA IMEJ BERUBAH)
 os.makedirs("cctv", exist_ok=True)
 for cam in CCTV_TARGETS:
     key = cam["key"]
     cid = cam["id"]
     url_img = f"https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/{cid}.jpg"
-    path_terkini = f"cctv/{key}_terkini.jpg"
-    path_sebelum = f"cctv/{key}_sebelum.jpg"
 
     lama_cam = hasil["cctv"].get(key, {})
-    hash_lama = lama_cam.get("hash", "")
-    masa_terkini_lama = lama_cam.get("masa_terkini", MASA_JAM)
-    masa_sebelum_lama = lama_cam.get("masa_sebelum", "-")
+    sejarah_cam = list(lama_cam.get("sejarah", []))
 
     try:
         r_img = requests.get(url_img, timeout=15, verify=False)
         if r_img.status_code == 200 and len(r_img.content) > 2000:
             hash_baru = hashlib.md5(r_img.content).hexdigest()
-            if hash_baru != hash_lama:
-                if os.path.exists(path_terkini):
-                    shutil.copyfile(path_terkini, path_sebelum)
-                    masa_sebelum_baru = masa_terkini_lama
-                else:
-                    with open(path_sebelum, "wb") as fb:
-                        fb.write(r_img.content)
-                    masa_sebelum_baru = MASA_JAM
+            hash_terkini = sejarah_cam[0]["hash"] if sejarah_cam else ""
 
-                with open(path_terkini, "wb") as ft:
+            if hash_baru != hash_terkini:
+                # Anjakkan gambar lama ke belakang (slot 4->5, 3->4, 2->3, 1->2)
+                for idx in range(4, 0, -1):
+                    src_f = f"cctv/{key}_{idx}.jpg"
+                    dst_f = f"cctv/{key}_{idx + 1}.jpg"
+                    if os.path.exists(src_f):
+                        shutil.copyfile(src_f, dst_f)
+
+                # Simpan gambar baharu sebagai slot #1
+                with open(f"cctv/{key}_1.jpg", "wb") as ft:
                     ft.write(r_img.content)
 
-                hasil["cctv"][key] = {
+                sejarah_cam.insert(0, {
                     "hash": hash_baru,
-                    "masa_terkini": MASA_JAM,
-                    "masa_sebelum": masa_sebelum_baru
-                }
+                    "masa": MASA_PENDEK
+                })
+                sejarah_cam = sejarah_cam[:5]
             else:
-                if not os.path.exists(path_terkini):
-                    with open(path_terkini, "wb") as ft:
+                if not os.path.exists(f"cctv/{key}_1.jpg"):
+                    with open(f"cctv/{key}_1.jpg", "wb") as ft:
                         ft.write(r_img.content)
-                if not os.path.exists(path_sebelum):
-                    shutil.copyfile(path_terkini, path_sebelum)
-                hasil["cctv"][key] = {
-                    "hash": hash_lama or hash_baru,
-                    "masa_terkini": masa_terkini_lama,
-                    "masa_sebelum": masa_sebelum_lama
-                }
+
+            hasil["cctv"][key] = {
+                "nama": cam["nama"],
+                "hash": hash_baru,
+                "sejarah": sejarah_cam
+            }
     except Exception:
         pass
 
