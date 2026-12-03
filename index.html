@@ -25,8 +25,11 @@
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
     .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
-    .forecast-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    .f-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; text-align: center; font-size: 12px; }
+    .forecast-strip { display: flex; overflow-x: auto; gap: 8px; margin-top: 12px; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .forecast-strip::-webkit-scrollbar { height: 6px; }
+    .forecast-strip::-webkit-scrollbar-track { background: #0f172a; border-radius: 99px; }
+    .forecast-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    .f-box { flex: 0 0 96px; scroll-snap-align: start; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 12px; }
     .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
     .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -82,9 +85,12 @@
     </div>
 
     <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
-      <div style="font-size:12px; font-weight:700; color:#94a3b8;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 3 JAM KE HADAPAN)</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span style="font-size:12px; font-weight:700; color:#94a3b8;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 24 JAM KE HADAPAN)</span>
+        <span style="font-size:10px; color:#38bdf8; font-weight:700;">Leret Kiri / Kanan ➔</span>
+      </div>
       <div class="forecast-strip" id="forecast-grid">
-        <div class="f-box" style="color:#94a3b8;">Memuatkan ramalan...</div>
+        <div class="f-box" style="color:#94a3b8;">Memuatkan...</div>
       </div>
     </div>
   </div>
@@ -255,10 +261,11 @@ async function muatData() {
     if (fc.length > 0) {
       document.getElementById("forecast-grid").innerHTML = fc.map(f => {
         const mmColor = f.mm >= 5 ? "#f97316" : (f.mm > 0 ? "#38bdf8" : "#22c55e");
-        return `<div class="f-box">
+        const borderStyle = f.mm >= 5 ? "border-color:#f97316;" : (f.mm > 0 ? "border-color:#0284c7;" : "");
+        return `<div class="f-box" style="${borderStyle}">
           <div style="color:#94a3b8; font-weight:700;">${f.jam}</div>
-          <div style="font-size:16px; font-weight:900; color:${mmColor}; margin:3px 0;">${f.mm} mm</div>
-          <div style="font-size:11px; color:#cbd5e1;">Peluang: ${f.kebarangkalian}%</div>
+          <div style="font-size:15px; font-weight:900; color:${mmColor}; margin:4px 0;">${f.mm} mm</div>
+          <div style="font-size:11px; color:#cbd5e1;">${f.kebarangkalian}%</div>
         </div>`;
       }).join("");
     }
