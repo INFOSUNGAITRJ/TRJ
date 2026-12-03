@@ -248,9 +248,9 @@ with sync_playwright() as p:
 
     browser.close()
 
-# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO
+# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO (24 JAM KE HADAPAN)
 try:
-    om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=1"
+    om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=2"
     r_om = requests.get(om_url, timeout=15)
     if r_om.status_code == 200:
         j_om = r_om.json()
@@ -261,7 +261,7 @@ try:
         jam_semasa = NOW.strftime("%Y-%m-%dT%H:00")
         slot = []
         for i, t_str in enumerate(times):
-            if t_str >= jam_semasa and len(slot) < 4:
+            if t_str >= jam_semasa and len(slot) < 24:
                 slot.append({
                     "jam": t_str.split("T")[1],
                     "mm": precips[i] if i < len(precips) else 0,
