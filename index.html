@@ -34,17 +34,20 @@
     .wl-tag-latest { background: #38bdf8; color: #0f172a; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; display: inline-block; margin-bottom: 4px; letter-spacing: 0.4px; }
     .wl-tag-old { color: #94a3b8; font-size: 10px; font-weight: 700; margin-bottom: 4px; }
 
-    /* CCTV Sebelah-Menyebelah (Terkini vs Sebelum) */
-    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .cam-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .cam-pane { border-radius: 10px; overflow: hidden; background: #020617; display: flex; flex-direction: column; cursor: zoom-in; }
-    .cam-pane-now { border: 2px solid #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.18); }
-    .cam-pane-prev { border: 2px solid #eab308; opacity: 0.92; }
-    .cam-hdr-now { background: #16a34a; color: #ffffff; font-size: 13px; font-weight: 900; padding: 5px 8px; text-align: center; letter-spacing: 0.3px; }
-    .cam-hdr-prev { background: #854d0e; color: #fef08a; font-size: 13px; font-weight: 900; padding: 5px 8px; text-align: center; letter-spacing: 0.3px; }
-    .cam-img-box { position: relative; width: 100%; aspect-ratio: 4/3; background: #020617; }
+    /* CCTV Susun Ke Bawah (1 Lokasi Penuh Sebaris Supaya Gambar Besar) */
+    .cctv-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
+    .cam-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 640px) {
+      .cam-compare { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .cam-pane { border-radius: 10px; overflow: hidden; background: #020617; display: flex; flex-direction: column; }
+    .cam-pane-now { border: 2px solid #22c55e; box-shadow: 0 0 14px rgba(34, 197, 94, 0.2); }
+    .cam-pane-prev { border: 2px solid #eab308; opacity: 0.94; }
+    .cam-hdr-now { background: #16a34a; color: #ffffff; font-size: 14px; font-weight: 900; padding: 7px 10px; text-align: center; letter-spacing: 0.4px; }
+    .cam-hdr-prev { background: #854d0e; color: #fef08a; font-size: 14px; font-weight: 900; padding: 7px 10px; text-align: center; letter-spacing: 0.4px; }
+    .cam-img-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; }
     .cam-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cam-guide { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 7px 10px; margin-top: 9px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .cam-guide { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
 
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
@@ -54,14 +57,9 @@
     .forecast-strip::-webkit-scrollbar-track { background: #0f172a; border-radius: 99px; }
     .forecast-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
     .f-box { flex: 0 0 96px; scroll-snap-align: start; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 12px; }
-    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-block; }
     .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
     .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-
-    /* Modal Zoom Gambar */
-    .zoom-modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; padding: 16px; }
-    .zoom-modal.active { display: flex; }
-    .zoom-modal img { max-width: 100%; max-height: 80vh; border-radius: 10px; border: 2px solid #38bdf8; }
   </style>
 </head>
 <body>
@@ -111,65 +109,77 @@
     </div>
   </div>
 
-  <!-- 2. KAMERA CCTV (TERKINI VS SEBELUM) -->
-  <div class="cctv-grid">
-    <div class="card" style="margin:0; border-color:#22c55e;">
+  <!-- 2. KAMERA CCTV (BESAR & MENYUSUN KE BAWAH MENGIKUT LOKASI) -->
+  <div class="cctv-stack">
+    <!-- LOKASI 1 -->
+    <div class="card" style="margin:0; border: 2px solid #22c55e;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:11px; color:#22c55e; font-weight:800;">● CCTV UTAMA • SUNGAI KUANG</span><br><b style="font-size:15px;">Taman Rahmat Jaya</b></div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">JPS ↗</a>
+        <div>
+          <span style="font-size:11px; color:#22c55e; font-weight:800;">● CCTV 1 (UTAMA) • SUNGAI KUANG</span><br>
+          <b style="font-size:17px;">Taman Rahmat Jaya</b>
+        </div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
       </div>
       <div class="cam-compare">
-        <div class="cam-pane cam-pane-now" onclick="bukaZoom('img-cam1-now', 'Taman Rahmat Jaya — TERKINI')">
+        <div class="cam-pane cam-pane-now">
           <div class="cam-hdr-now" id="hdr-cam1-now">● TERKINI</div>
           <div class="cam-img-box"><img id="img-cam1-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="Terkini"></div>
         </div>
-        <div class="cam-pane cam-pane-prev" onclick="bukaZoom('img-cam1-prev', 'Taman Rahmat Jaya — SEBELUM')">
+        <div class="cam-pane cam-pane-prev">
           <div class="cam-hdr-prev" id="hdr-cam1-prev">◷ SEBELUM</div>
           <div class="cam-img-box"><img id="img-cam1-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="Sebelum"></div>
         </div>
       </div>
       <div class="cam-guide">
-        <b style="color:#4ade80;">Kiri (Hijau):</b> Gambar terkini • <b style="color:#fde047;">Kanan (Kuning):</b> Rakaman sebelumnya. <i>(Ketuk gambar untuk besarkan)</i>
+        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
       </div>
     </div>
 
+    <!-- LOKASI 2 -->
     <div class="card" style="margin:0;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:11px; color:#38bdf8; font-weight:800;">● CCTV KAMPUNG • SUNGAI BULOH</span><br><b style="font-size:15px;">Kg. Melayu Sri Kundang</b></div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">JPS ↗</a>
+        <div>
+          <span style="font-size:11px; color:#38bdf8; font-weight:800;">● CCTV 2 (KAMPUNG) • SUNGAI BULOH</span><br>
+          <b style="font-size:17px;">Kg. Melayu Sri Kundang</b>
+        </div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-compare">
-        <div class="cam-pane cam-pane-now" onclick="bukaZoom('img-cam2-now', 'Kg. Melayu Sri Kundang — TERKINI')">
+        <div class="cam-pane cam-pane-now">
           <div class="cam-hdr-now" id="hdr-cam2-now">● TERKINI</div>
           <div class="cam-img-box"><img id="img-cam2-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="Terkini"></div>
         </div>
-        <div class="cam-pane cam-pane-prev" onclick="bukaZoom('img-cam2-prev', 'Kg. Melayu Sri Kundang — SEBELUM')">
+        <div class="cam-pane cam-pane-prev">
           <div class="cam-hdr-prev" id="hdr-cam2-prev">◷ SEBELUM</div>
           <div class="cam-img-box"><img id="img-cam2-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="Sebelum"></div>
         </div>
       </div>
       <div class="cam-guide">
-        <b style="color:#4ade80;">Kiri (Hijau):</b> Gambar terkini • <b style="color:#fde047;">Kanan (Kuning):</b> Rakaman sebelumnya. <i>(Ketuk gambar untuk besarkan)</i>
+        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
       </div>
     </div>
 
+    <!-- LOKASI 3 -->
     <div class="card" style="margin:0;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span style="font-size:11px; color:#a78bfa; font-weight:800;">● CCTV HULU • SUNGAI GONG</span><br><b style="font-size:15px;">Jalan B27 Rawang</b></div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">JPS ↗</a>
+        <div>
+          <span style="font-size:11px; color:#a78bfa; font-weight:800;">● CCTV 3 (HULU) • SUNGAI GONG</span><br>
+          <b style="font-size:17px;">Jalan B27 Rawang</b>
+        </div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
       </div>
       <div class="cam-compare">
-        <div class="cam-pane cam-pane-now" onclick="bukaZoom('img-cam3-now', 'Jalan B27 Rawang — TERKINI')">
+        <div class="cam-pane cam-pane-now">
           <div class="cam-hdr-now" id="hdr-cam3-now">● TERKINI</div>
           <div class="cam-img-box"><img id="img-cam3-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="Terkini"></div>
         </div>
-        <div class="cam-pane cam-pane-prev" onclick="bukaZoom('img-cam3-prev', 'Jalan B27 Rawang — SEBELUM')">
+        <div class="cam-pane cam-pane-prev">
           <div class="cam-hdr-prev" id="hdr-cam3-prev">◷ SEBELUM</div>
           <div class="cam-img-box"><img id="img-cam3-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="Sebelum"></div>
         </div>
       </div>
       <div class="cam-guide">
-        <b style="color:#4ade80;">Kiri (Hijau):</b> Gambar terkini • <b style="color:#fde047;">Kanan (Kuning):</b> Rakaman sebelumnya. <i>(Ketuk gambar untuk besarkan)</i>
+        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
       </div>
     </div>
   </div>
@@ -196,30 +206,11 @@
   </div>
 </div>
 
-<!-- MODAL BESARKAN GAMBAR CCTV -->
-<div class="zoom-modal" id="zoom-modal" onclick="tutupZoom()">
-  <div id="zoom-title" style="color:#38bdf8; font-size:16px; font-weight:900; margin-bottom:10px;"></div>
-  <img id="zoom-img" src="" alt="Paparan Besar CCTV">
-  <button class="btn" style="margin-top:12px; font-size:13px; padding:8px 18px;" onclick="tutupZoom()">Tutup Paparan ✕</button>
-</div>
-
 <script>
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxxC8fVqkEMtX4BwlSbI0ome3_iTEA7BUPWe7A3I2Fcmba0W6htia3i9Yv2ywC-oJLV/exec";
 let prevAras = null;
 let prevMasa = null;
 let sejarahSimpanan = [];
-
-function bukaZoom(imgId, tajuk) {
-  const src = document.getElementById(imgId)?.src;
-  if (!src) return;
-  document.getElementById("zoom-img").src = src;
-  document.getElementById("zoom-title").innerText = tajuk;
-  document.getElementById("zoom-modal").classList.add("active");
-}
-
-function tutupZoom() {
-  document.getElementById("zoom-modal").classList.remove("active");
-}
 
 function ringkasMasa(masaStr) {
   if (!masaStr || masaStr === "-") return "-";
