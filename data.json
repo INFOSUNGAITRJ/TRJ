@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "04/12/2026 02:15:38",
-  "dikemaskini_iso": "2026-12-04T02:15:38.154451+08:00",
+  "dikemaskini_pada": "04/12/2026 02:21:01",
+  "dikemaskini_iso": "2026-12-04T02:21:01.433593+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.555,
-      "beza": -0.012,
-      "aras_sebelum": 21.567,
-      "masa_sebelum": "04/12/2026 00:30:00",
-      "masa_jps": "04/12/2026 00:45:00",
+      "aras": 21.507,
+      "beza": -0.048,
+      "aras_sebelum": 21.555,
+      "masa_sebelum": "04/12/2026 00:45:00",
+      "masa_jps": "04/12/2026 02:15:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.507,
+          "masa_jps": "04/12/2026 02:15:00",
+          "beza": -0.048
+        },
         {
           "aras": 21.555,
           "masa_jps": "04/12/2026 00:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.584,
           "masa_jps": "04/12/2026 00:00:00",
           "beza": -0.022
-        },
-        {
-          "aras": 21.606,
-          "masa_jps": "03/12/2026 23:45:00",
-          "beza": -0.008
         }
       ]
     }
@@ -53,7 +53,7 @@
       "nama": "Taman Desa Kundang",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "04/12/2026 00:45:00",
+      "masa_jps": "04/12/2026 02:15:00",
       "sedang_hujan": false,
       "mula_teks": "03/12 07:20 PM",
       "mula_iso": "2026-12-03T19:20:47.328978+08:00",
@@ -284,8 +284,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "e55e9e2b0cecf262b1019a5091234438",
+      "hash": "8a5861efb3c69ca188793c25acfc308e",
       "sejarah": [
+        {
+          "hash": "8a5861efb3c69ca188793c25acfc308e",
+          "masa": "04/12 02:21 AM"
+        },
         {
           "hash": "e55e9e2b0cecf262b1019a5091234438",
           "masa": "04/12 02:15 AM"
@@ -301,10 +305,6 @@
         {
           "hash": "a62656831f3368b5390bfcc1afe1995d",
           "masa": "04/12 02:00 AM"
-        },
-        {
-          "hash": "d1c8fad5cb0927cad61567f7fb7e0e49",
-          "masa": "04/12 01:55 AM"
         }
       ]
     }
