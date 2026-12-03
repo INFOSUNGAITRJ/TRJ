@@ -34,32 +34,35 @@
     .wl-tag-latest { background: #38bdf8; color: #0f172a; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; display: inline-block; margin-bottom: 4px; letter-spacing: 0.4px; }
     .wl-tag-old { color: #94a3b8; font-size: 10px; font-weight: 700; margin-bottom: 4px; }
 
-    /* CCTV Susun Ke Bawah (1 Lokasi Penuh Sebaris Supaya Gambar Besar) */
-    .cctv-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
-    .cam-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    @media (max-width: 640px) {
-      .cam-compare { grid-template-columns: 1fr; gap: 10px; }
-    }
-    .cam-pane { border-radius: 10px; overflow: hidden; background: #020617; display: flex; flex-direction: column; }
-    .cam-pane-now { border: 2px solid #22c55e; box-shadow: 0 0 14px rgba(34, 197, 94, 0.2); }
-    .cam-pane-prev { border: 2px solid #eab308; opacity: 0.94; }
-    .cam-hdr-now { background: #16a34a; color: #ffffff; font-size: 14px; font-weight: 900; padding: 7px 10px; text-align: center; letter-spacing: 0.4px; }
-    .cam-hdr-prev { background: #854d0e; color: #fef08a; font-size: 14px; font-weight: 900; padding: 7px 10px; text-align: center; letter-spacing: 0.4px; }
-    .cam-img-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; }
-    .cam-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cam-guide { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
-
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
-    .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
-    .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
-    .forecast-strip { display: flex; overflow-x: auto; gap: 8px; margin-top: 12px; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    /* Ramalan Hujan 24 Jam */
+    .forecast-strip { display: flex; overflow-x: auto; gap: 8px; margin-top: 10px; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
     .forecast-strip::-webkit-scrollbar { height: 6px; }
     .forecast-strip::-webkit-scrollbar-track { background: #0f172a; border-radius: 99px; }
     .forecast-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
     .f-box { flex: 0 0 96px; scroll-snap-align: start; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 12px; }
-    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-block; }
+
+    /* CCTV Tunggal Besar + Pautan Galeri 5 Gambar */
+    .cctv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
+    .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-time { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid #334155; }
+    .cam-hist-link { display: block; width: 100%; text-align: center; margin-top: 10px; padding: 9px 12px; background: #0f172a; border: 1px solid #0284c7; color: #38bdf8; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .cam-hist-link:hover { background: #0c4a6e; color: #fff; }
+
+    /* Taburan Hujan */
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
+    .btn { background: #0284c7; color: #fff; text-decoration: none; border: none; cursor: pointer; padding: 6px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; display: inline-block; }
     .btn-dark { background: #334155; padding: 5px 10px; font-size: 11px; border-radius: 6px; }
     .sec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    /* Modal Galeri 5 Gambar CCTV */
+    .galeri-modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 9999; overflow-y: auto; padding: 16px; }
+    .galeri-modal.active { display: block; }
+    .galeri-box { max-width: 760px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; }
+    .galeri-item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+    .galeri-item img { width: 100%; display: block; }
   </style>
 </head>
 <body>
@@ -67,7 +70,7 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Sambungan Terus JPS • 3 CCTV Bandingan</div>
+      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Sambungan Terus JPS • 3 CCTV</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
       Semakan Langsung: <b id="masa-semak" style="color:#22c55e;">Menyambung...</b><br>
@@ -109,82 +112,63 @@
     </div>
   </div>
 
-  <!-- 2. KAMERA CCTV (BESAR & MENYUSUN KE BAWAH MENGIKUT LOKASI) -->
-  <div class="cctv-stack">
-    <!-- LOKASI 1 -->
-    <div class="card" style="margin:0; border: 2px solid #22c55e;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <span style="font-size:11px; color:#22c55e; font-weight:800;">● CCTV 1 (UTAMA) • SUNGAI KUANG</span><br>
-          <b style="font-size:17px;">Taman Rahmat Jaya</b>
-        </div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
-      </div>
-      <div class="cam-compare">
-        <div class="cam-pane cam-pane-now">
-          <div class="cam-hdr-now" id="hdr-cam1-now">● TERKINI</div>
-          <div class="cam-img-box"><img id="img-cam1-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="Terkini"></div>
-        </div>
-        <div class="cam-pane cam-pane-prev">
-          <div class="cam-hdr-prev" id="hdr-cam1-prev">◷ SEBELUM</div>
-          <div class="cam-img-box"><img id="img-cam1-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="Sebelum"></div>
-        </div>
-      </div>
-      <div class="cam-guide">
-        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
-      </div>
+  <!-- 2. RAMALAN HUJAN SETEMPAT 24 JAM (DINAIKKAN DI BAWAH WATER LEVEL) -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <span style="font-size:13px; font-weight:800; color:#e2e8f0;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 24 JAM KE HADAPAN)</span>
+      <span style="font-size:11px; color:#38bdf8; font-weight:700;">Leret Kiri / Kanan ➔</span>
     </div>
-
-    <!-- LOKASI 2 -->
-    <div class="card" style="margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <span style="font-size:11px; color:#38bdf8; font-weight:800;">● CCTV 2 (KAMPUNG) • SUNGAI BULOH</span><br>
-          <b style="font-size:17px;">Kg. Melayu Sri Kundang</b>
-        </div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
-      </div>
-      <div class="cam-compare">
-        <div class="cam-pane cam-pane-now">
-          <div class="cam-hdr-now" id="hdr-cam2-now">● TERKINI</div>
-          <div class="cam-img-box"><img id="img-cam2-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="Terkini"></div>
-        </div>
-        <div class="cam-pane cam-pane-prev">
-          <div class="cam-hdr-prev" id="hdr-cam2-prev">◷ SEBELUM</div>
-          <div class="cam-img-box"><img id="img-cam2-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="Sebelum"></div>
-        </div>
-      </div>
-      <div class="cam-guide">
-        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
-      </div>
-    </div>
-
-    <!-- LOKASI 3 -->
-    <div class="card" style="margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <span style="font-size:11px; color:#a78bfa; font-weight:800;">● CCTV 3 (HULU) • SUNGAI GONG</span><br>
-          <b style="font-size:17px;">Jalan B27 Rawang</b>
-        </div>
-        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
-      </div>
-      <div class="cam-compare">
-        <div class="cam-pane cam-pane-now">
-          <div class="cam-hdr-now" id="hdr-cam3-now">● TERKINI</div>
-          <div class="cam-img-box"><img id="img-cam3-now" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="Terkini"></div>
-        </div>
-        <div class="cam-pane cam-pane-prev">
-          <div class="cam-hdr-prev" id="hdr-cam3-prev">◷ SEBELUM</div>
-          <div class="cam-img-box"><img id="img-cam3-prev" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="Sebelum"></div>
-        </div>
-      </div>
-      <div class="cam-guide">
-        <b style="color:#4ade80;">Gambar Hijau (TERKINI):</b> Keadaan air semasa • <b style="color:#fde047;">Gambar Kuning (SEBELUM):</b> Rakaman terdahulu untuk perbandingan paras air pada tebing.
-      </div>
+    <div class="forecast-strip" id="forecast-grid">
+      <div class="f-box" style="color:#94a3b8;">Memuatkan...</div>
     </div>
   </div>
 
-  <!-- 3. TABURAN HUJAN & RAMALAN 24 JAM -->
+  <!-- 3. KAMERA CCTV (BESAR + 1 PAUTAN SEJARAH 5 GAMBAR SETIAP LOKASI) -->
+  <div class="cctv-grid">
+    <div class="card" style="margin:0; border-color:#22c55e;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#22c55e; font-weight:800;">● CCTV UTAMA • SUNGAI KUANG</span><br><b style="font-size:15px;">Taman Rahmat Jaya</b></div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn">Kamera JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya">
+        <span class="cam-time" id="time-cam1">JPS Live</span>
+      </div>
+      <button class="cam-hist-link" onclick="bukaGaleri('cam1', 'Taman Rahmat Jaya', '232')">
+        📂 Lihat Sejarah 5 Gambar Terakhir ➔
+      </button>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#38bdf8; font-weight:800;">● CCTV KAMPUNG • SUNGAI BULOH</span><br><b style="font-size:15px;">Kg. Melayu Sri Kundang</b></div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang">
+        <span class="cam-time" id="time-cam2">JPS Live</span>
+      </div>
+      <button class="cam-hist-link" onclick="bukaGaleri('cam2', 'Kg. Melayu Sri Kundang', '3')">
+        📂 Lihat Sejarah 5 Gambar Terakhir ➔
+      </button>
+    </div>
+
+    <div class="card" style="margin:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div><span style="font-size:10px; color:#a78bfa; font-weight:800;">● CCTV HULU • SUNGAI GONG</span><br><b style="font-size:15px;">Jalan B27 Rawang</b></div>
+        <a href="https://infobanjirjps.selangor.gov.my/camera-district.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Kamera JPS ↗</a>
+      </div>
+      <div class="cam-wrap">
+        <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang">
+        <span class="cam-time" id="time-cam3">JPS Live</span>
+      </div>
+      <button class="cam-hist-link" onclick="bukaGaleri('cam3', 'Jalan B27 Rawang', '230')">
+        📂 Lihat Sejarah 5 Gambar Terakhir ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. TABURAN HUJAN (RAINFALL) & DIARI MASA HUJAN -->
   <div class="card">
     <div class="sec-title">
       <span>TABURAN HUJAN (RAINFALL) & DIARI MASA HUJAN</span>
@@ -193,16 +177,23 @@
     <div class="grid-cards" id="rf-grid">
       <div class="sub-card" style="color:#94a3b8; font-size:13px;">Menunggu data Rainfall...</div>
     </div>
+  </div>
+</div>
 
-    <div style="margin-top:14px; border-top:1px solid #334155; padding-top:12px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span style="font-size:12px; font-weight:700; color:#94a3b8;">RAMALAN HUJAN SETEMPAT (KG. MELAYU SRI KUNDANG — 24 JAM KE HADAPAN)</span>
-        <span style="font-size:10px; color:#38bdf8; font-weight:700;">Leret Kiri / Kanan ➔</span>
+<!-- MODAL GALERI 5 GAMBAR SEJARAH CCTV -->
+<div class="galeri-modal" id="galeri-modal" onclick="if(event.target===this) tutupGaleri()">
+  <div class="galeri-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+      <div>
+        <div style="font-size:11px; color:#38bdf8; font-weight:800;">REKOD 5 GAMBAR UNIK TERAKHIR</div>
+        <div id="galeri-tajuk" style="font-size:17px; font-weight:900; color:#fff;"></div>
       </div>
-      <div class="forecast-strip" id="forecast-grid">
-        <div class="f-box" style="color:#94a3b8;">Memuatkan...</div>
-      </div>
+      <button class="btn" style="background:#dc2626; font-size:12px; padding:7px 14px;" onclick="tutupGaleri()">Tutup ✕</button>
     </div>
+    <div style="font-size:12px; color:#94a3b8; margin-bottom:12px;">
+      Disusun dari rakaman paling baharu (#1) hingga terdahulu (#5). Rujuk cap tarikh & jam rasmi di penjuru gambar JPS.
+    </div>
+    <div id="galeri-kandungan"></div>
   </div>
 </div>
 
@@ -211,6 +202,44 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbxxC8fVqkEMtX4BwlSbI0om
 let prevAras = null;
 let prevMasa = null;
 let sejarahSimpanan = [];
+let dataCctvGlobal = {};
+
+function bukaGaleri(camKey, namaLokasi, camId) {
+  const modal = document.getElementById("galeri-modal");
+  const tajuk = document.getElementById("galeri-tajuk");
+  const bekas = document.getElementById("galeri-kandungan");
+  const ts = Math.floor(Date.now() / 1000);
+
+  tajuk.innerText = namaLokasi;
+  const info = dataCctvGlobal[camKey] || {};
+  const senarai = Array.isArray(info.sejarah) && info.sejarah.length > 0
+    ? info.sejarah
+    : [{ masa: "Terkini" }];
+
+  bekas.innerHTML = senarai.map((item, idx) => {
+    const slotNum = idx + 1;
+    const isFirst = idx === 0;
+    const label = isFirst
+      ? `<span style="background:#16a34a; color:#fff; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:900;">#1 TERKINI</span>`
+      : `<span style="background:#334155; color:#e2e8f0; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:800;">REKOD #${slotNum}</span>`;
+
+    return `<div class="galeri-item" style="${isFirst ? 'border:2px solid #22c55e;' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#1e293b;">
+        ${label}
+        <span style="font-size:12px; color:#cbd5e1; font-weight:700;">Disimpan: ${item.masa || '-'}</span>
+      </div>
+      <img src="cctv/${camKey}_${slotNum}.jpg?ts=${ts}"
+           onerror="this.onerror=null; this.src='https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/${camId}.jpg?ts=${ts}';"
+           alt="${namaLokasi} #${slotNum}">
+    </div>`;
+  }).join("");
+
+  modal.classList.add("active");
+}
+
+function tutupGaleri() {
+  document.getElementById("galeri-modal").classList.remove("active");
+}
 
 function ringkasMasa(masaStr) {
   if (!masaStr || masaStr === "-") return "-";
@@ -331,36 +360,19 @@ async function tarikSungaiLive() {
   } catch (e) {}
 }
 
-function muatCctv(cctvMeta) {
+function muatCctv() {
   const ts = Math.floor(Date.now() / 1000);
-  const cams = [
-    { key: "cam1", id: "232" },
-    { key: "cam2", id: "3" },
-    { key: "cam3", id: "230" }
+  const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+  const list = [
+    { img: "img-cam1", txt: "time-cam1", id: "232" },
+    { img: "img-cam2", txt: "time-cam2", id: "3" },
+    { img: "img-cam3", txt: "time-cam3", id: "230" }
   ];
-  cams.forEach(c => {
-    const info = (cctvMeta && cctvMeta[c.key]) || {};
-    const imgNow = document.getElementById(`img-${c.key}-now`);
-    const imgPrev = document.getElementById(`img-${c.key}-prev`);
-    const hdrNow = document.getElementById(`hdr-${c.key}-now`);
-    const hdrPrev = document.getElementById(`hdr-${c.key}-prev`);
-
-    if (imgNow) {
-      imgNow.onerror = function() {
-        this.onerror = null;
-        this.src = `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/${c.id}.jpg?ts=${ts}`;
-      };
-      imgNow.src = `cctv/${c.key}_terkini.jpg?ts=${ts}`;
-    }
-    if (imgPrev) {
-      imgPrev.onerror = function() {
-        this.onerror = null;
-        this.src = `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/${c.id}.jpg?ts=${ts}`;
-      };
-      imgPrev.src = `cctv/${c.key}_sebelum.jpg?ts=${ts}`;
-    }
-    if (hdrNow) hdrNow.innerText = `● TERKINI (${info.masa_terkini || 'Live'})`;
-    if (hdrPrev) hdrPrev.innerText = `◷ SEBELUM (${info.masa_sebelum || '-'})`;
+  list.forEach(c => {
+    const el = document.getElementById(c.img);
+    const tx = document.getElementById(c.txt);
+    if (el) el.src = `https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/${c.id}.jpg?ts=${ts}`;
+    if (tx) tx.innerText = `JPS Live • ${masa}`;
   });
 }
 
@@ -370,7 +382,7 @@ async function muatData() {
     if (!res.ok) return;
     const data = await res.json();
 
-    muatCctv(data.cctv || {});
+    dataCctvGlobal = data.cctv || {};
 
     const utama = data.water_level && data.water_level.kundang_f2;
     if (utama) {
@@ -431,9 +443,10 @@ async function muatData() {
   } catch (e) {}
 }
 
-muatCctv({});
+muatCctv();
 muatData();
 tarikSungaiLive();
+setInterval(muatCctv, 180000);
 setInterval(tarikSungaiLive, 180000);
 setInterval(muatData, 60000);
 </script>
