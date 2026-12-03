@@ -17,11 +17,23 @@
     .trend-pill { padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
     .level-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 4px 0; }
     .level-big { font-size: 42px; font-weight: 900; line-height: 1; }
-    .prev-note { font-size: 12px; color: #cbd5e1; background: #0f172a; padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 4px; border: 1px solid #334155; }
     .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0; }
     .bar-fill { height: 100%; transition: width 0.5s ease; }
     .thresholds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 11px; }
     .t-box { padding: 7px; border-radius: 8px; }
+
+    /* Barisan 5 Sejarah Bacaan Paras Air (Gaya A) */
+    .wl-history-wrap { margin-top: 10px; }
+    .wl-history-title { font-size: 11px; font-weight: 700; color: #94a3b8; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+    .wl-history-strip { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; align-items: stretch; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .wl-history-strip::-webkit-scrollbar { height: 6px; }
+    .wl-history-strip::-webkit-scrollbar-track { background: #0f172a; border-radius: 99px; }
+    .wl-history-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    .wl-hist-box { flex: 0 0 116px; scroll-snap-align: start; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 9px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+    .wl-hist-latest { flex: 0 0 142px; background: linear-gradient(145deg, #0c4a6e, #1e293b); border: 2px solid #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.22); padding: 10px; }
+    .wl-tag-latest { background: #38bdf8; color: #0f172a; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; display: inline-block; margin-bottom: 4px; letter-spacing: 0.4px; }
+    .wl-tag-old { color: #94a3b8; font-size: 10px; font-weight: 700; margin-bottom: 4px; }
+
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 12px; }
     .sub-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
     .rain-diary { background: #1e293b; border-radius: 7px; padding: 7px 9px; margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
@@ -64,8 +76,19 @@
       <div class="level-big" id="main-level" style="color:#38bdf8;">--.--- <span style="font-size:16px; color:#94a3b8;">m</span></div>
       <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.000m KEKAL</div>
     </div>
-    <div id="main-prev" class="prev-note">Bacaan Sebelumnya: -</div>
-    <div style="font-size:12px; color:#94a3b8; margin-top:6px;" id="main-time">Kemaskini Rasmi JPS: -</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:4px;" id="main-time">Kemaskini Rasmi JPS: -</div>
+
+    <!-- 5 BACAAN TERAKHIR (GAYA A) -->
+    <div class="wl-history-wrap">
+      <div class="wl-history-title">
+        <span>REKOD 5 BACAAN TERAKHIR JPS</span>
+        <span style="color:#38bdf8; font-size:10px;">Terkini ➔ Terdahulu</span>
+      </div>
+      <div class="wl-history-strip" id="wl-history-grid">
+        <div class="wl-hist-box wl-hist-latest" style="color:#94a3b8; font-size:12px;">Memuatkan rekod...</div>
+      </div>
+    </div>
+
     <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
     <div class="thresholds">
       <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>21.227m</b></div>
@@ -136,7 +159,55 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbxxC8fVqkEMtX4BwlSbI0om
 let prevAras = null;
 let prevMasa = null;
 
-function paparkanAras(aras, masaJps, sebAras, sebMasa) {
+function ringkasMasa(masaStr) {
+  if (!masaStr || masaStr === "-") return "-";
+  const bahagian = masaStr.trim().split(" ");
+  if (bahagian.length >= 2) {
+    return bahagian[1].slice(0, 5); // Ambil jam:minit cth 15:15
+  }
+  return masaStr;
+}
+
+function paparkanSejarah(senarai) {
+  const grid = document.getElementById("wl-history-grid");
+  if (!grid || !senarai || senarai.length === 0) return;
+
+  grid.innerHTML = senarai.map((item, idx) => {
+    const isLatest = idx === 0;
+    const val = Number(item.aras);
+    const bz = Number(item.beza || 0);
+
+    let valColor = "#4ade80";
+    if (val >= 23.7) valColor = "#f87171";
+    else if (val >= 23.2) valColor = "#fb923c";
+    else if (val >= 22.7) valColor = "#facc15";
+
+    let diffText = "▬ 0.000m";
+    let diffColor = "#94a3b8";
+    if (bz > 0.0005) {
+      diffText = `▲ +${bz.toFixed(3)}m`;
+      diffColor = "#fca5a5";
+    } else if (bz < -0.0005) {
+      diffText = `▼ ${bz.toFixed(3)}m`;
+      diffColor = "#86efac";
+    }
+
+    const labelAtas = isLatest
+      ? `<span class="wl-tag-latest">TERKINI</span>`
+      : `<div class="wl-tag-old">REKOD #${idx + 1}</div>`;
+
+    const masaPendek = ringkasMasa(item.masa_jps);
+
+    return `<div class="wl-hist-box ${isLatest ? 'wl-hist-latest' : ''}">
+      ${labelAtas}
+      <div style="font-size:${isLatest ? '13px' : '12px'}; font-weight:800; color:#e2e8f0;">${masaPendek}</div>
+      <div style="font-size:${isLatest ? '19px' : '15px'}; font-weight:900; color:${valColor}; margin:3px 0;">${val.toFixed(3)} m</div>
+      <div style="font-size:11px; font-weight:800; color:${diffColor};">${diffText}</div>
+    </div>`;
+  }).join("");
+}
+
+function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList) {
   let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
   if (aras >= 23.7) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
   else if (aras >= 23.2) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
@@ -161,11 +232,18 @@ function paparkanAras(aras, masaJps, sebAras, sebMasa) {
     trEl.style.background = "#1e293b"; trEl.style.color = "#94a3b8";
   }
 
-  const sVal = (sebAras !== null ? sebAras : aras).toFixed(3);
-  document.getElementById("main-prev").innerHTML = `Bacaan Sebelumnya: <b>${sVal} m</b> (${sebMasa || '-'})`;
   document.getElementById("main-time").innerHTML = `Kemaskini Rasmi JPS: <b>${masaJps}</b>`;
   document.getElementById("main-bar").style.width = pct + "%";
   document.getElementById("main-bar").style.background = color;
+
+  let senarai = Array.isArray(sejarahList) && sejarahList.length > 0 ? [...sejarahList] : [];
+  if (senarai.length === 0) {
+    senarai.push({ aras: aras, masa_jps: masaJps, beza: b });
+    if (sebMasa && sebMasa !== masaJps) {
+      senarai.push({ aras: sebAras, masa_jps: sebMasa, beza: 0 });
+    }
+  }
+  paparkanSejarah(senarai.slice(0, 5));
 }
 
 async function tarikSungaiLive() {
@@ -188,7 +266,7 @@ async function tarikSungaiLive() {
 
       prevAras = arasBaru;
       prevMasa = masaJps;
-      paparkanAras(arasBaru, masaJps, sA, sM);
+      paparkanAras(arasBaru, masaJps, sA, sM, null);
 
       const kini = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       document.getElementById("masa-semak").innerText = `Live (${kini})`;
@@ -220,10 +298,16 @@ async function muatData() {
     const data = await res.json();
 
     const utama = data.water_level && data.water_level.kundang_f2;
-    if (utama && prevAras === null) {
+    if (utama) {
       prevAras = Number(utama.aras);
       prevMasa = utama.masa_jps;
-      paparkanAras(Number(utama.aras), utama.masa_jps, Number(utama.aras_sebelum || utama.aras), utama.masa_sebelum);
+      paparkanAras(
+        Number(utama.aras),
+        utama.masa_jps,
+        Number(utama.aras_sebelum || utama.aras),
+        utama.masa_sebelum,
+        utama.sejarah || []
+      );
       document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
     }
 
