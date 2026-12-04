@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "04/12/2026 11:45:41",
-  "dikemaskini_iso": "2026-12-04T11:45:41.173396+08:00",
+  "dikemaskini_pada": "04/12/2026 11:50:38",
+  "dikemaskini_iso": "2026-12-04T11:50:38.308159+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.461,
-      "beza": 0.004,
-      "aras_sebelum": 21.457,
-      "masa_sebelum": "04/12/2026 11:15:00",
-      "masa_jps": "04/12/2026 11:30:00",
+      "aras": 21.462,
+      "beza": 0.001,
+      "aras_sebelum": 21.461,
+      "masa_sebelum": "04/12/2026 11:30:00",
+      "masa_jps": "04/12/2026 11:45:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.462,
+          "masa_jps": "04/12/2026 11:45:00",
+          "beza": 0.001
+        },
         {
           "aras": 21.461,
           "masa_jps": "04/12/2026 11:30:00",
@@ -37,11 +42,6 @@
           "aras": 21.445,
           "masa_jps": "04/12/2026 10:45:00",
           "beza": -0.007
-        },
-        {
-          "aras": 21.452,
-          "masa_jps": "04/12/2026 10:30:00",
-          "beza": 0.004
         }
       ]
     }
@@ -53,12 +53,12 @@
       "nama": "Taman Desa Kundang",
       "hujan_1jam": 0.5,
       "hujan_harian": 0.5,
-      "masa_jps": "04/12/2026 11:15:00",
+      "masa_jps": "04/12/2026 11:45:00",
       "sedang_hujan": true,
       "mula_teks": "04/12 11:20 AM",
       "mula_iso": "2026-12-04T11:20:47.967417+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "24 minit",
+      "tempoh": "29 minit",
       "pegun_sejak": "2026-12-04T11:20:47.967417+08:00"
     },
     "rf_batu_arang": {
@@ -67,7 +67,7 @@
       "nama": "Batu Arang",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "04/12/2026 11:15:00",
+      "masa_jps": "04/12/2026 11:30:00",
       "sedang_hujan": false,
       "mula_teks": "03/12 11:35 PM",
       "mula_iso": "2026-12-03T23:35:55.550130+08:00",
@@ -232,8 +232,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "db1a0fb7afe87efc6712d1ad422d92fb",
+      "hash": "4c7571755747fa801b130126ce40a600",
       "sejarah": [
+        {
+          "hash": "4c7571755747fa801b130126ce40a600",
+          "masa": "04/12 11:50 AM"
+        },
         {
           "hash": "db1a0fb7afe87efc6712d1ad422d92fb",
           "masa": "04/12 11:45 AM"
@@ -249,17 +253,17 @@
         {
           "hash": "c8d73b965b44c6dd9ba2c1367ffee1d2",
           "masa": "04/12 11:25 AM"
-        },
-        {
-          "hash": "d5c54079dab26aec29352aabb12af576",
-          "masa": "04/12 11:15 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "975f1e68e79ff496a6bfb0eeb73256a3",
+      "hash": "fadfb3b5ffe7d28f3fc0501f85e2f0be",
       "sejarah": [
+        {
+          "hash": "fadfb3b5ffe7d28f3fc0501f85e2f0be",
+          "masa": "04/12 11:50 AM"
+        },
         {
           "hash": "975f1e68e79ff496a6bfb0eeb73256a3",
           "masa": "04/12 11:40 AM"
@@ -275,17 +279,17 @@
         {
           "hash": "42fb4b3e53c088aa0993f6a49791b224",
           "masa": "04/12 11:15 AM"
-        },
-        {
-          "hash": "4c357cec8978333f780e4c552b573a38",
-          "masa": "04/12 11:10 AM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "72a0b488d2d23ebe49230bb232b84410",
+      "hash": "19d364023eb8fbb3d67aea438d6ea249",
       "sejarah": [
+        {
+          "hash": "19d364023eb8fbb3d67aea438d6ea249",
+          "masa": "04/12 11:50 AM"
+        },
         {
           "hash": "72a0b488d2d23ebe49230bb232b84410",
           "masa": "04/12 11:45 AM"
@@ -301,10 +305,6 @@
         {
           "hash": "27c635b9ef1504bd377374a248551f87",
           "masa": "04/12 11:30 AM"
-        },
-        {
-          "hash": "c90b6caa94f84fe3b7bbf7ef77ed3b11",
-          "masa": "04/12 11:25 AM"
         }
       ]
     }
