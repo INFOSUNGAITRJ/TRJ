@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "06/12/2026 06:00:52",
-  "dikemaskini_iso": "2026-12-06T06:00:52.005040+08:00",
+  "dikemaskini_pada": "06/12/2026 06:05:36",
+  "dikemaskini_iso": "2026-12-06T06:05:36.523863+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": 0.001,
       "aras_sebelum": 21.382,
       "masa_sebelum": "06/12/2026 05:30:00",
-      "masa_jps": "06/12/2026 05:45:00",
+      "masa_jps": "06/12/2026 06:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.383,
+          "masa_jps": "06/12/2026 06:00:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.383,
           "masa_jps": "06/12/2026 05:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.39,
           "masa_jps": "06/12/2026 05:00:00",
           "beza": 0.007
-        },
-        {
-          "aras": 21.383,
-          "masa_jps": "06/12/2026 04:45:00",
-          "beza": 0.0
         }
       ]
     }
@@ -53,7 +53,7 @@
       "nama": "Taman Desa Kundang",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "06/12/2026 05:30:00",
+      "masa_jps": "06/12/2026 06:00:00",
       "sedang_hujan": false,
       "mula_teks": "05/12 12:25 AM",
       "mula_iso": "2026-12-05T00:25:34.585156+08:00",
@@ -67,7 +67,7 @@
       "nama": "Batu Arang",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "06/12/2026 05:30:00",
+      "masa_jps": "06/12/2026 05:45:00",
       "sedang_hujan": false,
       "mula_teks": "04/12 08:05 PM",
       "mula_iso": "2026-12-04T20:05:37.277557+08:00",
@@ -232,8 +232,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "15620aada274f680a46f297a53139245",
+      "hash": "12b953486031ca1c5d7c5154411853a6",
       "sejarah": [
+        {
+          "hash": "12b953486031ca1c5d7c5154411853a6",
+          "masa": "06/12 06:05 AM"
+        },
         {
           "hash": "15620aada274f680a46f297a53139245",
           "masa": "06/12 06:00 AM"
@@ -249,10 +253,6 @@
         {
           "hash": "4a3479c48a2c99ba611ff4bea04cf310",
           "masa": "06/12 05:45 AM"
-        },
-        {
-          "hash": "3daa2ab3291889e2b8d43321e6dece1c",
-          "masa": "06/12 05:40 AM"
         }
       ]
     },
@@ -284,8 +284,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "7e535543d64675cb65a238dfeec33b2b",
+      "hash": "9e3f6045433971181ebedbde1eebdc83",
       "sejarah": [
+        {
+          "hash": "9e3f6045433971181ebedbde1eebdc83",
+          "masa": "06/12 06:05 AM"
+        },
         {
           "hash": "7e535543d64675cb65a238dfeec33b2b",
           "masa": "06/12 06:00 AM"
@@ -301,10 +305,6 @@
         {
           "hash": "a0fbe4e2c6e80f730cced9fd18648bf9",
           "masa": "06/12 05:45 AM"
-        },
-        {
-          "hash": "80e65b325e62475a3e8c18e193c2425c",
-          "masa": "06/12 05:40 AM"
         }
       ]
     }
