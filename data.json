@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "07/12/2026 00:00:58",
-  "dikemaskini_iso": "2026-12-07T00:00:58.214886+08:00",
+  "dikemaskini_pada": "07/12/2026 00:05:30",
+  "dikemaskini_iso": "2026-12-07T00:05:30.357137+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": 0.005,
       "aras_sebelum": 21.363,
       "masa_sebelum": "06/12/2026 23:15:00",
-      "masa_jps": "06/12/2026 23:45:00",
+      "masa_jps": "07/12/2026 00:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.368,
+          "masa_jps": "07/12/2026 00:00:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.368,
           "masa_jps": "06/12/2026 23:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.363,
           "masa_jps": "06/12/2026 23:00:00",
           "beza": 0.004
-        },
-        {
-          "aras": 21.359,
-          "masa_jps": "06/12/2026 22:45:00",
-          "beza": -0.003
         }
       ]
     }
@@ -58,7 +58,7 @@
       "mula_teks": "06/12 11:35 PM",
       "mula_iso": "2026-12-06T23:35:27.526077+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "25 minit",
+      "tempoh": "30 minit",
       "pegun_sejak": "2026-12-06T23:35:27.526077+08:00"
     },
     "rf_batu_arang": {
@@ -67,7 +67,7 @@
       "nama": "Batu Arang",
       "hujan_1jam": 0.0,
       "hujan_harian": 9.5,
-      "masa_jps": "06/12/2026 23:30:00",
+      "masa_jps": "06/12/2026 23:45:00",
       "sedang_hujan": false,
       "mula_teks": "06/12 04:05 PM",
       "mula_iso": "2026-12-06T16:05:33.017256+08:00",
@@ -232,8 +232,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "9c091b6b31b2a9cc63872748ed6f72c9",
+      "hash": "f50bc12df61128ffd66c8f5f29f73796",
       "sejarah": [
+        {
+          "hash": "f50bc12df61128ffd66c8f5f29f73796",
+          "masa": "07/12 12:05 AM"
+        },
         {
           "hash": "9c091b6b31b2a9cc63872748ed6f72c9",
           "masa": "07/12 12:00 AM"
@@ -249,10 +253,6 @@
         {
           "hash": "859b983572343b9469aec911dc7bd3d9",
           "masa": "06/12 11:45 PM"
-        },
-        {
-          "hash": "9a982f28a7ace854fbe7b6b7e7cd1934",
-          "masa": "06/12 11:40 PM"
         }
       ]
     },
