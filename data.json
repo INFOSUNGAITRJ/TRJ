@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "09/12/2026 21:00:55",
-  "dikemaskini_iso": "2026-12-09T21:00:55.624225+08:00",
+  "dikemaskini_pada": "09/12/2026 21:05:39",
+  "dikemaskini_iso": "2026-12-09T21:05:39.370865+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.465,
-      "beza": -0.014,
-      "aras_sebelum": 21.479,
-      "masa_sebelum": "09/12/2026 20:30:00",
-      "masa_jps": "09/12/2026 20:45:00",
+      "aras": 21.45,
+      "beza": -0.015,
+      "aras_sebelum": 21.465,
+      "masa_sebelum": "09/12/2026 20:45:00",
+      "masa_jps": "09/12/2026 21:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.45,
+          "masa_jps": "09/12/2026 21:00:00",
+          "beza": -0.015
+        },
         {
           "aras": 21.465,
           "masa_jps": "09/12/2026 20:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.535,
           "masa_jps": "09/12/2026 20:00:00",
           "beza": -0.032
-        },
-        {
-          "aras": 21.567,
-          "masa_jps": "09/12/2026 19:45:00",
-          "beza": -0.044
         }
       ]
     }
@@ -53,7 +53,7 @@
       "nama": "Taman Desa Kundang",
       "hujan_1jam": 0.0,
       "hujan_harian": 31.5,
-      "masa_jps": "09/12/2026 20:45:00",
+      "masa_jps": "09/12/2026 21:00:00",
       "sedang_hujan": false,
       "mula_teks": "09/12 06:35 PM",
       "mula_iso": "2026-12-09T18:35:29.677242+08:00",
@@ -67,7 +67,7 @@
       "nama": "Batu Arang",
       "hujan_1jam": 0.0,
       "hujan_harian": 13.5,
-      "masa_jps": "09/12/2026 20:30:00",
+      "masa_jps": "09/12/2026 20:45:00",
       "sedang_hujan": false,
       "mula_teks": "09/12 04:45 PM",
       "mula_iso": "2026-12-09T16:45:37.516078+08:00",
@@ -285,8 +285,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "9714c840ea1bcd32bedebaeba2bccfdf",
+      "hash": "955dcfbfb43d4effa87141bd7bc7bc80",
       "sejarah": [
+        {
+          "hash": "955dcfbfb43d4effa87141bd7bc7bc80",
+          "masa": "09/12 09:05 PM"
+        },
         {
           "hash": "9714c840ea1bcd32bedebaeba2bccfdf",
           "masa": "09/12 09:00 PM"
@@ -302,10 +306,6 @@
         {
           "hash": "8466c2789d7bb50df209904c825ff24b",
           "masa": "09/12 08:45 PM"
-        },
-        {
-          "hash": "74d5e8dacba5ab7874b9c5629978ec2b",
-          "masa": "09/12 08:40 PM"
         }
       ]
     }
