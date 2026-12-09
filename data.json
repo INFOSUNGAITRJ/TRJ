@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "09/12/2026 19:01:02",
-  "dikemaskini_iso": "2026-12-09T19:01:02.818117+08:00",
+  "dikemaskini_pada": "09/12/2026 19:05:33",
+  "dikemaskini_iso": "2026-12-09T19:05:33.744612+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.664,
-      "beza": 0.039,
-      "aras_sebelum": 21.625,
-      "masa_sebelum": "09/12/2026 18:25:00",
-      "masa_jps": "09/12/2026 18:45:00",
+      "aras": 21.653,
+      "beza": -0.011,
+      "aras_sebelum": 21.664,
+      "masa_sebelum": "09/12/2026 18:45:00",
+      "masa_jps": "09/12/2026 19:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.653,
+          "masa_jps": "09/12/2026 19:00:00",
+          "beza": -0.011
+        },
         {
           "aras": 21.664,
           "masa_jps": "09/12/2026 18:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.656,
           "masa_jps": "09/12/2026 18:00:00",
           "beza": -0.09
-        },
-        {
-          "aras": 21.746,
-          "masa_jps": "09/12/2026 17:45:00",
-          "beza": -0.062
         }
       ]
     }
@@ -53,7 +53,7 @@
       "nama": "Taman Desa Kundang",
       "hujan_1jam": 0.0,
       "hujan_harian": 31.5,
-      "masa_jps": "09/12/2026 18:45:00",
+      "masa_jps": "09/12/2026 19:00:00",
       "sedang_hujan": false,
       "mula_teks": "09/12 06:35 PM",
       "mula_iso": "2026-12-09T18:35:29.677242+08:00",
@@ -67,7 +67,7 @@
       "nama": "Batu Arang",
       "hujan_1jam": 0.0,
       "hujan_harian": 13.5,
-      "masa_jps": "09/12/2026 18:30:00",
+      "masa_jps": "09/12/2026 18:45:00",
       "sedang_hujan": false,
       "mula_teks": "09/12 04:45 PM",
       "mula_iso": "2026-12-09T16:45:37.516078+08:00",
@@ -112,67 +112,67 @@
     {
       "jam": "19:00",
       "mm": 4.5,
-      "kebarangkalian": 85
+      "kebarangkalian": 89
     },
     {
       "jam": "20:00",
       "mm": 1.9,
-      "kebarangkalian": 75
+      "kebarangkalian": 82
     },
     {
       "jam": "21:00",
       "mm": 4.6,
-      "kebarangkalian": 69
+      "kebarangkalian": 77
     },
     {
       "jam": "22:00",
       "mm": 1.2,
-      "kebarangkalian": 64
+      "kebarangkalian": 73
     },
     {
       "jam": "23:00",
       "mm": 2.7,
-      "kebarangkalian": 57
+      "kebarangkalian": 65
     },
     {
       "jam": "00:00",
       "mm": 0.7,
-      "kebarangkalian": 47
+      "kebarangkalian": 50
     },
     {
       "jam": "01:00",
       "mm": 0.2,
-      "kebarangkalian": 35
+      "kebarangkalian": 33
     },
     {
       "jam": "02:00",
       "mm": 0.0,
-      "kebarangkalian": 25
+      "kebarangkalian": 18
     },
     {
       "jam": "03:00",
       "mm": 0.0,
-      "kebarangkalian": 17
+      "kebarangkalian": 9
     },
     {
       "jam": "04:00",
       "mm": 0.0,
-      "kebarangkalian": 11
+      "kebarangkalian": 4
     },
     {
       "jam": "05:00",
       "mm": 0.0,
-      "kebarangkalian": 6
+      "kebarangkalian": 0
     },
     {
       "jam": "06:00",
       "mm": 0.0,
-      "kebarangkalian": 3
+      "kebarangkalian": 0
     },
     {
       "jam": "07:00",
       "mm": 0.0,
-      "kebarangkalian": 1
+      "kebarangkalian": 0
     },
     {
       "jam": "08:00",
@@ -197,32 +197,32 @@
     {
       "jam": "12:00",
       "mm": 0.0,
-      "kebarangkalian": 13
+      "kebarangkalian": 20
     },
     {
       "jam": "13:00",
       "mm": 0.2,
-      "kebarangkalian": 33
+      "kebarangkalian": 48
     },
     {
       "jam": "14:00",
       "mm": 0.5,
-      "kebarangkalian": 51
+      "kebarangkalian": 71
     },
     {
       "jam": "15:00",
       "mm": 0.3,
-      "kebarangkalian": 69
+      "kebarangkalian": 85
     },
     {
       "jam": "16:00",
       "mm": 0.2,
-      "kebarangkalian": 85
+      "kebarangkalian": 94
     },
     {
       "jam": "17:00",
       "mm": 0.0,
-      "kebarangkalian": 96
+      "kebarangkalian": 98
     },
     {
       "jam": "18:00",
@@ -233,8 +233,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "238b3cec85ef12c224c31474610eb3cc",
+      "hash": "7dc2beb2983145bc7fae35e2a1637fa6",
       "sejarah": [
+        {
+          "hash": "7dc2beb2983145bc7fae35e2a1637fa6",
+          "masa": "09/12 07:05 PM"
+        },
         {
           "hash": "238b3cec85ef12c224c31474610eb3cc",
           "masa": "09/12 07:01 PM"
@@ -250,17 +254,17 @@
         {
           "hash": "674f3071582f4b48a4913ebee58152e8",
           "masa": "09/12 06:45 PM"
-        },
-        {
-          "hash": "51b566a1c8b03ee9a224753a2e9b49b0",
-          "masa": "09/12 06:40 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "c514126de58ee395d6ff54ea226a26d9",
+      "hash": "aa20a58c60b945504affed16e5d318b7",
       "sejarah": [
+        {
+          "hash": "aa20a58c60b945504affed16e5d318b7",
+          "masa": "09/12 07:05 PM"
+        },
         {
           "hash": "c514126de58ee395d6ff54ea226a26d9",
           "masa": "09/12 06:55 PM"
@@ -276,17 +280,17 @@
         {
           "hash": "6b703c9f6fa5270fac5bdbd82e6eed09",
           "masa": "09/12 06:40 PM"
-        },
-        {
-          "hash": "f387bdd4dce4a12195ea0d4a94e32b07",
-          "masa": "09/12 06:35 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "96e880a61d8c8d50251405f1d5a0d247",
+      "hash": "59f6cdfa590e30526b40673026c0b5f3",
       "sejarah": [
+        {
+          "hash": "59f6cdfa590e30526b40673026c0b5f3",
+          "masa": "09/12 07:05 PM"
+        },
         {
           "hash": "96e880a61d8c8d50251405f1d5a0d247",
           "masa": "09/12 07:01 PM"
@@ -302,10 +306,6 @@
         {
           "hash": "66a8431381056be812aa59ede62467c7",
           "masa": "09/12 06:45 PM"
-        },
-        {
-          "hash": "4cc0acc1f5fc9c2dd6df2b1887ea60d6",
-          "masa": "09/12 06:40 PM"
         }
       ]
     }
