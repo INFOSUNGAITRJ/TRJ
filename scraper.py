@@ -4,11 +4,12 @@ from playwright.sync_api import sync_playwright
 
 TZ_MY = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ_MY)
+TARIKH_HARI_INI = NOW.strftime("%Y-%m-%d")
 MASA_SEMAK = NOW.strftime("%d/%m/%Y %H:%M:%S")
 MASA_PENDEK = NOW.strftime("%d/%m %I:%M %p")
-MASA_JAM = NOW.strftime("%H:%M")
+MASA_JAM_12 = NOW.strftime("%I:%M %p")
 
-data_lama = {"water_level": {}, "rainfall": {}, "siren": {"jumlah": 24, "aktif": []}, "cctv": {}}
+data_lama = {"water_level": {}, "rainfall": {}, "siren": {"jumlah": 24, "aktif": []}, "cctv": {}, "status_rumah": {}}
 if os.path.exists("data.json"):
     try:
         with open("data.json", "r", encoding="utf-8") as f:
@@ -57,6 +58,7 @@ hasil = {
     "rainfall": data_lama.get("rainfall", {}),
     "siren": {"jumlah": 24, "aktif": []},
     "ramalan_cuaca": data_lama.get("ramalan_cuaca", []),
+    "status_rumah": data_lama.get("status_rumah", {}),
     "cctv": data_lama.get("cctv", {})
 }
 
@@ -137,12 +139,20 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
 
 def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
     lama_rf = data_lama.get("rainfall", {}).get(rf["key"], {})
+    tarikh_lama = lama_rf.get("tarikh", "")
+
+    # Set semula diari harian apabila masuk hari baharu
+    if tarikh_lama != TARIKH_HARI_INI:
+        lama_rf = {}
+
     sedang_hujan_lama = lama_rf.get("sedang_hujan", False)
     hujan_1jam_lama = lama_rf.get("hujan_1jam", 0.0)
     hujan_harian_lama = lama_rf.get("hujan_harian", 0.0)
     pegun_sejak = lama_rf.get("pegun_sejak", "")
 
-    sedang_hujan = hujan_1jam > 0
+    # Kesan hujan jika bacaan 1 jam > 0 ATAU bacaan harian naik berbanding semakan sebelumnya
+    naik_harian = (hujan_harian > hujan_harian_lama) and (hujan_harian > 0)
+    sedang_hujan = (hujan_1jam > 0) or naik_harian
 
     if sedang_hujan:
         if hujan_1jam == hujan_1jam_lama and hujan_harian == hujan_harian_lama:
@@ -151,7 +161,7 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
             else:
                 try:
                     t_pegun = datetime.fromisoformat(pegun_sejak)
-                    if (NOW - t_pegun).total_seconds() > 7200:
+                    if (NOW - t_pegun).total_seconds() > 5400:
                         sedang_hujan = False
                         hujan_1jam = 0.0
                 except Exception:
@@ -167,24 +177,25 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
     tempoh = lama_rf.get("tempoh", "-")
 
     if sedang_hujan and not sedang_hujan_lama:
-        mula_teks = MASA_PENDEK
+        mula_teks = MASA_JAM_12
         mula_iso = NOW.isoformat()
         tamat_teks = "Sedang Hujan"
         tempoh = format_tempoh(mula_iso, NOW.isoformat())
     elif sedang_hujan and sedang_hujan_lama:
         if not mula_iso:
-            mula_teks = MASA_PENDEK
+            mula_teks = MASA_JAM_12
             mula_iso = NOW.isoformat()
         tamat_teks = "Sedang Hujan"
         tempoh = format_tempoh(mula_iso, NOW.isoformat())
     elif not sedang_hujan and sedang_hujan_lama:
-        tamat_teks = MASA_PENDEK
+        tamat_teks = MASA_JAM_12
         tempoh = format_tempoh(mula_iso, NOW.isoformat()) if mula_iso else "-"
 
     hasil["rainfall"][rf["key"]] = {
         "key": rf["key"],
         "id": stesen_id,
         "nama": rf["nama"],
+        "tarikh": TARIKH_HARI_INI,
         "hujan_1jam": round(hujan_1jam, 1),
         "hujan_harian": round(hujan_harian, 1),
         "masa_jps": masa_jps,
@@ -253,7 +264,7 @@ with sync_playwright() as p:
         except Exception:
             continue
 
-    # 2. RAINFALL
+    # 2. RAINFALL JPS
     jumpa_rf = False
     for url_rf in [
         "https://infobanjirjps.selangor.gov.my/rainfall-data.html?districtId=8&lang=en",
@@ -302,12 +313,27 @@ with sync_playwright() as p:
 
     browser.close()
 
-# 3. RAMALAN CUACA & SANDARAN HUJAN OPEN-METEO (24 JAM KE HADAPAN)
+# 3. OPEN-METEO (RAMALAN 24 JAM + PENGESAN 15-MINIT KAWASAN RUMAH)
+om_15min_mm = 0.0
 try:
-    om_url = "https://api.open-meteo.com/v1/forecast?latitude=3.279&longitude=101.517&current=precipitation,rain&hourly=precipitation,precipitation_probability&timezone=Asia%2FKuala_Lumpur&forecast_days=2"
+    om_url = (
+        "https://api.open-meteo.com/v1/forecast?"
+        "latitude=3.279&longitude=101.517"
+        "&current=precipitation,rain"
+        "&minutely_15=precipitation"
+        "&hourly=precipitation,precipitation_probability"
+        "&timezone=Asia%2FKuala_Lumpur&past_minutely_15=2&forecast_days=2"
+    )
     r_om = requests.get(om_url, timeout=15)
     if r_om.status_code == 200:
         j_om = r_om.json()
+        om_15min_mm = float(j_om.get("current", {}).get("precipitation", 0.0) or 0.0)
+
+        m15 = j_om.get("minutely_15", {}).get("precipitation", [])
+        if m15:
+            vals = [float(x or 0.0) for x in m15[-2:]]
+            om_15min_mm = max(om_15min_mm, max(vals))
+
         om_data = j_om.get("hourly", {})
         times = om_data.get("time", [])
         precips = om_data.get("precipitation", [])
@@ -324,13 +350,109 @@ try:
         hasil["ramalan_cuaca"] = slot
 
         if not jumpa_rf:
-            cur_mm = j_om.get("current", {}).get("precipitation", 0.0)
             for rf in RF_TARGETS:
-                simpan_rf(rf, "SAT-GOMBAK", cur_mm, cur_mm, MASA_PENDEK)
+                simpan_rf(rf, "SAT-GOMBAK", om_15min_mm, om_15min_mm, MASA_PENDEK)
 except Exception:
     pass
 
-# 4. GALERI 5 GAMBAR UNIK CCTV JPS (SIMPAN APABILA IMEJ BERUBAH)
+# 4. METMALAYSIA RASMI (API DATA TERBUKA MALAYSIA - AMARAN RIBUT PETIR / CUACA GOMBAK)
+met_amaran = ""
+try:
+    r_met = requests.get("https://api.data.gov.my/weather/warning?limit=15", timeout=10)
+    if r_met.status_code == 200:
+        senarai_warn = r_met.json()
+        if isinstance(senarai_warn, list):
+            for w in senarai_warn:
+                teks_w = json.dumps(w, ensure_ascii=False).upper()
+                if "GOMBAK" in teks_w or "SELANGOR" in teks_w:
+                    tajuk_w = w.get("heading_bm") or w.get("title_bm") or "Amaran Ribut Petir METMalaysia"
+                    met_amaran = tajuk_w
+                    break
+except Exception:
+    pass
+
+# 5. GABUNGAN STATUS HUJAN KAWASAN RUMAH (KG. MELAYU SRI KUNDANG & TAMAN DESA KUNDANG)
+rf_rumah_1 = hasil["rainfall"].get("rf_sri_kundang", {})
+rf_rumah_2 = hasil["rainfall"].get("rf_desa_kundang", {})
+
+jps_aktif = bool(rf_rumah_1.get("sedang_hujan") or rf_rumah_2.get("sedang_hujan"))
+jps_harian_max = max(
+    float(rf_rumah_1.get("hujan_harian", 0.0) or 0.0),
+    float(rf_rumah_2.get("hujan_harian", 0.0) or 0.0)
+)
+jps_1jam_max = max(
+    float(rf_rumah_1.get("hujan_1jam", 0.0) or 0.0),
+    float(rf_rumah_2.get("hujan_1jam", 0.0) or 0.0)
+)
+satelit_aktif = om_15min_mm >= 0.2
+
+sr_lama = data_lama.get("status_rumah", {})
+if sr_lama.get("tarikh") != TARIKH_HARI_INI:
+    sr_lama = {}
+
+sedang_hujan_rumah = jps_aktif or satelit_aktif
+pernah_hujan_hari_ini = bool(sr_lama.get("pernah_hujan", False)) or sedang_hujan_rumah or (jps_harian_max > 0)
+
+mula_rumah_teks = sr_lama.get("mula_teks", "-")
+mula_rumah_iso = sr_lama.get("mula_iso", "")
+tamat_rumah_teks = sr_lama.get("tamat_teks", "-")
+tempoh_rumah = sr_lama.get("tempoh", "-")
+
+# Ambil waktu mula paling awal jika tolok JPS sudah merekodkannya
+for calon in (rf_rumah_1, rf_rumah_2):
+    if calon.get("mula_iso") and (not mula_rumah_iso or calon["mula_iso"] < mula_rumah_iso):
+        mula_rumah_iso = calon["mula_iso"]
+        mula_rumah_teks = calon.get("mula_teks", mula_rumah_teks)
+
+if sedang_hujan_rumah:
+    if not mula_rumah_iso:
+        mula_rumah_iso = NOW.isoformat()
+        mula_rumah_teks = MASA_JAM_12
+    tamat_rumah_teks = "Sedang Hujan"
+    tempoh_rumah = format_tempoh(mula_rumah_iso, NOW.isoformat())
+elif pernah_hujan_hari_ini:
+    if sr_lama.get("sedang_hujan"):
+        tamat_rumah_teks = MASA_JAM_12
+    elif not tamat_rumah_teks or tamat_rumah_teks in ("-", "Sedang Hujan"):
+        for calon in (rf_rumah_1, rf_rumah_2):
+            if calon.get("tamat_teks") and calon["tamat_teks"] not in ("-", "Sedang Hujan"):
+                tamat_rumah_teks = calon["tamat_teks"]
+                break
+        if not tamat_rumah_teks or tamat_rumah_teks in ("-", "Sedang Hujan"):
+            tamat_rumah_teks = MASA_JAM_12
+    if mula_rumah_iso:
+        tamat_rujuk = NOW.isoformat() if sr_lama.get("sedang_hujan") else sr_lama.get("tamat_iso", NOW.isoformat())
+        tempoh_rumah = format_tempoh(mula_rumah_iso, tamat_rujuk)
+    else:
+        mula_rumah_teks = "Awal Pagi / Tadi"
+        tempoh_rumah = "Direkodkan Tolok JPS"
+
+sumber_senarai = []
+if jps_aktif or jps_harian_max > 0:
+    sumber_senarai.append("Tolok Fizikal JPS")
+if satelit_aktif:
+    sumber_senarai.append(f"Satelit 15m ({om_15min_mm} mm)")
+if met_amaran:
+    sumber_senarai.append("METMalaysia")
+if not sumber_senarai:
+    sumber_senarai.append("Tolok JPS + METMalaysia + Satelit")
+
+hasil["status_rumah"] = {
+    "tarikh": TARIKH_HARI_INI,
+    "sedang_hujan": sedang_hujan_rumah,
+    "pernah_hujan": pernah_hujan_hari_ini,
+    "mula_teks": mula_rumah_teks,
+    "mula_iso": mula_rumah_iso,
+    "tamat_teks": tamat_rumah_teks,
+    "tamat_iso": NOW.isoformat() if not sedang_hujan_rumah and pernah_hujan_hari_ini else "",
+    "tempoh": tempoh_rumah,
+    "hujan_1jam": round(max(jps_1jam_max, om_15min_mm), 1),
+    "hujan_harian": round(max(jps_harian_max, om_15min_mm), 1),
+    "met_amaran": met_amaran,
+    "sumber": " • ".join(sumber_senarai)
+}
+
+# 6. GALERI 5 GAMBAR UNIK CCTV JPS (SIMPAN APABILA IMEJ BERUBAH)
 os.makedirs("cctv", exist_ok=True)
 for cam in CCTV_TARGETS:
     key = cam["key"]
@@ -347,14 +469,12 @@ for cam in CCTV_TARGETS:
             hash_terkini = sejarah_cam[0]["hash"] if sejarah_cam else ""
 
             if hash_baru != hash_terkini:
-                # Anjakkan gambar lama ke belakang (slot 4->5, 3->4, 2->3, 1->2)
                 for idx in range(4, 0, -1):
                     src_f = f"cctv/{key}_{idx}.jpg"
                     dst_f = f"cctv/{key}_{idx + 1}.jpg"
                     if os.path.exists(src_f):
                         shutil.copyfile(src_f, dst_f)
 
-                # Simpan gambar baharu sebagai slot #1
                 with open(f"cctv/{key}_1.jpg", "wb") as ft:
                     ft.write(r_img.content)
 
