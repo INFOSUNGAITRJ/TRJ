@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "11/12/2026 19:55:40",
-  "dikemaskini_iso": "2026-12-11T19:55:40.925226+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "11/12/2026 20:00:55",
+  "dikemaskini_iso": "2026-12-11T20:00:55.695273+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.23,
-      "beza": -1.62,
-      "aras_sebelum": 21.85,
+      "aras": 21.345,
+      "beza": 1.115,
+      "aras_sebelum": 20.23,
       "masa_sebelum": "11/12/2026 19:45",
-      "masa_jps": "11/12/2026 19:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "11/12/2026 19:45:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.345,
+          "masa_jps": "11/12/2026 19:45:00",
+          "beza": 1.115
+        },
         {
           "aras": 20.23,
           "masa_jps": "11/12/2026 19:45",
@@ -37,11 +42,6 @@
           "aras": 21.345,
           "masa_jps": "11/12/2026 19:45:00",
           "beza": 0.007
-        },
-        {
-          "aras": 21.338,
-          "masa_jps": "11/12/2026 19:30:00",
-          "beza": 0.002
         }
       ]
     }
@@ -81,7 +81,7 @@
       "nama": "Kg. Melayu Sri Kundang",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "11/12/2026 19:30:00",
+      "masa_jps": "11/12/2026 19:45:00",
       "sedang_hujan": false,
       "mula_teks": "10/12 05:10 PM",
       "mula_iso": "2026-12-10T17:10:41.845016+08:00",
@@ -109,11 +109,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "19:00",
-      "mm": 0.2,
-      "kebarangkalian": 74
-    },
     {
       "jam": "20:00",
       "mm": 0.0,
@@ -228,13 +223,22 @@
       "jam": "18:00",
       "mm": 1.3,
       "kebarangkalian": 100
+    },
+    {
+      "jam": "19:00",
+      "mm": 1.5,
+      "kebarangkalian": 99
     }
   ],
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "8e761fc9b7446896cb5693263ba1ec00",
+      "hash": "054b3061c10d8d0dec22dbd3af13249f",
       "sejarah": [
+        {
+          "hash": "054b3061c10d8d0dec22dbd3af13249f",
+          "masa": "11/12 08:00 PM"
+        },
         {
           "hash": "8e761fc9b7446896cb5693263ba1ec00",
           "masa": "11/12 07:55 PM"
@@ -250,17 +254,17 @@
         {
           "hash": "af1f2bfe4494e4f949d333cc382d5de7",
           "masa": "11/12 07:40 PM"
-        },
-        {
-          "hash": "4e71d42af0af0041398fe4655b19f9ac",
-          "masa": "11/12 07:35 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "00bace3940834f22d7f7eaa241882d1f",
+      "hash": "5ffdbd6715577a7c14cac7cdedff6244",
       "sejarah": [
+        {
+          "hash": "5ffdbd6715577a7c14cac7cdedff6244",
+          "masa": "11/12 08:00 PM"
+        },
         {
           "hash": "00bace3940834f22d7f7eaa241882d1f",
           "masa": "11/12 07:55 PM"
@@ -276,17 +280,17 @@
         {
           "hash": "e9ddbc2bc167d3fe0efab075f55fec60",
           "masa": "11/12 07:40 PM"
-        },
-        {
-          "hash": "673dbd25247c1e63a94af11e774c2482",
-          "masa": "11/12 07:35 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "e938fa92c807647dda29707245750664",
+      "hash": "e238d87ecd4f3c1b586debf107c0591c",
       "sejarah": [
+        {
+          "hash": "e238d87ecd4f3c1b586debf107c0591c",
+          "masa": "11/12 08:00 PM"
+        },
         {
           "hash": "e938fa92c807647dda29707245750664",
           "masa": "11/12 07:55 PM"
@@ -302,10 +306,6 @@
         {
           "hash": "29d7946b770e45fc1ba60cfb1fff8783",
           "masa": "11/12 07:40 PM"
-        },
-        {
-          "hash": "cbb5adeb4cf715b685e87734a1765039",
-          "masa": "11/12 07:30 PM"
         }
       ]
     }
