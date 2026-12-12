@@ -17,7 +17,6 @@ if os.path.exists("data.json"):
     except Exception:
         pass
 
-# Bersihkan rekod lama jika tersimpan nilai palsu luar julat 18m - 30m
 for k in list(data_lama.get("water_level", {}).keys()):
     st = data_lama["water_level"][k]
     if k != "kundang_f2" or not (18.0 <= st.get("aras", 0) <= 30.0):
@@ -139,18 +138,14 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
 
 def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
     lama_rf = data_lama.get("rainfall", {}).get(rf["key"], {})
-    tarikh_lama = lama_rf.get("tarikh", "")
-
-    # Set semula diari harian apabila masuk hari baharu
-    if tarikh_lama != TARIKH_HARI_INI:
+    if lama_rf.get("tarikh", "") != TARIKH_HARI_INI:
         lama_rf = {}
 
-    sedang_hujan_lama = lama_rf.get("sedang_hujan", False)
-    hujan_1jam_lama = lama_rf.get("hujan_1jam", 0.0)
-    hujan_harian_lama = lama_rf.get("hujan_harian", 0.0)
+    sedang_hujan_lama = bool(lama_rf.get("sedang_hujan", False))
+    hujan_1jam_lama = float(lama_rf.get("hujan_1jam", 0.0) or 0.0)
+    hujan_harian_lama = float(lama_rf.get("hujan_harian", 0.0) or 0.0)
     pegun_sejak = lama_rf.get("pegun_sejak", "")
 
-    # Kesan hujan jika bacaan 1 jam > 0 ATAU bacaan harian naik berbanding semakan sebelumnya
     naik_harian = (hujan_harian > hujan_harian_lama) and (hujan_harian > 0)
     sedang_hujan = (hujan_1jam > 0) or naik_harian
 
@@ -161,7 +156,8 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
             else:
                 try:
                     t_pegun = datetime.fromisoformat(pegun_sejak)
-                    if (NOW - t_pegun).total_seconds() > 5400:
+                    # Jika bacaan 1 jam & harian tidak naik lebih 45 minit, anggap hujan berhenti
+                    if (NOW - t_pegun).total_seconds() > 2700:
                         sedang_hujan = False
                         hujan_1jam = 0.0
                 except Exception:
@@ -176,6 +172,7 @@ def simpan_rf(rf, stesen_id, hujan_1jam, hujan_harian, masa_jps):
     tamat_teks = lama_rf.get("tamat_teks", "-")
     tempoh = lama_rf.get("tempoh", "-")
 
+    # Sesi hujan baharu: set semula mula_iso kepada masa sekarang!
     if sedang_hujan and not sedang_hujan_lama:
         mula_teks = MASA_JAM_12
         mula_iso = NOW.isoformat()
@@ -355,7 +352,7 @@ try:
 except Exception:
     pass
 
-# 4. METMALAYSIA RASMI (API DATA TERBUKA MALAYSIA - AMARAN RIBUT PETIR / CUACA GOMBAK)
+# 4. METMALAYSIA RASMI (HANYA AMARAN RIBUT PETIR / HUJAN LEBAT DARAT)
 met_amaran = ""
 try:
     r_met = requests.get("https://api.data.gov.my/weather/warning?limit=15", timeout=10)
@@ -364,14 +361,15 @@ try:
         if isinstance(senarai_warn, list):
             for w in senarai_warn:
                 teks_w = json.dumps(w, ensure_ascii=False).upper()
-                if "GOMBAK" in teks_w or "SELANGOR" in teks_w:
-                    tajuk_w = w.get("heading_bm") or w.get("title_bm") or "Amaran Ribut Petir METMalaysia"
-                    met_amaran = tajuk_w
+                if "LAUT BERGELORA" in teks_w or "ANGIN KENCANG" in teks_w:
+                    continue
+                if ("RIBUT PETIR" in teks_w or "HUJAN LEBAT" in teks_w) and ("GOMBAK" in teks_w or "SELANGOR" in teks_w):
+                    met_amaran = w.get("heading_bm") or w.get("title_bm") or "Amaran Ribut Petir METMalaysia"
                     break
 except Exception:
     pass
 
-# 5. GABUNGAN STATUS HUJAN KAWASAN RUMAH (KG. MELAYU SRI KUNDANG & TAMAN DESA KUNDANG)
+# 5. GABUNGAN STATUS HUJAN KAWASAN RUMAH (SESI HUJAN TERKINI SAHAJA)
 rf_rumah_1 = hasil["rainfall"].get("rf_sri_kundang", {})
 rf_rumah_2 = hasil["rainfall"].get("rf_desa_kundang", {})
 
@@ -384,48 +382,60 @@ jps_1jam_max = max(
     float(rf_rumah_1.get("hujan_1jam", 0.0) or 0.0),
     float(rf_rumah_2.get("hujan_1jam", 0.0) or 0.0)
 )
-satelit_aktif = om_15min_mm >= 0.2
+satelit_aktif = om_15min_mm >= 0.4
 
 sr_lama = data_lama.get("status_rumah", {})
 if sr_lama.get("tarikh") != TARIKH_HARI_INI:
     sr_lama = {}
 
+sedang_hujan_lama = bool(sr_lama.get("sedang_hujan", False))
 sedang_hujan_rumah = jps_aktif or satelit_aktif
 pernah_hujan_hari_ini = bool(sr_lama.get("pernah_hujan", False)) or sedang_hujan_rumah or (jps_harian_max > 0)
 
 mula_rumah_teks = sr_lama.get("mula_teks", "-")
 mula_rumah_iso = sr_lama.get("mula_iso", "")
 tamat_rumah_teks = sr_lama.get("tamat_teks", "-")
+tamat_rumah_iso = sr_lama.get("tamat_iso", "")
 tempoh_rumah = sr_lama.get("tempoh", "-")
 
-# Ambil waktu mula paling awal jika tolok JPS sudah merekodkannya
-for calon in (rf_rumah_1, rf_rumah_2):
-    if calon.get("mula_iso") and (not mula_rumah_iso or calon["mula_iso"] < mula_rumah_iso):
-        mula_rumah_iso = calon["mula_iso"]
-        mula_rumah_teks = calon.get("mula_teks", mula_rumah_teks)
+if sedang_hujan_rumah and not sedang_hujan_lama:
+    # Sesi hujan baharu bermula: guna masa sesi terkini, bukan masa hujan pagi tadi
+    calon_mula = []
+    for c in (rf_rumah_1, rf_rumah_2):
+        if c.get("sedang_hujan") and c.get("mula_iso"):
+            calon_mula.append((c["mula_iso"], c.get("mula_teks", MASA_JAM_12)))
+    if calon_mula:
+        calon_mula.sort(key=lambda x: x[0])
+        mula_rumah_iso, mula_rumah_teks = calon_mula[0]
+    else:
+        mula_rumah_iso = NOW.isoformat()
+        mula_rumah_teks = MASA_JAM_12
+    tamat_rumah_teks = "Sedang Hujan"
+    tamat_rumah_iso = ""
+    tempoh_rumah = format_tempoh(mula_rumah_iso, NOW.isoformat())
 
-if sedang_hujan_rumah:
+elif sedang_hujan_rumah and sedang_hujan_lama:
     if not mula_rumah_iso:
         mula_rumah_iso = NOW.isoformat()
         mula_rumah_teks = MASA_JAM_12
     tamat_rumah_teks = "Sedang Hujan"
+    tamat_rumah_iso = ""
     tempoh_rumah = format_tempoh(mula_rumah_iso, NOW.isoformat())
-elif pernah_hujan_hari_ini:
-    if sr_lama.get("sedang_hujan"):
-        tamat_rumah_teks = MASA_JAM_12
-    elif not tamat_rumah_teks or tamat_rumah_teks in ("-", "Sedang Hujan"):
-        for calon in (rf_rumah_1, rf_rumah_2):
-            if calon.get("tamat_teks") and calon["tamat_teks"] not in ("-", "Sedang Hujan"):
-                tamat_rumah_teks = calon["tamat_teks"]
-                break
-        if not tamat_rumah_teks or tamat_rumah_teks in ("-", "Sedang Hujan"):
-            tamat_rumah_teks = MASA_JAM_12
+
+elif not sedang_hujan_rumah and sedang_hujan_lama:
+    tamat_rumah_teks = MASA_JAM_12
+    tamat_rumah_iso = NOW.isoformat()
     if mula_rumah_iso:
-        tamat_rujuk = NOW.isoformat() if sr_lama.get("sedang_hujan") else sr_lama.get("tamat_iso", NOW.isoformat())
-        tempoh_rumah = format_tempoh(mula_rumah_iso, tamat_rujuk)
-    else:
-        mula_rumah_teks = "Awal Pagi / Tadi"
-        tempoh_rumah = "Direkodkan Tolok JPS"
+        tempoh_rumah = format_tempoh(mula_rumah_iso, tamat_rumah_iso)
+
+elif pernah_hujan_hari_ini:
+    # Jika tiada rekod sesi sebelumnya (contoh baru naik taraf kod)
+    if not mula_rumah_iso or tempoh_rumah in ("-", ""):
+        mula_rumah_teks = "Direkodkan Hari Ini"
+        tamat_rumah_teks = "Sudah Berhenti"
+        tempoh_rumah = "Sesi Terdahulu"
+    elif mula_rumah_iso and tamat_rumah_iso:
+        tempoh_rumah = format_tempoh(mula_rumah_iso, tamat_rumah_iso)
 
 sumber_senarai = []
 if jps_aktif or jps_harian_max > 0:
@@ -444,7 +454,7 @@ hasil["status_rumah"] = {
     "mula_teks": mula_rumah_teks,
     "mula_iso": mula_rumah_iso,
     "tamat_teks": tamat_rumah_teks,
-    "tamat_iso": NOW.isoformat() if not sedang_hujan_rumah and pernah_hujan_hari_ini else "",
+    "tamat_iso": tamat_rumah_iso,
     "tempoh": tempoh_rumah,
     "hujan_1jam": round(max(jps_1jam_max, om_15min_mm), 1),
     "hujan_harian": round(max(jps_harian_max, om_15min_mm), 1),
@@ -452,7 +462,7 @@ hasil["status_rumah"] = {
     "sumber": " • ".join(sumber_senarai)
 }
 
-# 6. GALERI 5 GAMBAR UNIK CCTV JPS (SIMPAN APABILA IMEJ BERUBAH)
+# 6. GALERI 5 GAMBAR UNIK CCTV JPS
 os.makedirs("cctv", exist_ok=True)
 for cam in CCTV_TARGETS:
     key = cam["key"]
