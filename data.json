@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "13/12/2026 07:01:05",
-  "dikemaskini_iso": "2026-12-13T07:01:05.956764+08:00",
+  "dikemaskini_pada": "13/12/2026 07:05:32",
+  "dikemaskini_iso": "2026-12-13T07:05:32.484618+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.389,
-      "beza": -0.003,
-      "aras_sebelum": 21.392,
-      "masa_sebelum": "13/12/2026 06:30:00",
-      "masa_jps": "13/12/2026 06:45:00",
+      "aras": 21.392,
+      "beza": 0.003,
+      "aras_sebelum": 21.389,
+      "masa_sebelum": "13/12/2026 06:45:00",
+      "masa_jps": "13/12/2026 07:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.392,
+          "masa_jps": "13/12/2026 07:00:00",
+          "beza": 0.003
+        },
         {
           "aras": 21.389,
           "masa_jps": "13/12/2026 06:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.392,
           "masa_jps": "13/12/2026 06:00:00",
           "beza": -0.007
-        },
-        {
-          "aras": 21.399,
-          "masa_jps": "13/12/2026 05:45:00",
-          "beza": -0.001
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-13",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "13/12/2026 06:45:00",
+      "masa_jps": "13/12/2026 07:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-13T00:00:51.765804+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-13",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "13/12/2026 06:30:00",
+      "masa_jps": "13/12/2026 06:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-13T00:00:51.765804+08:00",
@@ -116,7 +116,7 @@
     {
       "jam": "07:00",
       "mm": 0.0,
-      "kebarangkalian": 1
+      "kebarangkalian": 9
     },
     {
       "jam": "08:00",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "eadcb59042e19c5c93d0174f93b9b695",
+      "hash": "a4ffeae45de7efe5a22ad0d392e8ccb2",
       "sejarah": [
+        {
+          "hash": "a4ffeae45de7efe5a22ad0d392e8ccb2",
+          "masa": "13/12 07:05 AM"
+        },
         {
           "hash": "eadcb59042e19c5c93d0174f93b9b695",
           "masa": "13/12 07:01 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "2fb8972e4912391eb5ca15269d7da0d2",
           "masa": "13/12 06:45 AM"
-        },
-        {
-          "hash": "4aa61e7c8fdd6a66e090971c2b1f67a5",
-          "masa": "13/12 06:40 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "74e9ab117ca2d315aa75f224f95a2164",
+      "hash": "f160d160ba9784783639097cdf32da65",
       "sejarah": [
+        {
+          "hash": "f160d160ba9784783639097cdf32da65",
+          "masa": "13/12 07:05 AM"
+        },
         {
           "hash": "74e9ab117ca2d315aa75f224f95a2164",
           "masa": "13/12 07:01 AM"
@@ -294,17 +298,17 @@
         {
           "hash": "6d4f7572010641b8d39a83bda5729506",
           "masa": "13/12 06:45 AM"
-        },
-        {
-          "hash": "2012224c9fe70fdc66f0c8afb32e534e",
-          "masa": "13/12 06:40 AM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "352d85ee078a59130c39c075ffcb4987",
+      "hash": "de219315d7a9028749a39769d841d293",
       "sejarah": [
+        {
+          "hash": "de219315d7a9028749a39769d841d293",
+          "masa": "13/12 07:05 AM"
+        },
         {
           "hash": "352d85ee078a59130c39c075ffcb4987",
           "masa": "13/12 07:01 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "aacf616ee120abe75760e3e2051f6aec",
           "masa": "13/12 06:45 AM"
-        },
-        {
-          "hash": "13ce41d66e17d023cfffc0c9383a1951",
-          "masa": "13/12 06:40 AM"
         }
       ]
     }
