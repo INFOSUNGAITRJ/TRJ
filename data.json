@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "12/12/2026 15:00:59",
-  "dikemaskini_iso": "2026-12-12T15:00:59.474330+08:00",
+  "dikemaskini_pada": "12/12/2026 15:05:33",
+  "dikemaskini_iso": "2026-12-12T15:05:33.961617+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": -0.005,
       "aras_sebelum": 21.345,
       "masa_sebelum": "12/12/2026 14:30:00",
-      "masa_jps": "12/12/2026 14:45:00",
+      "masa_jps": "12/12/2026 15:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.34,
+          "masa_jps": "12/12/2026 15:00:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.34,
           "masa_jps": "12/12/2026 14:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.33,
           "masa_jps": "12/12/2026 14:00:00",
           "beza": -0.012
-        },
-        {
-          "aras": 21.342,
-          "masa_jps": "12/12/2026 13:45:00",
-          "beza": -0.004
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-12",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "12/12/2026 14:45:00",
+      "masa_jps": "12/12/2026 15:00:00",
       "sedang_hujan": false,
       "mula_teks": "02:10 PM",
       "mula_iso": "2026-12-12T14:10:44.959874+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-12",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "12/12/2026 14:30:00",
+      "masa_jps": "12/12/2026 14:45:00",
       "sedang_hujan": false,
       "mula_teks": "02:10 PM",
       "mula_iso": "2026-12-12T14:10:44.959874+08:00",
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-12T06:58:58.848072+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "8 jam 2 minit",
+    "tempoh": "8 jam 6 minit",
     "hujan_1jam": 1.8,
     "hujan_harian": 1.8,
     "met_amaran": "AMARAN RIBUT PETIR",
@@ -303,8 +303,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "85b7372b6eeecc0cf2c2e6104caed475",
+      "hash": "cfe16afba09815605a3ae9d13b1b4acb",
       "sejarah": [
+        {
+          "hash": "cfe16afba09815605a3ae9d13b1b4acb",
+          "masa": "12/12 03:05 PM"
+        },
         {
           "hash": "85b7372b6eeecc0cf2c2e6104caed475",
           "masa": "12/12 03:00 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "7c1f80584230d717ac98bcfbfe606d26",
           "masa": "12/12 02:45 PM"
-        },
-        {
-          "hash": "9a461fc99b916038f09ab499abc2e30d",
-          "masa": "12/12 02:40 PM"
         }
       ]
     }
