@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "13/12/2026 15:45:40",
-  "dikemaskini_iso": "2026-12-13T15:45:40.479876+08:00",
+  "dikemaskini_pada": "13/12/2026 15:50:33",
+  "dikemaskini_iso": "2026-12-13T15:50:33.849085+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": 0.001,
       "aras_sebelum": 21.363,
       "masa_sebelum": "13/12/2026 15:15:00",
-      "masa_jps": "13/12/2026 15:30:00",
+      "masa_jps": "13/12/2026 15:45:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.364,
+          "masa_jps": "13/12/2026 15:45:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.364,
           "masa_jps": "13/12/2026 15:30:00",
@@ -37,11 +42,6 @@
           "aras": 21.366,
           "masa_jps": "13/12/2026 14:45:00",
           "beza": 0.001
-        },
-        {
-          "aras": 21.365,
-          "masa_jps": "13/12/2026 14:30:00",
-          "beza": -0.002
         }
       ]
     }
@@ -54,12 +54,12 @@
       "tarikh": "2026-12-13",
       "hujan_1jam": 0.5,
       "hujan_harian": 1.0,
-      "masa_jps": "13/12/2026 15:30:00",
+      "masa_jps": "13/12/2026 15:45:00",
       "sedang_hujan": true,
       "mula_teks": "03:35 PM",
       "mula_iso": "2026-12-13T15:35:35.757649+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "10 minit",
+      "tempoh": "14 minit",
       "pegun_sejak": "2026-12-13T15:35:35.757649+08:00"
     },
     "rf_batu_arang": {
@@ -67,15 +67,15 @@
       "id": "-",
       "nama": "Batu Arang",
       "tarikh": "2026-12-13",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 0.0,
-      "masa_jps": "13/12/2026 15:15:00",
-      "sedang_hujan": false,
-      "mula_teks": "12:00 AM",
-      "mula_iso": "2026-12-13T00:00:51.765804+08:00",
-      "tamat_teks": "12:05 AM",
+      "hujan_1jam": 0.5,
+      "hujan_harian": 0.5,
+      "masa_jps": "13/12/2026 15:30:00",
+      "sedang_hujan": true,
+      "mula_teks": "03:50 PM",
+      "mula_iso": "2026-12-13T15:50:33.849085+08:00",
+      "tamat_teks": "Sedang Hujan",
       "tempoh": "< 5 minit",
-      "pegun_sejak": ""
+      "pegun_sejak": "2026-12-13T15:50:33.849085+08:00"
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-13T14:15:47.815259+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "1 jam 29 minit",
+    "tempoh": "1 jam 34 minit",
     "hujan_1jam": 0.5,
     "hujan_harian": 1.0,
     "met_amaran": "",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "48c0b888e30451306fba1761560452dc",
+      "hash": "980bb155382a84419a73fe1514a2d530",
       "sejarah": [
+        {
+          "hash": "980bb155382a84419a73fe1514a2d530",
+          "masa": "13/12 03:50 PM"
+        },
         {
           "hash": "48c0b888e30451306fba1761560452dc",
           "masa": "13/12 03:45 PM"
@@ -268,10 +272,6 @@
         {
           "hash": "a1c2340329e8a1b8a19462d90af20091",
           "masa": "13/12 03:30 PM"
-        },
-        {
-          "hash": "cd953ce8ea7aa4b66058d028b8fce8c7",
-          "masa": "13/12 03:25 PM"
         }
       ]
     },
