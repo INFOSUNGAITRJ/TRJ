@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "15/12/2026 06:00:55",
-  "dikemaskini_iso": "2026-12-15T06:00:55.267702+08:00",
+  "dikemaskini_pada": "15/12/2026 06:05:31",
+  "dikemaskini_iso": "2026-12-15T06:05:31.807117+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": 0.003,
       "aras_sebelum": 21.333,
       "masa_sebelum": "15/12/2026 05:30:00",
-      "masa_jps": "15/12/2026 05:45:00",
+      "masa_jps": "15/12/2026 06:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.336,
+          "masa_jps": "15/12/2026 06:00:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.336,
           "masa_jps": "15/12/2026 05:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.335,
           "masa_jps": "15/12/2026 04:50:00",
           "beza": -0.004
-        },
-        {
-          "aras": 21.339,
-          "masa_jps": "15/12/2026 04:45:00",
-          "beza": 0.003
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "15/12/2026 05:45:00",
+      "masa_jps": "15/12/2026 06:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-15T00:00:53.193900+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "15/12/2026 05:30:00",
+      "masa_jps": "15/12/2026 05:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-15T00:00:53.193900+08:00",
@@ -89,7 +89,7 @@
       "mula_teks": "05:45 AM",
       "mula_iso": "2026-12-15T05:45:48.330175+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "15 minit",
+      "tempoh": "19 minit",
       "pegun_sejak": "2026-12-15T05:45:48.330175+08:00"
     },
     "rf_setia_kuang": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-15T05:45:48.330175+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "15 minit",
+    "tempoh": "19 minit",
     "hujan_1jam": 0.5,
     "hujan_harian": 0.5,
     "met_amaran": "",
@@ -303,8 +303,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "f4ae0fcb1a79a495cca7e1af5209de8f",
+      "hash": "fbfb472af6cc254ba0223da77f73e844",
       "sejarah": [
+        {
+          "hash": "fbfb472af6cc254ba0223da77f73e844",
+          "masa": "15/12 06:05 AM"
+        },
         {
           "hash": "f4ae0fcb1a79a495cca7e1af5209de8f",
           "masa": "15/12 06:00 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "83129f53f61b758ee60306080760557e",
           "masa": "15/12 05:45 AM"
-        },
-        {
-          "hash": "c13cacb730c7b316836533988ab0d1de",
-          "masa": "15/12 05:40 AM"
         }
       ]
     }
