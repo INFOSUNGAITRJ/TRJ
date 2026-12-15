@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "15/12/2026 08:15:42",
-  "dikemaskini_iso": "2026-12-15T08:15:42.136868+08:00",
+  "dikemaskini_pada": "15/12/2026 08:20:46",
+  "dikemaskini_iso": "2026-12-15T08:20:46.098637+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.335,
-      "beza": 0.008,
-      "aras_sebelum": 21.327,
-      "masa_sebelum": "15/12/2026 07:45:00",
-      "masa_jps": "15/12/2026 08:00:00",
+      "aras": 21.333,
+      "beza": -0.002,
+      "aras_sebelum": 21.335,
+      "masa_sebelum": "15/12/2026 08:00:00",
+      "masa_jps": "15/12/2026 08:15:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.333,
+          "masa_jps": "15/12/2026 08:15:00",
+          "beza": -0.002
+        },
         {
           "aras": 21.335,
           "masa_jps": "15/12/2026 08:00:00",
@@ -37,11 +42,6 @@
           "aras": 21.333,
           "masa_jps": "15/12/2026 07:15:00",
           "beza": -0.002
-        },
-        {
-          "aras": 21.335,
-          "masa_jps": "15/12/2026 07:00:00",
-          "beza": 0.001
         }
       ]
     }
@@ -49,12 +49,12 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "3315041",
+      "id": "SAT-GOMBAK",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "15/12/2026 08:00:00",
+      "masa_jps": "15/12 08:20 AM",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-15T00:00:53.193900+08:00",
@@ -64,12 +64,12 @@
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "-",
+      "id": "SAT-GOMBAK",
       "nama": "Batu Arang",
       "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "15/12/2026 07:45:00",
+      "masa_jps": "15/12 08:20 AM",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-15T00:00:53.193900+08:00",
@@ -79,12 +79,12 @@
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "3215080",
+      "id": "SAT-GOMBAK",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
-      "hujan_harian": 0.5,
-      "masa_jps": "15/12/2026 08:00:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "15/12 08:20 AM",
       "sedang_hujan": false,
       "mula_teks": "05:45 AM",
       "mula_iso": "2026-12-15T05:45:48.330175+08:00",
@@ -96,15 +96,15 @@
       "key": "rf_setia_kuang",
       "id": "SAT-GOMBAK",
       "nama": "Kg. Setia Kuang",
-      "tarikh": "2026-12-14",
+      "tarikh": "2026-12-15",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "14/12 10:50 PM",
+      "masa_jps": "15/12 08:20 AM",
       "sedang_hujan": false,
-      "mula_teks": "12:50 PM",
-      "mula_iso": "2026-12-14T12:50:44.251746+08:00",
-      "tamat_teks": "10:50 PM",
-      "tempoh": "9 jam 59 minit",
+      "mula_teks": "-",
+      "mula_iso": "",
+      "tamat_teks": "-",
+      "tempoh": "-",
       "pegun_sejak": ""
     }
   },
@@ -244,9 +244,9 @@
     "tamat_iso": "2026-12-15T06:15:40.226650+08:00",
     "tempoh": "29 minit",
     "hujan_1jam": 0.0,
-    "hujan_harian": 0.5,
+    "hujan_harian": 0.0,
     "met_amaran": "",
-    "sumber": "Tolok Fizikal JPS"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
@@ -303,8 +303,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "3d758ebd1a8c7d76c864c8f407b3ab33",
+      "hash": "bdfe5a3023fc055775878d5a49b56641",
       "sejarah": [
+        {
+          "hash": "bdfe5a3023fc055775878d5a49b56641",
+          "masa": "15/12 08:20 AM"
+        },
         {
           "hash": "3d758ebd1a8c7d76c864c8f407b3ab33",
           "masa": "15/12 08:15 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "d1dbaf7b1abf979ea474a8883af49788",
           "masa": "15/12 08:01 AM"
-        },
-        {
-          "hash": "9ec22fb2484ba28fac91b131c2882f5d",
-          "masa": "15/12 07:55 AM"
         }
       ]
     }
