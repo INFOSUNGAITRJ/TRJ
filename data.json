@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "17/12/2026 00:30:48",
-  "dikemaskini_iso": "2026-12-17T00:30:48.925725+08:00",
+  "dikemaskini_pada": "17/12/2026 00:35:40",
+  "dikemaskini_iso": "2026-12-17T00:35:40.742405+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.362,
-      "beza": 0.003,
-      "aras_sebelum": 21.359,
-      "masa_sebelum": "17/12/2026 00:00:00",
-      "masa_jps": "17/12/2026 00:15:00",
+      "aras": 21.361,
+      "beza": -0.001,
+      "aras_sebelum": 21.362,
+      "masa_sebelum": "17/12/2026 00:15:00",
+      "masa_jps": "17/12/2026 00:30:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.361,
+          "masa_jps": "17/12/2026 00:30:00",
+          "beza": -0.001
+        },
         {
           "aras": 21.362,
           "masa_jps": "17/12/2026 00:15:00",
@@ -37,11 +42,6 @@
           "aras": 21.367,
           "masa_jps": "16/12/2026 23:30:00",
           "beza": -0.002
-        },
-        {
-          "aras": 21.369,
-          "masa_jps": "16/12/2026 23:15:00",
-          "beza": 0.0
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-17",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "17/12/2026 00:15:00",
+      "masa_jps": "17/12/2026 00:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-17T00:00:55.480757+08:00",
@@ -68,8 +68,8 @@
       "nama": "Batu Arang",
       "tarikh": "2026-12-17",
       "hujan_1jam": 0.0,
-      "hujan_harian": 30.0,
-      "masa_jps": "17/12/2026 00:00:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "17/12/2026 00:15:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-17T00:00:55.480757+08:00",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "6e496aa8e0709a48a8f30a5047538423",
+      "hash": "14d8ceea8f8f7f8f79a6e8154dfdc5a9",
       "sejarah": [
+        {
+          "hash": "14d8ceea8f8f7f8f79a6e8154dfdc5a9",
+          "masa": "17/12 12:35 AM"
+        },
         {
           "hash": "6e496aa8e0709a48a8f30a5047538423",
           "masa": "17/12 12:30 AM"
@@ -268,10 +272,6 @@
         {
           "hash": "d0117b574d7001ee6f6644ed41136a2c",
           "masa": "17/12 12:15 AM"
-        },
-        {
-          "hash": "2b5510b353373da073d45bb6244a0283",
-          "masa": "17/12 12:10 AM"
         }
       ]
     },
