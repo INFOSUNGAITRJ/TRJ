@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "17/12/2026 00:55:37",
-  "dikemaskini_iso": "2026-12-17T00:55:37.029680+08:00",
+  "dikemaskini_pada": "17/12/2026 01:00:59",
+  "dikemaskini_iso": "2026-12-17T01:00:59.553977+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -82,15 +82,15 @@
       "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-17",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 0.0,
-      "masa_jps": "17/12/2026 00:30:00",
-      "sedang_hujan": false,
-      "mula_teks": "12:00 AM",
-      "mula_iso": "2026-12-17T00:00:55.480757+08:00",
-      "tamat_teks": "12:05 AM",
+      "hujan_1jam": 0.5,
+      "hujan_harian": 0.5,
+      "masa_jps": "17/12/2026 00:45:00",
+      "sedang_hujan": true,
+      "mula_teks": "01:00 AM",
+      "mula_iso": "2026-12-17T01:00:59.553977+08:00",
+      "tamat_teks": "Sedang Hujan",
       "tempoh": "< 5 minit",
-      "pegun_sejak": ""
+      "pegun_sejak": "2026-12-17T01:00:59.553977+08:00"
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "00:00",
-      "mm": 0.0,
-      "kebarangkalian": 7
-    },
     {
       "jam": "01:00",
       "mm": 0.0,
@@ -232,27 +227,36 @@
       "jam": "23:00",
       "mm": 0.0,
       "kebarangkalian": 45
+    },
+    {
+      "jam": "00:00",
+      "mm": 0.0,
+      "kebarangkalian": 39
     }
   ],
   "status_rumah": {
     "tarikh": "2026-12-17",
-    "sedang_hujan": false,
+    "sedang_hujan": true,
     "pernah_hujan": true,
-    "mula_teks": "12:00 AM",
-    "mula_iso": "2026-12-17T00:00:55.480757+08:00",
-    "tamat_teks": "12:05 AM",
-    "tamat_iso": "2026-12-17T00:05:39.557091+08:00",
+    "mula_teks": "01:00 AM",
+    "mula_iso": "2026-12-17T01:00:59.553977+08:00",
+    "tamat_teks": "Sedang Hujan",
+    "tamat_iso": "",
     "tempoh": "< 5 minit",
-    "hujan_1jam": 0.2,
-    "hujan_harian": 0.2,
+    "hujan_1jam": 0.5,
+    "hujan_harian": 0.5,
     "met_amaran": "",
-    "sumber": "Tolok JPS + METMalaysia + Satelit"
+    "sumber": "Tolok Fizikal JPS"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "9c5ddd146b7de8d21e0ac5e8093bce86",
+      "hash": "5f6905de5372ac7c824ff99bfb9f277a",
       "sejarah": [
+        {
+          "hash": "5f6905de5372ac7c824ff99bfb9f277a",
+          "masa": "17/12 01:00 AM"
+        },
         {
           "hash": "9c5ddd146b7de8d21e0ac5e8093bce86",
           "masa": "17/12 12:55 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "14d8ceea8f8f7f8f79a6e8154dfdc5a9",
           "masa": "17/12 12:35 AM"
-        },
-        {
-          "hash": "6e496aa8e0709a48a8f30a5047538423",
-          "masa": "17/12 12:30 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "9fd2efb45be6dbfb0bf6838bb321af8b",
+      "hash": "f2f657dc82277aefa53b2494da3e3315",
       "sejarah": [
+        {
+          "hash": "f2f657dc82277aefa53b2494da3e3315",
+          "masa": "17/12 01:00 AM"
+        },
         {
           "hash": "9fd2efb45be6dbfb0bf6838bb321af8b",
           "masa": "17/12 12:55 AM"
@@ -294,17 +298,17 @@
         {
           "hash": "a61f2aa36450d094207d4920b4637226",
           "masa": "17/12 12:40 AM"
-        },
-        {
-          "hash": "805bf9cf2e108cc0a5f5f73ce0c05e2b",
-          "masa": "17/12 12:30 AM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "bbc6b6f790f720cb6fd54b8014b3b2c0",
+      "hash": "368243c47905322315b559124489eab7",
       "sejarah": [
+        {
+          "hash": "368243c47905322315b559124489eab7",
+          "masa": "17/12 01:00 AM"
+        },
         {
           "hash": "bbc6b6f790f720cb6fd54b8014b3b2c0",
           "masa": "17/12 12:55 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "359b52da3741832d5fc397dfc319d4d4",
           "masa": "17/12 12:40 AM"
-        },
-        {
-          "hash": "c95925316da6a8e7cfe4ee51eaf8cfed",
-          "masa": "17/12 12:30 AM"
         }
       ]
     }
