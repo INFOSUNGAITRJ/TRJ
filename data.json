@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "16/12/2026 12:55:32",
-  "dikemaskini_iso": "2026-12-16T12:55:32.006506+08:00",
+  "dikemaskini_pada": "16/12/2026 13:00:53",
+  "dikemaskini_iso": "2026-12-16T13:00:53.519431+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-16",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "16/12/2026 12:30:00",
+      "masa_jps": "16/12/2026 12:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2026-12-16T00:01:18.149962+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "12:00",
-      "mm": 0.6,
-      "kebarangkalian": 45
-    },
     {
       "jam": "13:00",
       "mm": 2.2,
@@ -232,6 +227,11 @@
       "jam": "11:00",
       "mm": 0.0,
       "kebarangkalian": 10
+    },
+    {
+      "jam": "12:00",
+      "mm": 0.2,
+      "kebarangkalian": 33
     }
   ],
   "status_rumah": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-16T12:15:50.026132+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "39 minit",
+    "tempoh": "45 minit",
     "hujan_1jam": 0.6,
     "hujan_harian": 0.6,
     "met_amaran": "",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "e25e68f386dd614d9b0d2d4f2fc5780f",
+      "hash": "bd29d30feb7594da3f79b37cf1934f61",
       "sejarah": [
+        {
+          "hash": "bd29d30feb7594da3f79b37cf1934f61",
+          "masa": "16/12 01:00 PM"
+        },
         {
           "hash": "e25e68f386dd614d9b0d2d4f2fc5780f",
           "masa": "16/12 12:55 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "05d2c0bbf1888f0a13ab94fb7eb9eb5c",
           "masa": "16/12 12:40 PM"
-        },
-        {
-          "hash": "23f0fa90496698ef951c8f5272865b4d",
-          "masa": "16/12 12:35 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "d1f1154587ef423416508844ad6eb61f",
+      "hash": "2d954581b0907bbf79c667b3fdc1aa57",
       "sejarah": [
+        {
+          "hash": "2d954581b0907bbf79c667b3fdc1aa57",
+          "masa": "16/12 01:00 PM"
+        },
         {
           "hash": "d1f1154587ef423416508844ad6eb61f",
           "masa": "16/12 12:55 PM"
@@ -294,10 +298,6 @@
         {
           "hash": "2a38872cd15f418a99b861cb7977155a",
           "masa": "16/12 12:40 PM"
-        },
-        {
-          "hash": "fdf171fabf008deb3d44a98d580e1d8f",
-          "masa": "16/12 12:30 PM"
         }
       ]
     },
