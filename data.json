@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "18/12/2026 17:56:00",
-  "dikemaskini_iso": "2026-12-18T17:56:00.823961+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "18/12/2026 18:01:16",
+  "dikemaskini_iso": "2026-12-18T18:01:16.244565+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.23,
-      "beza": -1.69,
-      "aras_sebelum": 21.92,
+      "aras": 21.353,
+      "beza": 1.123,
+      "aras_sebelum": 20.23,
       "masa_sebelum": "18/12/2026 17:45",
-      "masa_jps": "18/12/2026 17:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "18/12/2026 17:45:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.353,
+          "masa_jps": "18/12/2026 17:45:00",
+          "beza": 1.123
+        },
         {
           "aras": 20.23,
           "masa_jps": "18/12/2026 17:45",
@@ -37,11 +42,6 @@
           "aras": 21.353,
           "masa_jps": "18/12/2026 17:45:00",
           "beza": 1.123
-        },
-        {
-          "aras": 20.23,
-          "masa_jps": "18/12/2026 17:30",
-          "beza": 1.73
         }
       ]
     }
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-18",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "18/12/2026 17:30:00",
+      "masa_jps": "18/12/2026 17:45:00",
       "sedang_hujan": false,
       "mula_teks": "03:25 PM",
       "mula_iso": "2026-12-18T15:25:30.131485+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "17:00",
-      "mm": 0.3,
-      "kebarangkalian": 94
-    },
     {
       "jam": "18:00",
       "mm": 6.2,
@@ -232,6 +227,11 @@
       "jam": "16:00",
       "mm": 0.9,
       "kebarangkalian": 100
+    },
+    {
+      "jam": "17:00",
+      "mm": 0.5,
+      "kebarangkalian": 100
     }
   ],
   "status_rumah": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-18T17:15:44.967565+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "40 minit",
+    "tempoh": "45 minit",
     "hujan_1jam": 1.6,
     "hujan_harian": 1.6,
     "met_amaran": "",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "c59e7a0d7fe1471033a0ab8f413b5f71",
+      "hash": "aeefd0ef7952c3aead6976b1b57c4c0d",
       "sejarah": [
+        {
+          "hash": "aeefd0ef7952c3aead6976b1b57c4c0d",
+          "masa": "18/12 06:01 PM"
+        },
         {
           "hash": "c59e7a0d7fe1471033a0ab8f413b5f71",
           "masa": "18/12 05:56 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "3bf8c2f0e73d272edcb9b6d0c7fee956",
           "masa": "18/12 05:40 PM"
-        },
-        {
-          "hash": "832506d91232d00186e0d99bfdce8738",
-          "masa": "18/12 05:35 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "5848b00e6dbdaddb66d94bbb9e26910d",
+      "hash": "4347722d699ac9900de2cd48da74a03b",
       "sejarah": [
+        {
+          "hash": "4347722d699ac9900de2cd48da74a03b",
+          "masa": "18/12 06:01 PM"
+        },
         {
           "hash": "5848b00e6dbdaddb66d94bbb9e26910d",
           "masa": "18/12 05:50 PM"
@@ -294,17 +298,17 @@
         {
           "hash": "060d0191cabc1890ec077469b738cdda",
           "masa": "18/12 05:30 PM"
-        },
-        {
-          "hash": "b8f91a6bd3e538af4f94ba792a9f827c",
-          "masa": "18/12 05:25 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "91479f7a45da17a91b4a724c644b102e",
+      "hash": "7df845c471b357af196486e5fb52dbc5",
       "sejarah": [
+        {
+          "hash": "7df845c471b357af196486e5fb52dbc5",
+          "masa": "18/12 06:01 PM"
+        },
         {
           "hash": "91479f7a45da17a91b4a724c644b102e",
           "masa": "18/12 05:56 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "dd6d48f3be08ba6f8ac63acb13261449",
           "masa": "18/12 05:40 PM"
-        },
-        {
-          "hash": "48866ec3807a952cc47129d1b855699f",
-          "masa": "18/12 05:35 PM"
         }
       ]
     }
