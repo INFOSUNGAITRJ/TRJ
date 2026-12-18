@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "18/12/2026 13:00:55",
-  "dikemaskini_iso": "2026-12-18T13:00:55.414916+08:00",
+  "dikemaskini_pada": "18/12/2026 13:05:40",
+  "dikemaskini_iso": "2026-12-18T13:05:40.091339+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.343,
-      "beza": -0.001,
-      "aras_sebelum": 21.344,
-      "masa_sebelum": "18/12/2026 12:30:00",
-      "masa_jps": "18/12/2026 12:45:00",
+      "aras": 21.341,
+      "beza": -0.002,
+      "aras_sebelum": 21.343,
+      "masa_sebelum": "18/12/2026 12:45:00",
+      "masa_jps": "18/12/2026 13:00:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.341,
+          "masa_jps": "18/12/2026 13:00:00",
+          "beza": -0.002
+        },
         {
           "aras": 21.343,
           "masa_jps": "18/12/2026 12:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.347,
           "masa_jps": "18/12/2026 12:00:00",
           "beza": -0.006
-        },
-        {
-          "aras": 21.353,
-          "masa_jps": "18/12/2026 11:45:00",
-          "beza": 0.003
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-18",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "18/12/2026 12:45:00",
+      "masa_jps": "18/12/2026 13:00:00",
       "sedang_hujan": false,
       "mula_teks": "08:30 AM",
       "mula_iso": "2026-12-18T08:30:55.965183+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-18",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "18/12/2026 12:30:00",
+      "masa_jps": "18/12/2026 12:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-18T00:00:54.546167+08:00",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "9594678b796ff77f8d62288d51bae684",
+      "hash": "fe79a6c503e34162c9e5e326067ba5e2",
       "sejarah": [
+        {
+          "hash": "fe79a6c503e34162c9e5e326067ba5e2",
+          "masa": "18/12 01:05 PM"
+        },
         {
           "hash": "9594678b796ff77f8d62288d51bae684",
           "masa": "18/12 01:00 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "b33a703f334972993cda241eb1d75d44",
           "masa": "18/12 12:45 PM"
-        },
-        {
-          "hash": "511b43fff7df21b35b2953005c912f43",
-          "masa": "18/12 12:40 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "0cc5ae531ff75d0b1b4d0e3803e68478",
+      "hash": "a91237a04d89c06030c8804544e8499e",
       "sejarah": [
+        {
+          "hash": "a91237a04d89c06030c8804544e8499e",
+          "masa": "18/12 01:05 PM"
+        },
         {
           "hash": "0cc5ae531ff75d0b1b4d0e3803e68478",
           "masa": "18/12 01:00 PM"
@@ -294,17 +298,17 @@
         {
           "hash": "6ff6395c776eaeac7855363a55b0608b",
           "masa": "18/12 12:45 PM"
-        },
-        {
-          "hash": "9ff398248d8aa0a53c6266e55d91ef6f",
-          "masa": "18/12 12:40 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "629b377567e0b29cdab54e59e5b5d9d5",
+      "hash": "2f5d62e640be019ecb8cab559447f577",
       "sejarah": [
+        {
+          "hash": "2f5d62e640be019ecb8cab559447f577",
+          "masa": "18/12 01:05 PM"
+        },
         {
           "hash": "629b377567e0b29cdab54e59e5b5d9d5",
           "masa": "18/12 01:00 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "5ae7db80c938e0f7e8d60534df68aaab",
           "masa": "18/12 12:45 PM"
-        },
-        {
-          "hash": "606187396f808beca7406be3280bc93f",
-          "masa": "18/12 12:40 PM"
         }
       ]
     }
