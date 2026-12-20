@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "20/12/2026 16:40:49",
-  "dikemaskini_iso": "2026-12-20T16:40:49.087720+08:00",
+  "dikemaskini_pada": "20/12/2026 16:45:38",
+  "dikemaskini_iso": "2026-12-20T16:45:38.553750+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-20",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "20/12/2026 16:15:00",
+      "masa_jps": "20/12/2026 16:30:00",
       "sedang_hujan": false,
       "mula_teks": "01:35 PM",
       "mula_iso": "2026-12-20T13:35:51.643574+08:00",
@@ -236,17 +236,17 @@
   ],
   "status_rumah": {
     "tarikh": "2026-12-20",
-    "sedang_hujan": true,
+    "sedang_hujan": false,
     "pernah_hujan": true,
     "mula_teks": "02:30 PM",
     "mula_iso": "2026-12-20T14:30:48.338879+08:00",
-    "tamat_teks": "Sedang Hujan",
-    "tamat_iso": "",
-    "tempoh": "2 jam 10 minit",
-    "hujan_1jam": 0.5,
-    "hujan_harian": 0.5,
+    "tamat_teks": "04:45 PM",
+    "tamat_iso": "2026-12-20T16:45:38.553750+08:00",
+    "tempoh": "2 jam 14 minit",
+    "hujan_1jam": 0.1,
+    "hujan_harian": 0.1,
     "met_amaran": "",
-    "sumber": "Satelit 15m (0.45 mm)"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
@@ -277,8 +277,12 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "7c12245cb73c80c9fc6736ea3ca2eba3",
+      "hash": "6fe523e836ca3a4b54f25839c3d48fad",
       "sejarah": [
+        {
+          "hash": "6fe523e836ca3a4b54f25839c3d48fad",
+          "masa": "20/12 04:45 PM"
+        },
         {
           "hash": "7c12245cb73c80c9fc6736ea3ca2eba3",
           "masa": "20/12 04:40 PM"
@@ -294,17 +298,17 @@
         {
           "hash": "150013447dfdd8d2478d6f7feb5ec207",
           "masa": "20/12 04:10 PM"
-        },
-        {
-          "hash": "f20837bcdb487b245389aed97b869d4e",
-          "masa": "20/12 04:05 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "c55c63a6c65739fceb5af4c40ac469e0",
+      "hash": "66b5a1b14f20b64915f57ecdd73beb73",
       "sejarah": [
+        {
+          "hash": "66b5a1b14f20b64915f57ecdd73beb73",
+          "masa": "20/12 04:45 PM"
+        },
         {
           "hash": "c55c63a6c65739fceb5af4c40ac469e0",
           "masa": "20/12 04:40 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "0c82819859b42ad8b883b4f7fea5cea4",
           "masa": "20/12 04:20 PM"
-        },
-        {
-          "hash": "d9195e94f588ecf2aa28d96022459285",
-          "masa": "20/12 04:15 PM"
         }
       ]
     }
