@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "20/12/2026 18:25:34",
-  "dikemaskini_iso": "2026-12-20T18:25:34.855429+08:00",
+  "dikemaskini_pada": "20/12/2026 18:30:53",
+  "dikemaskini_iso": "2026-12-20T18:30:53.410679+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-20",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "20/12/2026 18:00:00",
+      "masa_jps": "20/12/2026 18:15:00",
       "sedang_hujan": false,
       "mula_teks": "01:35 PM",
       "mula_iso": "2026-12-20T13:35:51.643574+08:00",
@@ -236,17 +236,17 @@
   ],
   "status_rumah": {
     "tarikh": "2026-12-20",
-    "sedang_hujan": false,
+    "sedang_hujan": true,
     "pernah_hujan": true,
-    "mula_teks": "02:30 PM",
-    "mula_iso": "2026-12-20T14:30:48.338879+08:00",
-    "tamat_teks": "04:45 PM",
-    "tamat_iso": "2026-12-20T16:45:38.553750+08:00",
-    "tempoh": "2 jam 14 minit",
-    "hujan_1jam": 0.2,
-    "hujan_harian": 0.2,
+    "mula_teks": "06:30 PM",
+    "mula_iso": "2026-12-20T18:30:53.410679+08:00",
+    "tamat_teks": "Sedang Hujan",
+    "tamat_iso": "",
+    "tempoh": "< 5 minit",
+    "hujan_1jam": 0.8,
+    "hujan_harian": 0.8,
     "met_amaran": "",
-    "sumber": "Tolok JPS + METMalaysia + Satelit"
+    "sumber": "Satelit 15m (0.78 mm)"
   },
   "cctv": {
     "cam1": {
@@ -277,8 +277,12 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "23ef4fc985e7c57d101f454c8e3c6762",
+      "hash": "377423c08a31429d62f10ad2d12145ee",
       "sejarah": [
+        {
+          "hash": "377423c08a31429d62f10ad2d12145ee",
+          "masa": "20/12 06:30 PM"
+        },
         {
           "hash": "23ef4fc985e7c57d101f454c8e3c6762",
           "masa": "20/12 06:15 PM"
@@ -294,10 +298,6 @@
         {
           "hash": "64d254101faeaa657c96a2417cca277e",
           "masa": "20/12 05:50 PM"
-        },
-        {
-          "hash": "31d4deb7d62f429017a828d3fa2bd864",
-          "masa": "20/12 05:45 PM"
         }
       ]
     },
