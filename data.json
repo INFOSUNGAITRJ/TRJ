@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "20/12/2026 23:50:59",
-  "dikemaskini_iso": "2026-12-20T23:50:59.271442+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "20/12/2026 23:55:37",
+  "dikemaskini_iso": "2026-12-20T23:55:37.181976+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.23,
-      "beza": -1.11,
-      "aras_sebelum": 21.34,
+      "aras": 21.336,
+      "beza": 1.106,
+      "aras_sebelum": 20.23,
       "masa_sebelum": "20/12/2026 23:45",
-      "masa_jps": "20/12/2026 23:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "20/12/2026 23:45:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.336,
+          "masa_jps": "20/12/2026 23:45:00",
+          "beza": 1.106
+        },
         {
           "aras": 20.23,
           "masa_jps": "20/12/2026 23:45",
@@ -37,11 +42,6 @@
           "aras": 21.335,
           "masa_jps": "20/12/2026 23:30:00",
           "beza": -0.001
-        },
-        {
-          "aras": 21.336,
-          "masa_jps": "20/12/2026 23:15:00",
-          "beza": 1.106
         }
       ]
     }
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "4e53853a18f7963f190420a5345e0647",
+      "hash": "b53deb76fd772bfabfd74f79433819c4",
       "sejarah": [
+        {
+          "hash": "b53deb76fd772bfabfd74f79433819c4",
+          "masa": "20/12 11:55 PM"
+        },
         {
           "hash": "4e53853a18f7963f190420a5345e0647",
           "masa": "20/12 11:45 PM"
@@ -268,10 +272,6 @@
         {
           "hash": "0d0f6e76192a43cd90e47fa925c95c88",
           "masa": "20/12 11:15 PM"
-        },
-        {
-          "hash": "81a59332e2643c545459015acb8b8d7d",
-          "masa": "20/12 11:05 PM"
         }
       ]
     },
