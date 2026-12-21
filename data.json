@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "22/12/2026 00:55:41",
-  "dikemaskini_iso": "2026-12-22T00:55:41.197678+08:00",
+  "dikemaskini_pada": "22/12/2026 01:00:58",
+  "dikemaskini_iso": "2026-12-22T01:00:58.227292+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -59,7 +59,7 @@
       "mula_teks": "12:35 AM",
       "mula_iso": "2026-12-22T00:35:50.109327+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "19 minit",
+      "tempoh": "25 minit",
       "pegun_sejak": "2026-12-22T00:35:50.109327+08:00"
     },
     "rf_batu_arang": {
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-22",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "22/12/2026 00:30:00",
+      "masa_jps": "22/12/2026 00:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2026-12-22T00:01:12.580299+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "00:00",
-      "mm": 0.3,
-      "kebarangkalian": 51
-    },
     {
       "jam": "01:00",
       "mm": 0.0,
@@ -232,6 +227,11 @@
       "jam": "23:00",
       "mm": 0.0,
       "kebarangkalian": 65
+    },
+    {
+      "jam": "00:00",
+      "mm": 1.3,
+      "kebarangkalian": 62
     }
   ],
   "status_rumah": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-22T00:35:50.109327+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "19 minit",
+    "tempoh": "25 minit",
     "hujan_1jam": 0.5,
     "hujan_harian": 0.5,
     "met_amaran": "",
@@ -277,8 +277,12 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "2cc245322084dca8c6405d559576b4f4",
+      "hash": "71c8cb37c70894e4cc95684bff88a562",
       "sejarah": [
+        {
+          "hash": "71c8cb37c70894e4cc95684bff88a562",
+          "masa": "22/12 01:00 AM"
+        },
         {
           "hash": "2cc245322084dca8c6405d559576b4f4",
           "masa": "22/12 12:50 AM"
@@ -294,10 +298,6 @@
         {
           "hash": "71c8cb37c70894e4cc95684bff88a562",
           "masa": "21/12 11:35 PM"
-        },
-        {
-          "hash": "2cc245322084dca8c6405d559576b4f4",
-          "masa": "21/12 11:30 PM"
         }
       ]
     },
