@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "22/12/2026 16:55:54",
-  "dikemaskini_iso": "2026-12-22T16:55:54.672117+08:00",
+  "dikemaskini_pada": "22/12/2026 17:00:59",
+  "dikemaskini_iso": "2026-12-22T17:00:59.437742+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -55,12 +55,12 @@
       "hujan_1jam": 0.0,
       "hujan_harian": 16.0,
       "masa_jps": "22/12/2026 16:50:00",
-      "sedang_hujan": true,
+      "sedang_hujan": false,
       "mula_teks": "03:35 PM",
       "mula_iso": "2026-12-22T15:35:40.384448+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "1 jam 20 minit",
-      "pegun_sejak": "2026-12-22T16:55:54.672117+08:00"
+      "tamat_teks": "05:00 PM",
+      "tempoh": "1 jam 25 minit",
+      "pegun_sejak": ""
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
@@ -74,7 +74,7 @@
       "mula_teks": "04:05 PM",
       "mula_iso": "2026-12-22T16:05:50.218644+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "50 minit",
+      "tempoh": "55 minit",
       "pegun_sejak": "2026-12-22T16:55:54.672117+08:00"
     },
     "rf_sri_kundang": {
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-22",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "22/12/2026 16:30:00",
+      "masa_jps": "22/12/2026 16:45:00",
       "sedang_hujan": false,
       "mula_teks": "04:50 PM",
       "mula_iso": "2026-12-22T16:50:44.489728+08:00",
@@ -114,33 +114,28 @@
   },
   "ramalan_cuaca": [
     {
-      "jam": "16:00",
+      "jam": "17:00",
       "mm": 1.1,
       "kebarangkalian": 100
     },
     {
-      "jam": "17:00",
-      "mm": 4.2,
-      "kebarangkalian": 100
-    },
-    {
       "jam": "18:00",
-      "mm": 5.4,
+      "mm": 10.8,
       "kebarangkalian": 100
     },
     {
       "jam": "19:00",
-      "mm": 1.2,
+      "mm": 1.5,
       "kebarangkalian": 100
     },
     {
       "jam": "20:00",
-      "mm": 2.0,
+      "mm": 0.2,
       "kebarangkalian": 98
     },
     {
       "jam": "21:00",
-      "mm": 0.3,
+      "mm": 0.0,
       "kebarangkalian": 85
     },
     {
@@ -150,52 +145,52 @@
     },
     {
       "jam": "23:00",
-      "mm": 0.9,
+      "mm": 0.0,
       "kebarangkalian": 57
     },
     {
       "jam": "00:00",
-      "mm": 2.4,
+      "mm": 0.0,
       "kebarangkalian": 58
     },
     {
       "jam": "01:00",
-      "mm": 0.3,
+      "mm": 0.0,
       "kebarangkalian": 65
     },
     {
       "jam": "02:00",
-      "mm": 0.0,
+      "mm": 0.8,
       "kebarangkalian": 67
     },
     {
       "jam": "03:00",
-      "mm": 0.0,
+      "mm": 0.7,
       "kebarangkalian": 60
     },
     {
       "jam": "04:00",
-      "mm": 0.2,
+      "mm": 0.0,
       "kebarangkalian": 48
     },
     {
       "jam": "05:00",
-      "mm": 1.3,
+      "mm": 0.0,
       "kebarangkalian": 39
     },
     {
       "jam": "06:00",
-      "mm": 0.9,
+      "mm": 0.0,
       "kebarangkalian": 36
     },
     {
       "jam": "07:00",
-      "mm": 0.6,
+      "mm": 0.0,
       "kebarangkalian": 35
     },
     {
       "jam": "08:00",
-      "mm": 0.8,
+      "mm": 0.3,
       "kebarangkalian": 35
     },
     {
@@ -205,32 +200,37 @@
     },
     {
       "jam": "10:00",
-      "mm": 0.2,
+      "mm": 0.0,
       "kebarangkalian": 32
     },
     {
       "jam": "11:00",
-      "mm": 0.0,
+      "mm": 0.2,
       "kebarangkalian": 37
     },
     {
       "jam": "12:00",
-      "mm": 0.2,
+      "mm": 0.7,
       "kebarangkalian": 55
     },
     {
       "jam": "13:00",
-      "mm": 0.4,
+      "mm": 0.6,
       "kebarangkalian": 80
     },
     {
       "jam": "14:00",
-      "mm": 1.3,
+      "mm": 0.5,
       "kebarangkalian": 98
     },
     {
       "jam": "15:00",
-      "mm": 2.2,
+      "mm": 1.1,
+      "kebarangkalian": 100
+    },
+    {
+      "jam": "16:00",
+      "mm": 2.9,
       "kebarangkalian": 100
     }
   ],
@@ -242,11 +242,11 @@
     "mula_iso": "2026-12-22T13:15:49.090106+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "3 jam 40 minit",
-    "hujan_1jam": 1.1,
+    "tempoh": "3 jam 45 minit",
+    "hujan_1jam": 0.7,
     "hujan_harian": 16.0,
     "met_amaran": "",
-    "sumber": "Tolok Fizikal JPS • Satelit 15m (1.05 mm)"
+    "sumber": "Tolok Fizikal JPS • Satelit 15m (0.65 mm)"
   },
   "cctv": {
     "cam1": {
@@ -277,8 +277,12 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "f7c8e268349e8b84d8a71a733ef5a6c1",
+      "hash": "1efde5feaed602a09d5c2e19ab3485be",
       "sejarah": [
+        {
+          "hash": "1efde5feaed602a09d5c2e19ab3485be",
+          "masa": "22/12 05:00 PM"
+        },
         {
           "hash": "f7c8e268349e8b84d8a71a733ef5a6c1",
           "masa": "22/12 04:55 PM"
@@ -294,10 +298,6 @@
         {
           "hash": "5110a3106249cc592901a3adc2cb8f20",
           "masa": "22/12 04:35 PM"
-        },
-        {
-          "hash": "11d1af01462043e7481f4bd666523cbc",
-          "masa": "22/12 04:25 PM"
         }
       ]
     },
