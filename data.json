@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "22/12/2026 20:50:55",
-  "dikemaskini_iso": "2026-12-22T20:50:55.915175+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "22/12/2026 20:55:49",
+  "dikemaskini_iso": "2026-12-22T20:55:49.622867+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.23,
-      "beza": -1.11,
-      "aras_sebelum": 21.34,
+      "aras": 21.339,
+      "beza": 1.109,
+      "aras_sebelum": 20.23,
       "masa_sebelum": "22/12/2026 20:30",
-      "masa_jps": "22/12/2026 20:30",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "22/12/2026 20:45:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.339,
+          "masa_jps": "22/12/2026 20:45:00",
+          "beza": 1.109
+        },
         {
           "aras": 20.23,
           "masa_jps": "22/12/2026 20:30",
@@ -37,11 +42,6 @@
           "aras": 26.27,
           "masa_jps": "22/12/2026 20:45",
           "beza": 8.27
-        },
-        {
-          "aras": 18.0,
-          "masa_jps": "22/12/2026 20:30",
-          "beza": -3.339
         }
       ]
     }
@@ -277,8 +277,12 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "a753a7464fd80222c49e33279772bb18",
+      "hash": "50d3791adaea94e93fb1688e3aeb3de8",
       "sejarah": [
+        {
+          "hash": "50d3791adaea94e93fb1688e3aeb3de8",
+          "masa": "22/12 08:55 PM"
+        },
         {
           "hash": "a753a7464fd80222c49e33279772bb18",
           "masa": "22/12 08:50 PM"
@@ -294,10 +298,6 @@
         {
           "hash": "fd76a30d5774961b918c91a21a1d9245",
           "masa": "22/12 08:25 PM"
-        },
-        {
-          "hash": "9cb1a3e25e7cbc3e3f8eaec1d8bbf0ae",
-          "masa": "22/12 08:10 PM"
         }
       ]
     },
