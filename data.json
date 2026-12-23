@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "24/12/2026 05:55:34",
-  "dikemaskini_iso": "2026-12-24T05:55:34.072446+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "24/12/2026 06:01:01",
+  "dikemaskini_iso": "2026-12-24T06:01:01.823999+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.25,
-      "beza": -1.09,
-      "aras_sebelum": 21.34,
+      "aras": 21.343,
+      "beza": 1.093,
+      "aras_sebelum": 20.25,
       "masa_sebelum": "24/12/2026 05:45",
-      "masa_jps": "24/12/2026 05:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "24/12/2026 05:45:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.343,
+          "masa_jps": "24/12/2026 05:45:00",
+          "beza": 1.093
+        },
         {
           "aras": 20.25,
           "masa_jps": "24/12/2026 05:45",
@@ -37,11 +42,6 @@
           "aras": 18.0,
           "masa_jps": "24/12/2026 05:45",
           "beza": -3.343
-        },
-        {
-          "aras": 21.343,
-          "masa_jps": "24/12/2026 05:45:00",
-          "beza": 0.001
         }
       ]
     }
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-24",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "24/12/2026 05:30:00",
+      "masa_jps": "24/12/2026 05:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-24T00:00:59.292667+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "05:00",
-      "mm": 0.0,
-      "kebarangkalian": 4
-    },
     {
       "jam": "06:00",
       "mm": 0.0,
@@ -232,6 +227,11 @@
       "jam": "04:00",
       "mm": 0.0,
       "kebarangkalian": 6
+    },
+    {
+      "jam": "05:00",
+      "mm": 0.0,
+      "kebarangkalian": 4
     }
   ],
   "status_rumah": {
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "3975103356c9e3c59159353a8797c1b2",
+      "hash": "c69f1de14f14560b1340cb44529778ac",
       "sejarah": [
+        {
+          "hash": "c69f1de14f14560b1340cb44529778ac",
+          "masa": "24/12 06:01 AM"
+        },
         {
           "hash": "3975103356c9e3c59159353a8797c1b2",
           "masa": "24/12 05:45 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "116ddf04ced2d082273c77fe253f595b",
           "masa": "24/12 05:20 AM"
-        },
-        {
-          "hash": "86d28719d0129604336b6fc7391b939e",
-          "masa": "24/12 05:10 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "66dd7b9521b9fef67083fc0c64bc3009",
+      "hash": "8af948f001288ad80e8928b792014c6b",
       "sejarah": [
+        {
+          "hash": "8af948f001288ad80e8928b792014c6b",
+          "masa": "24/12 06:01 AM"
+        },
         {
           "hash": "66dd7b9521b9fef67083fc0c64bc3009",
           "masa": "24/12 05:50 AM"
@@ -294,17 +298,17 @@
         {
           "hash": "b124389165bc3b1a4423834646eb69b0",
           "masa": "24/12 05:25 AM"
-        },
-        {
-          "hash": "529d1c048002d666599680e13d81e041",
-          "masa": "24/12 05:20 AM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "972223241c3f196271b1564ef4af041e",
+      "hash": "dbd109993334dd6046dea08691cbd896",
       "sejarah": [
+        {
+          "hash": "dbd109993334dd6046dea08691cbd896",
+          "masa": "24/12 06:01 AM"
+        },
         {
           "hash": "972223241c3f196271b1564ef4af041e",
           "masa": "24/12 05:50 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "e6ceb56bd329970250a15c065b60c2df",
           "masa": "24/12 05:31 AM"
-        },
-        {
-          "hash": "fa6cc3c2a0bf24e55d27634669d0734f",
-          "masa": "24/12 05:25 AM"
         }
       ]
     }
