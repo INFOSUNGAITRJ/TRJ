@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "23/12/2026 18:45:47",
-  "dikemaskini_iso": "2026-12-23T18:45:47.789583+08:00",
+  "dikemaskini_pada": "23/12/2026 18:50:48",
+  "dikemaskini_iso": "2026-12-23T18:50:48.340467+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.408,
-      "beza": 1.158,
-      "aras_sebelum": 20.25,
-      "masa_sebelum": "23/12/2026 18:15",
-      "masa_jps": "23/12/2026 18:30:00",
+      "aras": 21.404,
+      "beza": -0.004,
+      "aras_sebelum": 21.408,
+      "masa_sebelum": "23/12/2026 18:30:00",
+      "masa_jps": "23/12/2026 18:45:00",
       "normal": 21.227,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.404,
+          "masa_jps": "23/12/2026 18:45:00",
+          "beza": -0.004
+        },
         {
           "aras": 21.408,
           "masa_jps": "23/12/2026 18:30:00",
@@ -37,11 +42,6 @@
           "aras": 18.5,
           "masa_jps": "23/12/2026 17:45",
           "beza": -7.8
-        },
-        {
-          "aras": 26.3,
-          "masa_jps": "23/12/2026 18:30",
-          "beza": 8.3
         }
       ]
     }
@@ -49,63 +49,63 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "3315041",
+      "id": "SAT-GOMBAK",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 1.0,
-      "hujan_harian": 4.0,
-      "masa_jps": "23/12/2026 18:30:00",
+      "hujan_1jam": 0.1,
+      "hujan_harian": 0.1,
+      "masa_jps": "23/12 06:50 PM",
       "sedang_hujan": true,
       "mula_teks": "05:50 PM",
       "mula_iso": "2026-12-23T17:50:41.443558+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "55 minit",
-      "pegun_sejak": "2026-12-23T18:40:47.457692+08:00"
+      "tempoh": "1 jam",
+      "pegun_sejak": "2026-12-23T18:50:48.340467+08:00"
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "-",
+      "id": "SAT-GOMBAK",
       "nama": "Batu Arang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 5.0,
-      "masa_jps": "23/12/2026 18:15:00",
-      "sedang_hujan": false,
-      "mula_teks": "06:35 PM",
-      "mula_iso": "2026-12-23T18:35:41.681960+08:00",
-      "tamat_teks": "06:45 PM",
-      "tempoh": "10 minit",
-      "pegun_sejak": ""
+      "hujan_1jam": 0.1,
+      "hujan_harian": 0.1,
+      "masa_jps": "23/12 06:50 PM",
+      "sedang_hujan": true,
+      "mula_teks": "06:50 PM",
+      "mula_iso": "2026-12-23T18:50:48.340467+08:00",
+      "tamat_teks": "Sedang Hujan",
+      "tempoh": "< 5 minit",
+      "pegun_sejak": "2026-12-23T18:50:48.340467+08:00"
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "3215080",
+      "id": "SAT-GOMBAK",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 12.0,
-      "masa_jps": "23/12/2026 18:30:00",
-      "sedang_hujan": false,
-      "mula_teks": "06:35 PM",
-      "mula_iso": "2026-12-23T18:35:41.681960+08:00",
-      "tamat_teks": "06:45 PM",
-      "tempoh": "10 minit",
-      "pegun_sejak": ""
+      "hujan_1jam": 0.1,
+      "hujan_harian": 0.1,
+      "masa_jps": "23/12 06:50 PM",
+      "sedang_hujan": true,
+      "mula_teks": "06:50 PM",
+      "mula_iso": "2026-12-23T18:50:48.340467+08:00",
+      "tamat_teks": "Sedang Hujan",
+      "tempoh": "< 5 minit",
+      "pegun_sejak": "2026-12-23T18:50:48.340467+08:00"
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
       "id": "SAT-GOMBAK",
       "nama": "Kg. Setia Kuang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.2,
-      "hujan_harian": 0.2,
-      "masa_jps": "23/12 06:35 PM",
+      "hujan_1jam": 0.1,
+      "hujan_harian": 0.1,
+      "masa_jps": "23/12 06:50 PM",
       "sedang_hujan": true,
       "mula_teks": "08:01 AM",
       "mula_iso": "2026-12-23T08:01:04.631871+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "10 jam 34 minit",
-      "pegun_sejak": "2026-12-23T18:15:48.354260+08:00"
+      "tempoh": "10 jam 49 minit",
+      "pegun_sejak": "2026-12-23T18:50:48.340467+08:00"
     }
   },
   "siren": {
@@ -242,9 +242,9 @@
     "mula_iso": "2026-12-23T13:05:41.319185+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "5 jam 40 minit",
-    "hujan_1jam": 1.0,
-    "hujan_harian": 12.0,
+    "tempoh": "5 jam 45 minit",
+    "hujan_1jam": 0.1,
+    "hujan_harian": 0.1,
     "met_amaran": "",
     "sumber": "Tolok Fizikal JPS"
   },
