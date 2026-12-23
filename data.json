@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "23/12/2026 17:00:55",
-  "dikemaskini_iso": "2026-12-23T17:00:55.490359+08:00",
+  "dikemaskini_pada": "23/12/2026 17:05:46",
+  "dikemaskini_iso": "2026-12-23T17:05:46.069836+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
   "water_level": {
     "kundang_f2": {
@@ -21,7 +21,12 @@
         {
           "aras": 20.25,
           "masa_jps": "23/12/2026 16:45",
-          "beza": 1.75
+          "beza": 2.05
+        },
+        {
+          "aras": 18.2,
+          "masa_jps": "23/12/2026 17:00",
+          "beza": -0.3
         },
         {
           "aras": 18.5,
@@ -30,18 +35,13 @@
         },
         {
           "aras": 26.27,
-          "masa_jps": "23/12/2026 16:45",
-          "beza": 7.77
+          "masa_jps": "23/12/2026 17:00",
+          "beza": 8.27
         },
         {
-          "aras": 18.5,
-          "masa_jps": "23/12/2026 16:15",
-          "beza": -7.77
-        },
-        {
-          "aras": 26.27,
+          "aras": 18.0,
           "masa_jps": "23/12/2026 16:45",
-          "beza": 4.838
+          "beza": -0.5
         }
       ]
     }
@@ -49,48 +49,48 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "3315041",
+      "id": "SAT-GOMBAK",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 3.0,
-      "masa_jps": "23/12/2026 16:45:00",
+      "hujan_1jam": 1.7,
+      "hujan_harian": 1.7,
+      "masa_jps": "23/12 05:05 PM",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "5 minit",
-      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
+      "tempoh": "9 minit",
+      "pegun_sejak": "2026-12-23T17:05:46.069836+08:00"
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "-",
+      "id": "SAT-GOMBAK",
       "nama": "Batu Arang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 5.0,
-      "masa_jps": "23/12/2026 16:30:00",
+      "hujan_1jam": 1.7,
+      "hujan_harian": 1.7,
+      "masa_jps": "23/12 05:05 PM",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "5 minit",
-      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
+      "tempoh": "9 minit",
+      "pegun_sejak": "2026-12-23T17:05:46.069836+08:00"
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "3215080",
+      "id": "SAT-GOMBAK",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 0.0,
-      "hujan_harian": 8.0,
-      "masa_jps": "23/12/2026 16:45:00",
+      "hujan_1jam": 1.7,
+      "hujan_harian": 1.7,
+      "masa_jps": "23/12 05:05 PM",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "5 minit",
-      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
+      "tempoh": "9 minit",
+      "pegun_sejak": "2026-12-23T17:05:46.069836+08:00"
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -99,13 +99,13 @@
       "tarikh": "2026-12-23",
       "hujan_1jam": 1.7,
       "hujan_harian": 1.7,
-      "masa_jps": "23/12 04:55 PM",
+      "masa_jps": "23/12 05:05 PM",
       "sedang_hujan": true,
       "mula_teks": "08:01 AM",
       "mula_iso": "2026-12-23T08:01:04.631871+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "8 jam 54 minit",
-      "pegun_sejak": "2026-12-23T16:55:48.779550+08:00"
+      "tempoh": "9 jam 4 minit",
+      "pegun_sejak": "2026-12-23T17:05:46.069836+08:00"
     }
   },
   "siren": {
@@ -242,17 +242,21 @@
     "mula_iso": "2026-12-23T13:05:41.319185+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "3 jam 55 minit",
+    "tempoh": "4 jam",
     "hujan_1jam": 1.7,
-    "hujan_harian": 8.0,
+    "hujan_harian": 1.7,
     "met_amaran": "",
     "sumber": "Tolok Fizikal JPS • Satelit 15m (1.68 mm)"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "b9b06b458f90b1f83a2669fd555b1a0d",
+      "hash": "da264491b4d4bafda1e6afc46c97f71a",
       "sejarah": [
+        {
+          "hash": "da264491b4d4bafda1e6afc46c97f71a",
+          "masa": "23/12 05:05 PM"
+        },
         {
           "hash": "b9b06b458f90b1f83a2669fd555b1a0d",
           "masa": "23/12 05:00 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "2aee0a8e50836c4d471d6585e50897e9",
           "masa": "23/12 04:45 PM"
-        },
-        {
-          "hash": "d0013cf51611f413f6a2a7e50804486f",
-          "masa": "23/12 04:41 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "2d6fda8bd55b66d03f1bec7ec7b1fcaa",
+      "hash": "c3cfd37a55a96245cc0fa8cc7bea4103",
       "sejarah": [
+        {
+          "hash": "c3cfd37a55a96245cc0fa8cc7bea4103",
+          "masa": "23/12 05:05 PM"
+        },
         {
           "hash": "2d6fda8bd55b66d03f1bec7ec7b1fcaa",
           "masa": "23/12 05:00 PM"
@@ -294,17 +298,17 @@
         {
           "hash": "9499da2178caff546238e1d450d1081b",
           "masa": "23/12 04:45 PM"
-        },
-        {
-          "hash": "f884fa972d559214d929c720e3a82cc4",
-          "masa": "23/12 04:41 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "e472ad0acd5a80f18dabc9954d1d8208",
+      "hash": "04a87dd1b7752cfbf50d2ec07125419d",
       "sejarah": [
+        {
+          "hash": "04a87dd1b7752cfbf50d2ec07125419d",
+          "masa": "23/12 05:05 PM"
+        },
         {
           "hash": "e472ad0acd5a80f18dabc9954d1d8208",
           "masa": "23/12 05:00 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "8b59d9e158357e1ef940715a59e6aac3",
           "masa": "23/12 04:45 PM"
-        },
-        {
-          "hash": "eaa63a6e0baf7eee9c5f58dbd6799061",
-          "masa": "23/12 04:41 PM"
         }
       ]
     }
