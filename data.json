@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "23/12/2026 16:55:48",
-  "dikemaskini_iso": "2026-12-23T16:55:48.779550+08:00",
+  "dikemaskini_pada": "23/12/2026 17:00:55",
+  "dikemaskini_iso": "2026-12-23T17:00:55.490359+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
   "water_level": {
     "kundang_f2": {
@@ -31,17 +31,17 @@
         {
           "aras": 26.27,
           "masa_jps": "23/12/2026 16:45",
+          "beza": 7.77
+        },
+        {
+          "aras": 18.5,
+          "masa_jps": "23/12/2026 16:15",
+          "beza": -7.77
+        },
+        {
+          "aras": 26.27,
+          "masa_jps": "23/12/2026 16:45",
           "beza": 4.838
-        },
-        {
-          "aras": 21.432,
-          "masa_jps": "23/12/2026 16:45:00",
-          "beza": 0.009
-        },
-        {
-          "aras": 21.423,
-          "masa_jps": "23/12/2026 16:30:00",
-          "beza": 1.163
         }
       ]
     }
@@ -49,48 +49,48 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3315041",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 1.7,
-      "hujan_harian": 1.7,
-      "masa_jps": "23/12 04:55 PM",
+      "hujan_1jam": 0.0,
+      "hujan_harian": 3.0,
+      "masa_jps": "23/12/2026 16:45:00",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-23T16:55:48.779550+08:00"
+      "tempoh": "5 minit",
+      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "SAT-GOMBAK",
+      "id": "-",
       "nama": "Batu Arang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 1.7,
-      "hujan_harian": 1.7,
-      "masa_jps": "23/12 04:55 PM",
+      "hujan_1jam": 0.0,
+      "hujan_harian": 5.0,
+      "masa_jps": "23/12/2026 16:30:00",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-23T16:55:48.779550+08:00"
+      "tempoh": "5 minit",
+      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-23",
-      "hujan_1jam": 1.7,
-      "hujan_harian": 1.7,
-      "masa_jps": "23/12 04:55 PM",
+      "hujan_1jam": 0.0,
+      "hujan_harian": 8.0,
+      "masa_jps": "23/12/2026 16:45:00",
       "sedang_hujan": true,
       "mula_teks": "04:55 PM",
       "mula_iso": "2026-12-23T16:55:48.779550+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-23T16:55:48.779550+08:00"
+      "tempoh": "5 minit",
+      "pegun_sejak": "2026-12-23T17:00:55.490359+08:00"
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "16:00",
-      "mm": 10.2,
-      "kebarangkalian": 100
-    },
     {
       "jam": "17:00",
       "mm": 6.7,
@@ -232,6 +227,11 @@
       "jam": "15:00",
       "mm": 1.5,
       "kebarangkalian": 93
+    },
+    {
+      "jam": "16:00",
+      "mm": 0.4,
+      "kebarangkalian": 98
     }
   ],
   "status_rumah": {
@@ -242,17 +242,21 @@
     "mula_iso": "2026-12-23T13:05:41.319185+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "3 jam 50 minit",
+    "tempoh": "3 jam 55 minit",
     "hujan_1jam": 1.7,
-    "hujan_harian": 1.7,
+    "hujan_harian": 8.0,
     "met_amaran": "",
     "sumber": "Tolok Fizikal JPS • Satelit 15m (1.68 mm)"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "a19b81a0afefe34df41978cc0fc6df63",
+      "hash": "b9b06b458f90b1f83a2669fd555b1a0d",
       "sejarah": [
+        {
+          "hash": "b9b06b458f90b1f83a2669fd555b1a0d",
+          "masa": "23/12 05:00 PM"
+        },
         {
           "hash": "a19b81a0afefe34df41978cc0fc6df63",
           "masa": "23/12 04:55 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "d0013cf51611f413f6a2a7e50804486f",
           "masa": "23/12 04:41 PM"
-        },
-        {
-          "hash": "bf85083ec8f1f450d1e2d0736e926961",
-          "masa": "23/12 04:35 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "0e4ef53aa16e66edb1807b948154ecb9",
+      "hash": "2d6fda8bd55b66d03f1bec7ec7b1fcaa",
       "sejarah": [
+        {
+          "hash": "2d6fda8bd55b66d03f1bec7ec7b1fcaa",
+          "masa": "23/12 05:00 PM"
+        },
         {
           "hash": "0e4ef53aa16e66edb1807b948154ecb9",
           "masa": "23/12 04:55 PM"
@@ -294,17 +298,17 @@
         {
           "hash": "f884fa972d559214d929c720e3a82cc4",
           "masa": "23/12 04:41 PM"
-        },
-        {
-          "hash": "1bdf30f2c7d8560f126aa5abd699aa28",
-          "masa": "23/12 04:35 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "7c24e905ae47467b591030d478744e01",
+      "hash": "e472ad0acd5a80f18dabc9954d1d8208",
       "sejarah": [
+        {
+          "hash": "e472ad0acd5a80f18dabc9954d1d8208",
+          "masa": "23/12 05:00 PM"
+        },
         {
           "hash": "7c24e905ae47467b591030d478744e01",
           "masa": "23/12 04:55 PM"
@@ -320,10 +324,6 @@
         {
           "hash": "eaa63a6e0baf7eee9c5f58dbd6799061",
           "masa": "23/12 04:41 PM"
-        },
-        {
-          "hash": "0945bc3ec84fcc922b81fde9efa7d591",
-          "masa": "23/12 04:35 PM"
         }
       ]
     }
