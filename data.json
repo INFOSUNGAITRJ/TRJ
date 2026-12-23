@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "24/12/2026 06:05:38",
-  "dikemaskini_iso": "2026-12-24T06:05:38.152005+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "24/12/2026 06:10:44",
+  "dikemaskini_iso": "2026-12-24T06:10:44.693697+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.25,
-      "beza": -1.09,
-      "aras_sebelum": 21.34,
+      "aras": 21.343,
+      "beza": 1.093,
+      "aras_sebelum": 20.25,
       "masa_sebelum": "24/12/2026 05:45",
-      "masa_jps": "24/12/2026 05:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "24/12/2026 06:00:00",
+      "normal": 21.227,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.343,
+          "masa_jps": "24/12/2026 06:00:00",
+          "beza": 1.093
+        },
         {
           "aras": 20.25,
           "masa_jps": "24/12/2026 05:45",
@@ -37,11 +42,6 @@
           "aras": 18.0,
           "masa_jps": "24/12/2026 05:45",
           "beza": -3.343
-        },
-        {
-          "aras": 21.343,
-          "masa_jps": "24/12/2026 05:45:00",
-          "beza": 1.093
         }
       ]
     }
@@ -49,12 +49,12 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3315041",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-24",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "24/12 06:05 AM",
+      "masa_jps": "24/12/2026 06:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-24T00:00:59.292667+08:00",
@@ -64,12 +64,12 @@
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "SAT-GOMBAK",
+      "id": "-",
       "nama": "Batu Arang",
       "tarikh": "2026-12-24",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "24/12 06:05 AM",
+      "masa_jps": "24/12/2026 05:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-24T00:00:59.292667+08:00",
@@ -79,12 +79,12 @@
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-24",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "24/12 06:05 AM",
+      "masa_jps": "24/12/2026 05:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-24T00:00:59.292667+08:00",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "2e5fe892b910629099dd5c7c8b574a43",
+      "hash": "bbd6755da0f82e6414352eb4c0f79ea7",
       "sejarah": [
+        {
+          "hash": "bbd6755da0f82e6414352eb4c0f79ea7",
+          "masa": "24/12 06:10 AM"
+        },
         {
           "hash": "2e5fe892b910629099dd5c7c8b574a43",
           "masa": "24/12 06:05 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "1e0ba35d3a6c59ef63d92b446baf5127",
           "masa": "24/12 05:35 AM"
-        },
-        {
-          "hash": "f2058388778ba6c6a44b864e6f7dd737",
-          "masa": "24/12 05:25 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "8af948f001288ad80e8928b792014c6b",
+      "hash": "a04a1606228e3aa3e4b5e21049050074",
       "sejarah": [
+        {
+          "hash": "a04a1606228e3aa3e4b5e21049050074",
+          "masa": "24/12 06:10 AM"
+        },
         {
           "hash": "8af948f001288ad80e8928b792014c6b",
           "masa": "24/12 06:01 AM"
@@ -294,10 +298,6 @@
         {
           "hash": "a85adb9a360c08508c0102c70b60a1d9",
           "masa": "24/12 05:35 AM"
-        },
-        {
-          "hash": "b124389165bc3b1a4423834646eb69b0",
-          "masa": "24/12 05:25 AM"
         }
       ]
     },
