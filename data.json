@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "24/12/2026 14:25:43",
-  "dikemaskini_iso": "2026-12-24T14:25:43.588540+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "24/12/2026 14:30:57",
+  "dikemaskini_iso": "2026-12-24T14:30:57.929083+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.25,
-      "beza": -1.09,
-      "aras_sebelum": 21.34,
+      "aras": 21.342,
+      "beza": 1.092,
+      "aras_sebelum": 20.25,
       "masa_sebelum": "24/12/2026 14:15",
-      "masa_jps": "24/12/2026 14:15",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "24/12/2026 14:15:00",
+      "normal": 21.23,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.342,
+          "masa_jps": "24/12/2026 14:15:00",
+          "beza": 1.092
+        },
         {
           "aras": 20.25,
           "masa_jps": "24/12/2026 14:15",
@@ -37,11 +42,6 @@
           "aras": 21.342,
           "masa_jps": "24/12/2026 14:15:00",
           "beza": 1.102
-        },
-        {
-          "aras": 20.24,
-          "masa_jps": "24/12/2026 14:00",
-          "beza": 1.74
         }
       ]
     }
@@ -49,48 +49,48 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3315041",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-24",
-      "hujan_1jam": 1.1,
-      "hujan_harian": 1.1,
-      "masa_jps": "24/12 02:25 PM",
-      "sedang_hujan": true,
+      "hujan_1jam": 0.0,
+      "hujan_harian": 0.0,
+      "masa_jps": "24/12/2026 14:15:00",
+      "sedang_hujan": false,
       "mula_teks": "02:25 PM",
       "mula_iso": "2026-12-24T14:25:43.588540+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-24T14:25:43.588540+08:00"
+      "tamat_teks": "02:30 PM",
+      "tempoh": "5 minit",
+      "pegun_sejak": ""
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "SAT-GOMBAK",
+      "id": "-",
       "nama": "Batu Arang",
       "tarikh": "2026-12-24",
-      "hujan_1jam": 1.1,
-      "hujan_harian": 1.1,
-      "masa_jps": "24/12 02:25 PM",
-      "sedang_hujan": true,
+      "hujan_1jam": 0.0,
+      "hujan_harian": 0.0,
+      "masa_jps": "24/12/2026 14:00:00",
+      "sedang_hujan": false,
       "mula_teks": "02:25 PM",
       "mula_iso": "2026-12-24T14:25:43.588540+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-24T14:25:43.588540+08:00"
+      "tamat_teks": "02:30 PM",
+      "tempoh": "5 minit",
+      "pegun_sejak": ""
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-24",
-      "hujan_1jam": 1.1,
-      "hujan_harian": 1.1,
-      "masa_jps": "24/12 02:25 PM",
-      "sedang_hujan": true,
+      "hujan_1jam": 0.0,
+      "hujan_harian": 0.0,
+      "masa_jps": "24/12/2026 14:15:00",
+      "sedang_hujan": false,
       "mula_teks": "02:25 PM",
       "mula_iso": "2026-12-24T14:25:43.588540+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "< 5 minit",
-      "pegun_sejak": "2026-12-24T14:25:43.588540+08:00"
+      "tamat_teks": "02:30 PM",
+      "tempoh": "5 minit",
+      "pegun_sejak": ""
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -242,11 +242,11 @@
     "mula_iso": "2026-12-24T14:15:45.184569+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "9 minit",
-    "hujan_1jam": 1.1,
-    "hujan_harian": 1.1,
+    "tempoh": "15 minit",
+    "hujan_1jam": 2.9,
+    "hujan_harian": 2.9,
     "met_amaran": "",
-    "sumber": "Tolok Fizikal JPS • Satelit 15m (1.1 mm)"
+    "sumber": "Satelit 15m (2.85 mm)"
   },
   "cctv": {
     "cam1": {
