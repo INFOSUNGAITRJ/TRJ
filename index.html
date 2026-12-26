@@ -98,18 +98,18 @@
   <div class="header">
     <div>
       <div class="title">PANTAU BANJIR KOMUNITI GOMBAK & KUNDANG</div>
-      <div class="subtitle">Stesen F2 Seri Kundang (BGBK0034) • Sambungan Terus JPS • 3 CCTV</div>
+      <div class="subtitle" id="header-subtitle">Stesen Utama Seri Kundang (Auto 3215480 / BGBK0034) • 3 CCTV</div>
     </div>
     <div style="text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-      Semakan Langsung: <b id="masa-semak" style="color:#22c55e;">Menyambung...</b><br>
-      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS (Live)</b> • Siren: <b style="color:#22c55e;">Selamat (24 Stesen)</b>
+      Semakan Terakhir: <b id="masa-semak" style="color:#22c55e;">Menyambung...</b><br>
+      Sumber: <b id="sumber-aktif" style="color:#38bdf8;">InfoBanjir JPS Selangor</b> • Siren: <b style="color:#22c55e;">Selamat (24 Stesen)</b>
     </div>
   </div>
 
   <!-- 1. PARAS AIR UTAMA -->
   <div class="card highlight-card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA • KG. MELAYU SERI KUNDANG (F2) (ID: BGBK0034)</span>
+      <span id="main-station-title" style="font-size:13px; font-weight:800; color:#38bdf8;">STESEN UTAMA • KG. MELAYU SERI KUNDANG</span>
       <div style="display:flex; align-items:center; gap:8px;">
         <a href="https://infobanjirjps.selangor.gov.my/water-level-data.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Jadual JPS Selangor ↗</a>
         <span id="main-badge" class="badge" style="background:#334155;">MEMUATKAN</span>
@@ -133,10 +133,10 @@
 
     <div class="bar-bg"><div id="main-bar" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
     <div class="thresholds">
-      <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b>21.227m</b></div>
-      <div class="t-box" style="background:#713f12; color:#fef08a;">Alert<br><b>22.7m</b></div>
-      <div class="t-box" style="background:#7c2d12; color:#fed7aa;">Warning<br><b>23.2m</b></div>
-      <div class="t-box" style="background:#7f1d1d; color:#fecaca;">Danger<br><b>23.7m</b></div>
+      <div class="t-box" style="background:#14532d; color:#bbf7d0;">Normal<br><b id="th-normal">21.227m</b></div>
+      <div class="t-box" style="background:#713f12; color:#fef08a;">Alert<br><b id="th-alert">22.7m</b></div>
+      <div class="t-box" style="background:#7c2d12; color:#fed7aa;">Warning<br><b id="th-warning">23.2m</b></div>
+      <div class="t-box" style="background:#7f1d1d; color:#fecaca;">Danger<br><b id="th-danger">23.7m</b></div>
     </div>
   </div>
 
@@ -211,7 +211,6 @@
       <a href="https://infobanjirjps.selangor.gov.my/rainfall-data.html?districtId=8&lang=en" target="_blank" class="btn btn-dark">Jadual Rasmi Rainfall JPS Selangor ↗</a>
     </div>
 
-    <!-- KOTAK TERPERINCI STATUS HUJAN KAWASAN RUMAH (DIPINDAHKAN KE SINI) -->
     <div class="home-rain-box" id="home-rain-card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
@@ -266,9 +265,6 @@
 </div>
 
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbxxC8fVqkEMtX4BwlSbI0ome3_iTEA7BUPWe7A3I2Fcmba0W6htia3i9Yv2ywC-oJLV/exec";
-let prevAras = null;
-let prevMasa = null;
 let sejarahSimpanan = [];
 let dataCctvGlobal = {};
 
@@ -357,11 +353,11 @@ function paparkanSejarah(senarai) {
   }).join("");
 }
 
-function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList) {
+function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList, normal, alertL, warnL, dangerL) {
   let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
-  if (aras >= 23.7) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
-  else if (aras >= 23.2) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
-  else if (aras >= 22.7) { label = "WASPADA"; color = "#eab308"; bg = "#713f12"; pct = 65; }
+  if (aras >= dangerL) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
+  else if (aras >= warnL) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
+  else if (aras >= alertL) { label = "WASPADA"; color = "#eab308"; bg = "#713f12"; pct = 65; }
 
   document.getElementById("main-level").innerHTML = `${aras.toFixed(3)} <span style="font-size:16px;color:#94a3b8;">m</span>`;
   document.getElementById("main-level").style.color = color;
@@ -386,15 +382,17 @@ function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList) {
   document.getElementById("main-bar").style.width = pct + "%";
   document.getElementById("main-bar").style.background = color;
 
+  document.getElementById("th-normal").innerText = `${normal}m`;
+  document.getElementById("th-alert").innerText = `${alertL}m`;
+  document.getElementById("th-warning").innerText = `${warnL}m`;
+  document.getElementById("th-danger").innerText = `${dangerL}m`;
+
   if (Array.isArray(sejarahList) && sejarahList.length > 0) {
     sejarahSimpanan = [...sejarahList];
   }
   let senarai = [...sejarahSimpanan];
   if (senarai.length === 0) {
     senarai.push({ aras: aras, masa_jps: masaJps, beza: b });
-  } else if (senarai[0].masa_jps !== masaJps) {
-    const bezaLive = Number((aras - senarai[0].aras).toFixed(3));
-    senarai.unshift({ aras: aras, masa_jps: masaJps, beza: bezaLive });
   }
   paparkanSejarah(senarai.slice(0, 5));
 }
@@ -460,35 +458,6 @@ function paparkanStatusRumah(sr) {
   document.getElementById("hr-sumber").innerText = `Pengesan Aktif: ${sr.sumber || "Tolok JPS + METMalaysia + Satelit"}`;
 }
 
-async function tarikSungaiLive() {
-  try {
-    const res = await fetch(GAS_URL + "?t=" + Date.now());
-    if (!res.ok) return;
-    const d = await res.json();
-    if (d && d.ok && !isNaN(d.aras)) {
-      const arasBaru = parseFloat(d.aras);
-      const masaJps = d.masa_jps;
-
-      if (prevAras !== null && prevMasa !== masaJps) {
-        localStorage.setItem("trj_prev_aras", prevAras);
-        localStorage.setItem("trj_prev_masa", prevMasa);
-      }
-      const savedAras = parseFloat(localStorage.getItem("trj_prev_aras"));
-      const savedMasa = localStorage.getItem("trj_prev_masa");
-      const sA = !isNaN(savedAras) ? savedAras : arasBaru;
-      const sM = savedMasa || masaJps;
-
-      prevAras = arasBaru;
-      prevMasa = masaJps;
-      paparkanAras(arasBaru, masaJps, sA, sM, null);
-
-      const kini = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById("masa-semak").innerText = `Live (${kini})`;
-      document.getElementById("sumber-aktif").innerText = "JPS Malaysia (Langsung)";
-    }
-  } catch (e) {}
-}
-
 function muatCctv() {
   const ts = Math.floor(Date.now() / 1000);
   const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
@@ -515,17 +484,25 @@ async function muatData() {
     if (data.status_rumah) {
       paparkanStatusRumah(data.status_rumah);
     }
+    if (data.sumber_aktif) {
+      document.getElementById("sumber-aktif").innerText = data.sumber_aktif;
+    }
 
     const utama = data.water_level && data.water_level.kundang_f2;
     if (utama) {
-      prevAras = Number(utama.aras);
-      prevMasa = utama.masa_jps;
+      document.getElementById("main-station-title").innerText = `STESEN UTAMA • ${utama.nama} (ID: ${utama.id})`;
+      document.getElementById("header-subtitle").innerText = `Stesen Aktif: ${utama.nama} (${utama.id}) • Sambungan JPS • 3 CCTV`;
+
       paparkanAras(
         Number(utama.aras),
         utama.masa_jps,
         Number(utama.aras_sebelum || utama.aras),
         utama.masa_sebelum,
-        utama.sejarah || []
+        utama.sejarah || [],
+        Number(utama.normal || 21.227),
+        Number(utama.alert || 22.7),
+        Number(utama.warning || 23.2),
+        Number(utama.danger || 23.7)
       );
       document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
     }
@@ -577,9 +554,7 @@ async function muatData() {
 
 muatCctv();
 muatData();
-tarikSungaiLive();
 setInterval(muatCctv, 180000);
-setInterval(tarikSungaiLive, 180000);
 setInterval(muatData, 60000);
 </script>
 </body>
