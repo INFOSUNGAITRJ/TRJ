@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "26/12/2026 21:45:43",
-  "dikemaskini_iso": "2026-12-26T21:45:43.084172+08:00",
+  "dikemaskini_pada": "26/12/2026 21:50:43",
+  "dikemaskini_iso": "2026-12-26T21:50:43.165305+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "3215480",
       "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 22.48,
-      "beza": -0.22,
-      "aras_sebelum": 22.7,
-      "masa_sebelum": "26/12/2026 20:44:00",
-      "masa_jps": "26/12/2026 21:00:00",
+      "aras": 22.16,
+      "beza": -0.32,
+      "aras_sebelum": 22.48,
+      "masa_sebelum": "26/12/2026 21:00:00",
+      "masa_jps": "26/12/2026 21:30:00",
       "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 22.16,
+          "masa_jps": "26/12/2026 21:30:00",
+          "beza": -0.32
+        },
         {
           "aras": 22.48,
           "masa_jps": "26/12/2026 21:00:00",
@@ -37,11 +42,6 @@
           "aras": 23.17,
           "masa_jps": "26/12/2026 20:15:00",
           "beza": -0.23
-        },
-        {
-          "aras": 23.4,
-          "masa_jps": "26/12/2026 20:00:00",
-          "beza": -0.13
         }
       ]
     }
@@ -52,15 +52,15 @@
       "id": "3315041",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-26",
-      "hujan_1jam": 1.0,
+      "hujan_1jam": 0.0,
       "hujan_harian": 48.0,
-      "masa_jps": "26/12/2026 21:15:00",
-      "sedang_hujan": true,
+      "masa_jps": "26/12/2026 21:45:00",
+      "sedang_hujan": false,
       "mula_teks": "09:28 PM",
       "mula_iso": "2026-12-26T21:28:01.024500+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "17 minit",
-      "pegun_sejak": "2026-12-26T21:45:43.084172+08:00"
+      "tamat_teks": "09:50 PM",
+      "tempoh": "22 minit",
+      "pegun_sejak": ""
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
@@ -74,7 +74,7 @@
       "mula_teks": "09:05 PM",
       "mula_iso": "2026-12-26T21:05:39.200656+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "40 minit",
+      "tempoh": "45 minit",
       "pegun_sejak": "2026-12-26T21:35:39.605599+08:00"
     },
     "rf_sri_kundang": {
@@ -82,15 +82,15 @@
       "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-26",
-      "hujan_1jam": 1.0,
+      "hujan_1jam": 0.0,
       "hujan_harian": 27.5,
-      "masa_jps": "26/12/2026 21:00:00",
-      "sedang_hujan": true,
+      "masa_jps": "26/12/2026 21:30:00",
+      "sedang_hujan": false,
       "mula_teks": "09:15 PM",
       "mula_iso": "2026-12-26T21:15:21.885433+08:00",
-      "tamat_teks": "Sedang Hujan",
-      "tempoh": "30 minit",
-      "pegun_sejak": "2026-12-26T21:31:02.055741+08:00"
+      "tamat_teks": "09:50 PM",
+      "tempoh": "35 minit",
+      "pegun_sejak": ""
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -242,8 +242,8 @@
     "mula_iso": "2026-12-26T20:15:45.489434+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "1 jam 29 minit",
-    "hujan_1jam": 1.0,
+    "tempoh": "1 jam 34 minit",
+    "hujan_1jam": 0.7,
     "hujan_harian": 48.0,
     "met_amaran": "",
     "sumber": "Tolok Fizikal JPS • Satelit 15m (0.68 mm)"
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "8b4acbad99002262eca6efbfbbb5019a",
+      "hash": "81b11d5f7030d7e99373916fae331c43",
       "sejarah": [
+        {
+          "hash": "81b11d5f7030d7e99373916fae331c43",
+          "masa": "26/12 09:50 PM"
+        },
         {
           "hash": "8b4acbad99002262eca6efbfbbb5019a",
           "masa": "26/12 09:45 PM"
@@ -268,17 +272,17 @@
         {
           "hash": "b55710c2a7c84786f012edf5c52d83c4",
           "masa": "26/12 09:28 PM"
-        },
-        {
-          "hash": "f30233a6d2b222be35c5b18e3eb00492",
-          "masa": "26/12 09:25 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "db0d4180a428a4c7dad0d632704175ce",
+      "hash": "68985b80f088657c21adb9e71651d32e",
       "sejarah": [
+        {
+          "hash": "68985b80f088657c21adb9e71651d32e",
+          "masa": "26/12 09:50 PM"
+        },
         {
           "hash": "db0d4180a428a4c7dad0d632704175ce",
           "masa": "26/12 09:45 PM"
@@ -294,10 +298,6 @@
         {
           "hash": "ed2c5c6fefc6fd49da08160c845cbaf3",
           "masa": "26/12 09:31 PM"
-        },
-        {
-          "hash": "5cf2f68777cfba4f791b800b0d652c32",
-          "masa": "26/12 09:28 PM"
         }
       ],
       "analisis": {
@@ -308,8 +308,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "59f908030a1998af67dfa254cad0ff9c",
+      "hash": "da3e0470ec760c72100fd6ba748f4b7a",
       "sejarah": [
+        {
+          "hash": "da3e0470ec760c72100fd6ba748f4b7a",
+          "masa": "26/12 09:50 PM"
+        },
         {
           "hash": "59f908030a1998af67dfa254cad0ff9c",
           "masa": "26/12 09:45 PM"
@@ -325,10 +329,6 @@
         {
           "hash": "be53126411c5777c5d062cc7feda1376",
           "masa": "26/12 09:31 PM"
-        },
-        {
-          "hash": "189bbd927ab7d2dd7e04b785e0bbf735",
-          "masa": "26/12 09:28 PM"
         }
       ]
     }
