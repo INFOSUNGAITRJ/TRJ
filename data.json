@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "26/12/2026 11:55:37",
-  "dikemaskini_iso": "2026-12-26T11:55:37.334147+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran)",
+  "dikemaskini_pada": "26/12/2026 12:00:59",
+  "dikemaskini_iso": "2026-12-26T12:00:59.597239+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 20.27,
-      "beza": -1.1,
-      "aras_sebelum": 21.37,
+      "aras": 21.619,
+      "beza": 1.349,
+      "aras_sebelum": 20.27,
       "masa_sebelum": "26/12/2026 11:45",
-      "masa_jps": "26/12/2026 11:45",
-      "normal": 27.16,
-      "alert": 23.0,
-      "warning": 24.0,
-      "danger": 25.0,
+      "masa_jps": "25/12/2026 20:30:00",
+      "normal": 21.23,
+      "alert": 22.7,
+      "warning": 23.2,
+      "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.619,
+          "masa_jps": "25/12/2026 20:30:00",
+          "beza": 1.349
+        },
         {
           "aras": 20.27,
           "masa_jps": "26/12/2026 11:45",
@@ -37,11 +42,6 @@
           "aras": 18.0,
           "masa_jps": "26/12/2026 11:45",
           "beza": -0.5
-        },
-        {
-          "aras": 18.5,
-          "masa_jps": "26/12/2026 11:15",
-          "beza": -7.74
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-26",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "26/12/2026 11:30:00",
+      "masa_jps": "26/12/2026 11:45:00",
       "sedang_hujan": false,
       "mula_teks": "04:05 AM",
       "mula_iso": "2026-12-26T04:05:39.003509+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "11:00",
-      "mm": 0.3,
-      "kebarangkalian": 82
-    },
     {
       "jam": "12:00",
       "mm": 0.3,
@@ -232,6 +227,11 @@
       "jam": "10:00",
       "mm": 1.0,
       "kebarangkalian": 55
+    },
+    {
+      "jam": "11:00",
+      "mm": 0.7,
+      "kebarangkalian": 57
     }
   ],
   "status_rumah": {
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "0c5bfdd6dea4f3a6ae79fb6fd167f233",
+      "hash": "691296f8ba3477489b15f28d1c97bc77",
       "sejarah": [
+        {
+          "hash": "691296f8ba3477489b15f28d1c97bc77",
+          "masa": "26/12 12:00 PM"
+        },
         {
           "hash": "0c5bfdd6dea4f3a6ae79fb6fd167f233",
           "masa": "26/12 11:55 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "9805b1390ae476d99fc3e8107d44fe68",
           "masa": "25/12 10:05 PM"
-        },
-        {
-          "hash": "07e283dda7de66df995416afd27ac605",
-          "masa": "25/12 10:01 PM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "b3309186eb910485b6b680ef17a8e69d",
+      "hash": "805f3d995f800694de0b11d8e44c179c",
       "sejarah": [
+        {
+          "hash": "805f3d995f800694de0b11d8e44c179c",
+          "masa": "26/12 12:00 PM"
+        },
         {
           "hash": "b3309186eb910485b6b680ef17a8e69d",
           "masa": "26/12 11:55 AM"
@@ -294,17 +298,17 @@
         {
           "hash": "cb8e027f74ea3fdda05ec1b919e1cf9f",
           "masa": "25/12 10:10 PM"
-        },
-        {
-          "hash": "af1348f7c5b8b49c867e8e19caa9d17f",
-          "masa": "25/12 10:05 PM"
         }
       ]
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "d9136c52347374dd4b7798ac0d8c68de",
+      "hash": "66f76edbf7f5ed30c5dd0809089b1a2f",
       "sejarah": [
+        {
+          "hash": "66f76edbf7f5ed30c5dd0809089b1a2f",
+          "masa": "26/12 12:00 PM"
+        },
         {
           "hash": "d9136c52347374dd4b7798ac0d8c68de",
           "masa": "26/12 11:55 AM"
@@ -320,10 +324,6 @@
         {
           "hash": "d1794fd1b86d2f63154bab5e36e32a6f",
           "masa": "25/12 10:10 PM"
-        },
-        {
-          "hash": "c44351c8b2c0122df8fe06c6d2919efc",
-          "masa": "25/12 10:05 PM"
         }
       ]
     }
