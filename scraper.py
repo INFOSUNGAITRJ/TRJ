@@ -1,4 +1,4 @@
-import hashlib, json, os, re, shutil, requests
+import base64, hashlib, json, os, re, shutil, requests
 from datetime import datetime, timezone, timedelta
 from playwright.sync_api import sync_playwright
 
@@ -527,71 +527,71 @@ for cam in CCTV_TARGETS:
     except Exception:
         pass
 
-# 7. ANALISIS VISUAL TEBING CCTV (MOD SIANG & BERWARNA - CAM2 KG. SRI KUNDANG)
+# 7. ANALISIS VISUAL CCTV GUNA GEMINI AI (SIANG & MALAM)
 def analisis_visual_cctv(cam_key):
     p1 = f"cctv/{cam_key}_1.jpg"
     p2 = f"cctv/{cam_key}_2.jpg"
     if not (os.path.exists(p1) and os.path.exists(p2)):
         return None
-    try:
-        from PIL import Image
-    except ImportError:
-        return {"status": "Ralat: Pillow belum dipasang", "warna": "#94a3b8", "nota": "Tambah 'pip install pillow'"}
 
-    def kira_hijau_tebing(path):
-        im = Image.open(path).convert("RGB")
-        w, h = im.size
-        crop = im.crop((int(w * 0.15), int(h * 0.25), int(w * 0.85), int(h * 0.45)))
-        pixels = list(crop.getdata())
-        if not pixels:
-            return None, True
-
-        hijau = 0
-        perbezaan_rgb = 0
-        for r, g, b in pixels:
-            perbezaan_rgb += abs(r - g) + abs(g - b) + abs(r - b)
-            if g > r * 1.05 and g > b * 1.05 and g > 30:
-                hijau += 1
-
-        purata_warna = perbezaan_rgb / len(pixels)
-        is_hitam_putih = purata_warna < 12
-        nisbah_hijau = (hijau / len(pixels)) * 100
-        return round(nisbah_hijau, 1), is_hitam_putih
-
-    h1, bw1 = kira_hijau_tebing(p1)
-    h2, bw2 = kira_hijau_tebing(p2)
-    if h1 is None or h2 is None:
-        return None
-
-    if bw1 or bw2:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
         return {
-            "status": "🌙 Mod Malam (Inframerah)",
+            "status": "🌙 Mod Malam (Tiada API Key)",
             "warna": "#94a3b8",
-            "beza": 0.0,
-            "nota": "Gambar hitam-putih; rujuk bacaan sensor JPS"
+            "nota": "Tambah GEMINI_API_KEY di GitHub Secrets"
         }
 
-    beza = round(h1 - h2, 1)
-    if beza <= -6.0:
-        return {
-            "status": "▲ Air Naik (Tebing Berkurang)",
-            "warna": "#ef4444",
-            "beza": beza,
-            "nota": f"Hijau tebing susut {abs(beza)}% ({h2}% → {h1}%)"
+    try:
+        with open(p1, "rb") as f1, open(p2, "rb") as f2:
+            b64_baru = base64.b64encode(f1.read()).decode("utf-8")
+            b64_lama = base64.b64encode(f2.read()).decode("utf-8")
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+        prompt = (
+            "Anda adalah sistem pemantauan banjir CCTV sungai. "
+            "Gambar pertama ialah gambar LAMA, gambar kedua ialah gambar TERKINI. "
+            "Fokus pada paras air pada tiang sensor dan garisan tebing sungai (abaikan perubahan cahaya lampu atau bayang-bayang). "
+            "Jawab HANYA dalam format satu baris JSON tepat seperti ini tanpa markdown: "
+            '{"arah": "NAIK" atau "SURUT" atau "STABIL", "nota": "penjelasan ringkas maksimum 8 patah perkataan dalam Bahasa Malaysia"}'
+        )
+
+        payload = {
+            "contents": [{
+                "parts": [
+                    {"text": prompt},
+                    {"inline_data": {"mime_type": "image/jpeg", "data": b64_lama}},
+                    {"inline_data": {"mime_type": "image/jpeg", "data": b64_baru}}
+                ]
+            }]
         }
-    elif beza >= 6.0:
+
+        res = requests.post(url, json=payload, timeout=25)
+        if res.status_code != 200:
+            return {
+                "status": "Ralat API Gemini",
+                "warna": "#f59e0b",
+                "nota": f"Kod HTTP {res.status_code}"
+            }
+
+        teks = res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        teks_bersih = re.sub(r"```json|```", "", teks).strip()
+        data_ai = json.loads(teks_bersih)
+        arah = data_ai.get("arah", "STABIL").upper()
+        nota = data_ai.get("nota", "Tiada perubahan ketara")
+
+        if arah == "NAIK":
+            return {"status": "▲ Air Naik (AI Vision)", "warna": "#ef4444", "nota": nota}
+        elif arah == "SURUT":
+            return {"status": "▼ Air Surut (AI Vision)", "warna": "#22c55e", "nota": nota}
+        else:
+            return {"status": "▬ Air Stabil (AI Vision)", "warna": "#38bdf8", "nota": nota}
+
+    except Exception:
         return {
-            "status": "▼ Air Surut (Tebing Kelihatan)",
-            "warna": "#22c55e",
-            "beza": beza,
-            "nota": f"Hijau tebing naik +{beza}% ({h2}% → {h1}%)"
-        }
-    else:
-        return {
-            "status": "▬ Visual Tebing Stabil",
-            "warna": "#38bdf8",
-            "beza": beza,
-            "nota": f"Perubahan kecil ({beza:+}% • Tebing: {h1}%)"
+            "status": "Analisis AI Tertunda",
+            "warna": "#94a3b8",
+            "nota": "Akan cuba semula pusingan seterusnya"
         }
 
 if "cam2" in hasil["cctv"]:
