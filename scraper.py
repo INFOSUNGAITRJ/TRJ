@@ -527,5 +527,77 @@ for cam in CCTV_TARGETS:
     except Exception:
         pass
 
+# 7. ANALISIS VISUAL TEBING CCTV (MOD SIANG & BERWARNA - CAM2 KG. SRI KUNDANG)
+def analisis_visual_cctv(cam_key):
+    p1 = f"cctv/{cam_key}_1.jpg"
+    p2 = f"cctv/{cam_key}_2.jpg"
+    if not (os.path.exists(p1) and os.path.exists(p2)):
+        return None
+    try:
+        from PIL import Image
+    except ImportError:
+        return {"status": "Ralat: Pillow belum dipasang", "warna": "#94a3b8", "nota": "Tambah 'pip install pillow'"}
+
+    def kira_hijau_tebing(path):
+        im = Image.open(path).convert("RGB")
+        w, h = im.size
+        crop = im.crop((int(w * 0.15), int(h * 0.25), int(w * 0.85), int(h * 0.45)))
+        pixels = list(crop.getdata())
+        if not pixels:
+            return None, True
+
+        hijau = 0
+        perbezaan_rgb = 0
+        for r, g, b in pixels:
+            perbezaan_rgb += abs(r - g) + abs(g - b) + abs(r - b)
+            if g > r * 1.05 and g > b * 1.05 and g > 30:
+                hijau += 1
+
+        purata_warna = perbezaan_rgb / len(pixels)
+        is_hitam_putih = purata_warna < 12
+        nisbah_hijau = (hijau / len(pixels)) * 100
+        return round(nisbah_hijau, 1), is_hitam_putih
+
+    h1, bw1 = kira_hijau_tebing(p1)
+    h2, bw2 = kira_hijau_tebing(p2)
+    if h1 is None or h2 is None:
+        return None
+
+    if bw1 or bw2:
+        return {
+            "status": "🌙 Mod Malam (Inframerah)",
+            "warna": "#94a3b8",
+            "beza": 0.0,
+            "nota": "Gambar hitam-putih; rujuk bacaan sensor JPS"
+        }
+
+    beza = round(h1 - h2, 1)
+    if beza <= -6.0:
+        return {
+            "status": "▲ Air Naik (Tebing Berkurang)",
+            "warna": "#ef4444",
+            "beza": beza,
+            "nota": f"Hijau tebing susut {abs(beza)}% ({h2}% → {h1}%)"
+        }
+    elif beza >= 6.0:
+        return {
+            "status": "▼ Air Surut (Tebing Kelihatan)",
+            "warna": "#22c55e",
+            "beza": beza,
+            "nota": f"Hijau tebing naik +{beza}% ({h2}% → {h1}%)"
+        }
+    else:
+        return {
+            "status": "▬ Visual Tebing Stabil",
+            "warna": "#38bdf8",
+            "beza": beza,
+            "nota": f"Perubahan kecil ({beza:+}% • Tebing: {h1}%)"
+        }
+
+if "cam2" in hasil["cctv"]:
+    analisis_cam2 = analisis_visual_cctv("cam2")
+    if analisis_cam2:
+        hasil["cctv"]["cam2"]["analisis"] = analisis_cam2
+
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump(hasil, f, indent=2, ensure_ascii=False)
