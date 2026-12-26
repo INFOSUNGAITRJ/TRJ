@@ -28,6 +28,8 @@ jobs:
           playwright install chromium
 
       - name: Jalankan scraper
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scraper.py
 
       - name: Simpan data.json ke GitHub
