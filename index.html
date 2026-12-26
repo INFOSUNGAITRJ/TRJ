@@ -159,7 +159,7 @@
     </div>
   </div>
 
-  <!-- 4. KAMERA CCTV (BESAR + 1 PAUTAN SEJARAH 5 GAMBAR SETIAP LOKASI) -->
+  <!-- 4. KAMERA CCTV (BESAR + ANALISIS VISUAL CAM2 + 1 PAUTAN SEJARAH 5 GAMBAR) -->
   <div class="cctv-grid">
     <div class="card" style="margin:0; border-color:#22c55e;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -183,6 +183,9 @@
       <div class="cam-wrap">
         <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang">
         <span class="cam-time" id="time-cam2">JPS Live</span>
+      </div>
+      <div id="analisis-cam2" style="margin-top:8px; padding:6px 10px; border-radius:7px; background:#0f172a; border:1px solid #334155; font-size:11.5px; color:#cbd5e1; text-align:center;">
+        Analisis Visual: Menunggu data...
       </div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam2', 'Kg. Melayu Sri Kundang', '3')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
@@ -481,6 +484,15 @@ async function muatData() {
     const data = await res.json();
 
     dataCctvGlobal = data.cctv || {};
+
+    // Papar Lencana Analisis Visual Tebing CCTV cam2
+    const an2 = dataCctvGlobal.cam2 && dataCctvGlobal.cam2.analisis;
+    const elAn2 = document.getElementById("analisis-cam2");
+    if (an2 && elAn2) {
+      elAn2.style.borderColor = an2.warna || "#334155";
+      elAn2.innerHTML = `<b style="color:${an2.warna};">${an2.status}</b><br><span style="font-size:10.5px; color:#94a3b8;">${an2.nota}</span>`;
+    }
+
     if (data.status_rumah) {
       paparkanStatusRumah(data.status_rumah);
     }
