@@ -20,7 +20,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests playwright
+          pip install playwright requests pillow
           playwright install chromium
 
       - name: Jalankan scraper
