@@ -547,7 +547,7 @@ def analisis_visual_cctv(cam_key):
             b64_baru = base64.b64encode(f1.read()).decode("utf-8")
             b64_lama = base64.b64encode(f2.read()).decode("utf-8")
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
         prompt = (
             "Anda adalah sistem pemantauan banjir CCTV sungai. "
             "Gambar pertama ialah gambar LAMA, gambar kedua ialah gambar TERKINI. "
