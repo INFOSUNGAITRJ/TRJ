@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "27/12/2026 08:20:48",
-  "dikemaskini_iso": "2026-12-27T08:20:48.787263+08:00",
+  "dikemaskini_pada": "27/12/2026 08:25:42",
+  "dikemaskini_iso": "2026-12-27T08:25:42.955038+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
@@ -115,72 +115,72 @@
   "ramalan_cuaca": [
     {
       "jam": "08:00",
-      "mm": 3.0,
-      "kebarangkalian": 94
-    },
-    {
-      "jam": "09:00",
-      "mm": 5.0,
-      "kebarangkalian": 94
-    },
-    {
-      "jam": "10:00",
-      "mm": 3.7,
-      "kebarangkalian": 94
-    },
-    {
-      "jam": "11:00",
       "mm": 1.0,
       "kebarangkalian": 94
     },
     {
-      "jam": "12:00",
-      "mm": 0.5,
-      "kebarangkalian": 93
+      "jam": "09:00",
+      "mm": 1.0,
+      "kebarangkalian": 94
     },
     {
-      "jam": "13:00",
-      "mm": 0.5,
-      "kebarangkalian": 92
+      "jam": "10:00",
+      "mm": 0.8,
+      "kebarangkalian": 94
     },
     {
-      "jam": "14:00",
-      "mm": 0.5,
-      "kebarangkalian": 92
-    },
-    {
-      "jam": "15:00",
+      "jam": "11:00",
       "mm": 0.6,
       "kebarangkalian": 94
     },
     {
-      "jam": "16:00",
+      "jam": "12:00",
+      "mm": 0.3,
+      "kebarangkalian": 93
+    },
+    {
+      "jam": "13:00",
       "mm": 0.4,
+      "kebarangkalian": 92
+    },
+    {
+      "jam": "14:00",
+      "mm": 0.3,
+      "kebarangkalian": 92
+    },
+    {
+      "jam": "15:00",
+      "mm": 1.0,
+      "kebarangkalian": 94
+    },
+    {
+      "jam": "16:00",
+      "mm": 2.7,
       "kebarangkalian": 98
     },
     {
       "jam": "17:00",
-      "mm": 0.3,
+      "mm": 0.1,
       "kebarangkalian": 100
     },
     {
       "jam": "18:00",
-      "mm": 6.3,
+      "mm": 0.9,
       "kebarangkalian": 100
     },
     {
       "jam": "19:00",
-      "mm": 4.8,
+      "mm": 0.9,
       "kebarangkalian": 100
     },
     {
       "jam": "20:00",
-      "mm": 1.2,
+      "mm": 0.8,
       "kebarangkalian": 100
     },
     {
       "jam": "21:00",
-      "mm": 0.5,
+      "mm": 0.1,
       "kebarangkalian": 96
     },
     {
@@ -200,17 +200,17 @@
     },
     {
       "jam": "01:00",
-      "mm": 0.1,
+      "mm": 0.0,
       "kebarangkalian": 71
     },
     {
       "jam": "02:00",
-      "mm": 0.0,
+      "mm": 1.3,
       "kebarangkalian": 63
     },
     {
       "jam": "03:00",
-      "mm": 0.0,
+      "mm": 0.2,
       "kebarangkalian": 53
     },
     {
@@ -220,7 +220,7 @@
     },
     {
       "jam": "05:00",
-      "mm": 0.1,
+      "mm": 0.0,
       "kebarangkalian": 35
     },
     {
@@ -230,29 +230,33 @@
     },
     {
       "jam": "07:00",
-      "mm": 0.1,
+      "mm": 0.0,
       "kebarangkalian": 37
     }
   ],
   "status_rumah": {
     "tarikh": "2026-12-27",
-    "sedang_hujan": true,
+    "sedang_hujan": false,
     "pernah_hujan": true,
     "mula_teks": "08:01 AM",
     "mula_iso": "2026-12-27T08:01:07.070618+08:00",
-    "tamat_teks": "Sedang Hujan",
-    "tamat_iso": "",
-    "tempoh": "19 minit",
-    "hujan_1jam": 1.2,
-    "hujan_harian": 1.2,
+    "tamat_teks": "08:25 AM",
+    "tamat_iso": "2026-12-27T08:25:42.955038+08:00",
+    "tempoh": "24 minit",
+    "hujan_1jam": 0.2,
+    "hujan_harian": 0.2,
     "met_amaran": "",
-    "sumber": "Satelit 15m (1.25 mm)"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "52fea7695fc1d452067b0d8eeec9dfb9",
+      "hash": "bc84c8574c8bcbee916e492ad4f01bc0",
       "sejarah": [
+        {
+          "hash": "bc84c8574c8bcbee916e492ad4f01bc0",
+          "masa": "27/12 08:25 AM"
+        },
         {
           "hash": "52fea7695fc1d452067b0d8eeec9dfb9",
           "masa": "27/12 08:20 AM"
@@ -268,10 +272,6 @@
         {
           "hash": "f710c1576c045f315c7b970eb64086b0",
           "masa": "27/12 08:05 AM"
-        },
-        {
-          "hash": "1effe5dcf0939ba518580282f7496dfb",
-          "masa": "27/12 08:01 AM"
         }
       ]
     },
@@ -308,8 +308,12 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "67d4ae751c351d9cdc4aeebb232f1f0e",
+      "hash": "ebdc13f3ff8d5a5c37a444760dad70fe",
       "sejarah": [
+        {
+          "hash": "ebdc13f3ff8d5a5c37a444760dad70fe",
+          "masa": "27/12 08:25 AM"
+        },
         {
           "hash": "67d4ae751c351d9cdc4aeebb232f1f0e",
           "masa": "27/12 08:20 AM"
@@ -325,10 +329,6 @@
         {
           "hash": "264e70f8530e6ffc8b71b8a6b562ede2",
           "masa": "27/12 08:05 AM"
-        },
-        {
-          "hash": "cc27dcd0cfff308e6bc87e73c0ab7388",
-          "masa": "27/12 08:01 AM"
         }
       ]
     }
