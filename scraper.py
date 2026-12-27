@@ -571,7 +571,7 @@ def analisis_visual_cctv(cam_key):
             return {
                 "status": "Ralat API Gemini",
                 "warna": "#f59e0b",
-                "nota": f"Kod HTTP {res.status_code}"
+               "nota": res.text[:100]
             }
 
         teks = res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
