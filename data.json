@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "28/12/2026 02:20:44",
-  "dikemaskini_iso": "2026-12-28T02:20:44.950773+08:00",
+  "dikemaskini_pada": "28/12/2026 02:25:35",
+  "dikemaskini_iso": "2026-12-28T02:25:35.981499+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran) (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.38,
-      "beza": -0.01,
-      "aras_sebelum": 21.39,
-      "masa_sebelum": "28/12/2026 01:45",
-      "masa_jps": "28/12/2026 02:00",
+      "aras": 21.39,
+      "beza": 0.01,
+      "aras_sebelum": 21.38,
+      "masa_sebelum": "28/12/2026 02:00",
+      "masa_jps": "28/12/2026 02:15",
       "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.39,
+          "masa_jps": "28/12/2026 02:15",
+          "beza": 0.01
+        },
         {
           "aras": 21.38,
           "masa_jps": "28/12/2026 02:00",
@@ -37,11 +42,6 @@
           "aras": 21.39,
           "masa_jps": "28/12/2026 01:15",
           "beza": 0.0
-        },
-        {
-          "aras": 21.39,
-          "masa_jps": "28/12/2026 01:00",
-          "beza": 0.0
         }
       ]
     }
@@ -49,12 +49,12 @@
   "rainfall": {
     "rf_desa_kundang": {
       "key": "rf_desa_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3315041",
       "nama": "Taman Desa Kundang",
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 02:20 AM",
+      "masa_jps": "28/12/2026 02:15:00",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -64,12 +64,12 @@
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
-      "id": "SAT-GOMBAK",
+      "id": "-",
       "nama": "Batu Arang",
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 02:20 AM",
+      "masa_jps": "28/12/2026 02:00:00",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -79,12 +79,12 @@
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
-      "id": "SAT-GOMBAK",
+      "id": "3215080",
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 02:20 AM",
+      "masa_jps": "28/12/2026 02:00:00",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -303,7 +303,7 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal sama."
+        "nota": "Paras air sungai kekal tidak berubah."
       }
     },
     "cam3": {
