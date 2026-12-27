@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "28/12/2026 04:20:44",
-  "dikemaskini_iso": "2026-12-28T04:20:44.467657+08:00",
+  "dikemaskini_pada": "28/12/2026 04:25:43",
+  "dikemaskini_iso": "2026-12-28T04:25:43.302411+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran) (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -12,12 +12,17 @@
       "beza": -0.01,
       "aras_sebelum": 21.39,
       "masa_sebelum": "28/12/2026 02:15",
-      "masa_jps": "28/12/2026 04:00",
+      "masa_jps": "28/12/2026 04:15",
       "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.38,
+          "masa_jps": "28/12/2026 04:15",
+          "beza": 0.0
+        },
         {
           "aras": 21.38,
           "masa_jps": "28/12/2026 04:00",
@@ -37,11 +42,6 @@
           "aras": 21.38,
           "masa_jps": "28/12/2026 03:15",
           "beza": 0.0
-        },
-        {
-          "aras": 21.38,
-          "masa_jps": "28/12/2026 03:00",
-          "beza": 0.0
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 04:20 AM",
+      "masa_jps": "28/12 04:25 AM",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 04:20 AM",
+      "masa_jps": "28/12 04:25 AM",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 04:20 AM",
+      "masa_jps": "28/12 04:25 AM",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -99,7 +99,7 @@
       "tarikh": "2026-12-28",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "28/12 04:20 AM",
+      "masa_jps": "28/12 04:25 AM",
       "sedang_hujan": false,
       "mula_teks": "-",
       "mula_iso": "",
@@ -301,9 +301,9 @@
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp"
       }
     },
     "cam3": {
