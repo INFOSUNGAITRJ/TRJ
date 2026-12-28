@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "29/12/2026 02:05:43",
-  "dikemaskini_iso": "2026-12-29T02:05:43.131871+08:00",
+  "dikemaskini_pada": "29/12/2026 02:10:47",
+  "dikemaskini_iso": "2026-12-29T02:10:47.992588+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran) (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.36,
+      "aras": 21.35,
       "beza": -0.01,
-      "aras_sebelum": 21.37,
-      "masa_sebelum": "28/12/2026 22:30",
-      "masa_jps": "29/12/2026 01:45",
+      "aras_sebelum": 21.36,
+      "masa_sebelum": "29/12/2026 01:45",
+      "masa_jps": "29/12/2026 02:00",
       "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.35,
+          "masa_jps": "29/12/2026 02:00",
+          "beza": -0.01
+        },
         {
           "aras": 21.36,
           "masa_jps": "29/12/2026 01:45",
@@ -37,11 +42,6 @@
           "aras": 21.36,
           "masa_jps": "29/12/2026 01:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.36,
-          "masa_jps": "29/12/2026 00:45",
-          "beza": -0.01
         }
       ]
     }
@@ -54,13 +54,13 @@
       "tarikh": "2026-12-29",
       "hujan_1jam": 0.9,
       "hujan_harian": 0.9,
-      "masa_jps": "29/12 02:05 AM",
+      "masa_jps": "29/12 02:10 AM",
       "sedang_hujan": true,
       "mula_teks": "01:25 AM",
       "mula_iso": "2026-12-29T01:25:41.816774+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "40 minit",
-      "pegun_sejak": "2026-12-29T02:05:43.131871+08:00"
+      "tempoh": "45 minit",
+      "pegun_sejak": "2026-12-29T02:10:47.992588+08:00"
     },
     "rf_batu_arang": {
       "key": "rf_batu_arang",
@@ -69,13 +69,13 @@
       "tarikh": "2026-12-29",
       "hujan_1jam": 0.9,
       "hujan_harian": 0.9,
-      "masa_jps": "29/12 02:05 AM",
+      "masa_jps": "29/12 02:10 AM",
       "sedang_hujan": true,
       "mula_teks": "01:25 AM",
       "mula_iso": "2026-12-29T01:25:41.816774+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "40 minit",
-      "pegun_sejak": "2026-12-29T02:05:43.131871+08:00"
+      "tempoh": "45 minit",
+      "pegun_sejak": "2026-12-29T02:10:47.992588+08:00"
     },
     "rf_sri_kundang": {
       "key": "rf_sri_kundang",
@@ -84,13 +84,13 @@
       "tarikh": "2026-12-29",
       "hujan_1jam": 0.9,
       "hujan_harian": 0.9,
-      "masa_jps": "29/12 02:05 AM",
+      "masa_jps": "29/12 02:10 AM",
       "sedang_hujan": true,
       "mula_teks": "01:25 AM",
       "mula_iso": "2026-12-29T01:25:41.816774+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "40 minit",
-      "pegun_sejak": "2026-12-29T02:05:43.131871+08:00"
+      "tempoh": "45 minit",
+      "pegun_sejak": "2026-12-29T02:10:47.992588+08:00"
     },
     "rf_setia_kuang": {
       "key": "rf_setia_kuang",
@@ -99,13 +99,13 @@
       "tarikh": "2026-12-29",
       "hujan_1jam": 0.9,
       "hujan_harian": 0.9,
-      "masa_jps": "29/12 02:05 AM",
+      "masa_jps": "29/12 02:10 AM",
       "sedang_hujan": true,
       "mula_teks": "01:25 AM",
       "mula_iso": "2026-12-29T01:25:41.816774+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "40 minit",
-      "pegun_sejak": "2026-12-29T02:05:43.131871+08:00"
+      "tempoh": "45 minit",
+      "pegun_sejak": "2026-12-29T02:10:47.992588+08:00"
     }
   },
   "siren": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-29T01:25:41.816774+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "40 minit",
+    "tempoh": "45 minit",
     "hujan_1jam": 0.9,
     "hujan_harian": 0.9,
     "met_amaran": "",
@@ -301,9 +301,9 @@
         }
       ],
       "analisis": {
-        "status": "▲ Air Naik (AI Vision)",
-        "warna": "#ef4444",
-        "nota": "Paras air sungai meningkat dengan ketara."
+        "status": "Analisis AI Tertunda",
+        "warna": "#94a3b8",
+        "nota": "Akan cuba semula pusingan seterusnya"
       }
     },
     "cam3": {
