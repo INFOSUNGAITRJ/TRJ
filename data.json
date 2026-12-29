@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "30/12/2026 06:55:59",
-  "dikemaskini_iso": "2026-12-30T06:55:59.892886+08:00",
+  "dikemaskini_pada": "30/12/2026 07:01:01",
+  "dikemaskini_iso": "2026-12-30T07:01:01.132636+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "06:00",
-      "mm": 0.1,
-      "kebarangkalian": 4
-    },
     {
       "jam": "07:00",
       "mm": 0.1,
@@ -232,6 +227,11 @@
       "jam": "05:00",
       "mm": 0.1,
       "kebarangkalian": 33
+    },
+    {
+      "jam": "06:00",
+      "mm": 0.0,
+      "kebarangkalian": 29
     }
   ],
   "status_rumah": {
@@ -301,9 +301,9 @@
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp"
       }
     },
     "cam3": {
