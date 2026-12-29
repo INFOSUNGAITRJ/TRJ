@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "30/12/2026 03:01:01",
-  "dikemaskini_iso": "2026-12-30T03:01:01.285285+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "30/12/2026 03:05:41",
+  "dikemaskini_iso": "2026-12-30T03:05:41.751882+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
       "aras": 21.33,
       "beza": -0.012,
       "aras_sebelum": 21.342,
       "masa_sebelum": "30/12/2026 02:45:00",
-      "masa_jps": "30/12/2026 02:45:00",
-      "normal": 20.8,
+      "masa_jps": "30/12/2026 03:00:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.33,
+          "masa_jps": "30/12/2026 03:00:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.33,
           "masa_jps": "30/12/2026 02:45:00",
@@ -37,11 +42,6 @@
           "aras": 21.34,
           "masa_jps": "30/12/2026 02:00:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.34,
-          "masa_jps": "30/12/2026 01:45:00",
-          "beza": 0.01
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-30",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "30/12/2026 02:45:00",
+      "masa_jps": "30/12/2026 03:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-30T00:00:58.651078+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-30",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "30/12/2026 02:30:00",
+      "masa_jps": "30/12/2026 02:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-30T00:00:58.651078+08:00",
@@ -130,12 +130,12 @@
     },
     {
       "jam": "06:00",
-      "mm": 0.0,
+      "mm": 0.1,
       "kebarangkalian": 4
     },
     {
       "jam": "07:00",
-      "mm": 0.0,
+      "mm": 0.1,
       "kebarangkalian": 5
     },
     {
@@ -155,52 +155,52 @@
     },
     {
       "jam": "11:00",
-      "mm": 0.3,
+      "mm": 0.0,
       "kebarangkalian": 12
     },
     {
       "jam": "12:00",
-      "mm": 1.5,
+      "mm": 0.0,
       "kebarangkalian": 28
     },
     {
       "jam": "13:00",
-      "mm": 0.5,
+      "mm": 0.2,
       "kebarangkalian": 50
     },
     {
       "jam": "14:00",
-      "mm": 0.2,
+      "mm": 11.9,
       "kebarangkalian": 69
     },
     {
       "jam": "15:00",
-      "mm": 0.3,
+      "mm": 3.4,
       "kebarangkalian": 82
     },
     {
       "jam": "16:00",
-      "mm": 0.4,
+      "mm": 0.2,
       "kebarangkalian": 92
     },
     {
       "jam": "17:00",
-      "mm": 1.1,
+      "mm": 0.4,
       "kebarangkalian": 98
     },
     {
       "jam": "18:00",
-      "mm": 3.1,
+      "mm": 4.0,
       "kebarangkalian": 99
     },
     {
       "jam": "19:00",
-      "mm": 1.1,
+      "mm": 0.3,
       "kebarangkalian": 97
     },
     {
       "jam": "20:00",
-      "mm": 0.5,
+      "mm": 0.1,
       "kebarangkalian": 90
     },
     {
@@ -210,7 +210,7 @@
     },
     {
       "jam": "22:00",
-      "mm": 0.0,
+      "mm": 0.1,
       "kebarangkalian": 60
     },
     {
@@ -225,12 +225,12 @@
     },
     {
       "jam": "01:00",
-      "mm": 1.4,
+      "mm": 2.1,
       "kebarangkalian": 28
     },
     {
       "jam": "02:00",
-      "mm": 0.9,
+      "mm": 0.7,
       "kebarangkalian": 24
     }
   ],
@@ -303,7 +303,7 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air tidak berubah pada tiang sensor."
+        "nota": "Paras air sungai tidak berubah."
       }
     },
     "cam3": {
