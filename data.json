@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "31/12/2026 05:01:07",
-  "dikemaskini_iso": "2026-12-31T05:01:07.152381+08:00",
+  "dikemaskini_pada": "31/12/2026 05:05:43",
+  "dikemaskini_iso": "2026-12-31T05:05:43.144799+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran) (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -8,16 +8,21 @@
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.71,
-      "beza": -0.1,
-      "aras_sebelum": 21.81,
-      "masa_sebelum": "31/12/2026 04:30",
-      "masa_jps": "31/12/2026 04:45",
+      "aras": 21.65,
+      "beza": -0.06,
+      "aras_sebelum": 21.71,
+      "masa_sebelum": "31/12/2026 04:45",
+      "masa_jps": "31/12/2026 05:00",
       "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.65,
+          "masa_jps": "31/12/2026 05:00",
+          "beza": -0.06
+        },
         {
           "aras": 21.71,
           "masa_jps": "31/12/2026 04:45",
@@ -37,11 +42,6 @@
           "aras": 22.01,
           "masa_jps": "31/12/2026 04:00",
           "beza": -0.11
-        },
-        {
-          "aras": 22.12,
-          "masa_jps": "31/12/2026 03:45",
-          "beza": -0.07
         }
       ]
     }
@@ -54,12 +54,12 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.6,
       "hujan_harian": 0.6,
-      "masa_jps": "31/12 05:01 AM",
+      "masa_jps": "31/12 05:05 AM",
       "sedang_hujan": true,
       "mula_teks": "04:05 AM",
       "mula_iso": "2026-12-31T04:05:37.265595+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "55 minit",
+      "tempoh": "1 jam",
       "pegun_sejak": "2026-12-31T04:20:43.796007+08:00"
     },
     "rf_batu_arang": {
@@ -69,12 +69,12 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.6,
       "hujan_harian": 0.6,
-      "masa_jps": "31/12 05:01 AM",
+      "masa_jps": "31/12 05:05 AM",
       "sedang_hujan": true,
       "mula_teks": "04:05 AM",
       "mula_iso": "2026-12-31T04:05:37.265595+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "55 minit",
+      "tempoh": "1 jam",
       "pegun_sejak": "2026-12-31T04:20:43.796007+08:00"
     },
     "rf_sri_kundang": {
@@ -84,12 +84,12 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.6,
       "hujan_harian": 0.6,
-      "masa_jps": "31/12 05:01 AM",
+      "masa_jps": "31/12 05:05 AM",
       "sedang_hujan": true,
       "mula_teks": "04:05 AM",
       "mula_iso": "2026-12-31T04:05:37.265595+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "55 minit",
+      "tempoh": "1 jam",
       "pegun_sejak": "2026-12-31T04:20:43.796007+08:00"
     },
     "rf_setia_kuang": {
@@ -99,12 +99,12 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.6,
       "hujan_harian": 0.6,
-      "masa_jps": "31/12 05:01 AM",
+      "masa_jps": "31/12 05:05 AM",
       "sedang_hujan": true,
       "mula_teks": "04:05 AM",
       "mula_iso": "2026-12-31T04:05:37.265595+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "55 minit",
+      "tempoh": "1 jam",
       "pegun_sejak": "2026-12-31T04:20:43.796007+08:00"
     }
   },
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-31T00:00:57.373342+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "5 jam",
+    "tempoh": "5 jam 4 minit",
     "hujan_1jam": 0.6,
     "hujan_harian": 0.6,
     "met_amaran": "",
@@ -301,9 +301,9 @@
         }
       ],
       "analisis": {
-        "status": "Analisis AI Tertunda",
-        "warna": "#94a3b8",
-        "nota": "Akan cuba semula pusingan seterusnya"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam3": {
