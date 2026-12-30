@@ -1,27 +1,27 @@
 {
-  "dikemaskini_pada": "30/12/2026 12:10:47",
-  "dikemaskini_iso": "2026-12-30T12:10:47.739226+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "30/12/2026 12:15:48",
+  "dikemaskini_iso": "2026-12-30T12:15:48.665575+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.351,
-      "beza": 0.031,
-      "aras_sebelum": 21.32,
-      "masa_sebelum": "30/12/2026 11:45:00",
+      "aras": 21.32,
+      "beza": -0.031,
+      "aras_sebelum": 21.351,
+      "masa_sebelum": "30/12/2026 12:00:00",
       "masa_jps": "30/12/2026 12:00:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
         {
-          "aras": 21.351,
+          "aras": 21.32,
           "masa_jps": "30/12/2026 12:00:00",
-          "beza": 0.031
+          "beza": 0.0
         },
         {
           "aras": 21.32,
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-30",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "30/12/2026 11:45:00",
+      "masa_jps": "30/12/2026 12:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-30T00:00:58.651078+08:00",
@@ -243,8 +243,8 @@
     "tamat_teks": "12:10 AM",
     "tamat_iso": "2026-12-30T00:10:49.556475+08:00",
     "tempoh": "9 minit",
-    "hujan_1jam": 0.1,
-    "hujan_harian": 0.1,
+    "hujan_1jam": 0.3,
+    "hujan_harian": 0.3,
     "met_amaran": "",
     "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
@@ -303,13 +303,17 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "d9e9d5dad3329e8c66497dc802483143",
+      "hash": "76128fc55a1eda6f61611c0180c1ce32",
       "sejarah": [
+        {
+          "hash": "76128fc55a1eda6f61611c0180c1ce32",
+          "masa": "30/12 12:15 PM"
+        },
         {
           "hash": "d9e9d5dad3329e8c66497dc802483143",
           "masa": "30/12 12:10 PM"
@@ -325,10 +329,6 @@
         {
           "hash": "5549714daf90e8f97e292274c03a903d",
           "masa": "30/12 11:55 AM"
-        },
-        {
-          "hash": "1a6c3ab529455ed53278447baedb90c5",
-          "masa": "30/12 11:50 AM"
         }
       ]
     }
