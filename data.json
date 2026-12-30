@@ -1,27 +1,27 @@
 {
-  "dikemaskini_pada": "30/12/2026 11:55:48",
-  "dikemaskini_iso": "2026-12-30T11:55:48.999422+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "30/12/2026 12:01:01",
+  "dikemaskini_iso": "2026-12-30T12:01:01.705456+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.348,
-      "beza": 0.028,
-      "aras_sebelum": 21.32,
-      "masa_sebelum": "30/12/2026 11:30:00",
+      "aras": 21.32,
+      "beza": -0.028,
+      "aras_sebelum": 21.348,
+      "masa_sebelum": "30/12/2026 11:45:00",
       "masa_jps": "30/12/2026 11:45:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
         {
-          "aras": 21.348,
+          "aras": 21.32,
           "masa_jps": "30/12/2026 11:45:00",
-          "beza": 0.028
+          "beza": 0.0
         },
         {
           "aras": 21.32,
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-30",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "30/12/2026 11:30:00",
+      "masa_jps": "30/12/2026 11:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2026-12-30T00:00:58.651078+08:00",
@@ -113,11 +113,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "11:00",
-      "mm": 0.1,
-      "kebarangkalian": 45
-    },
     {
       "jam": "12:00",
       "mm": 0.4,
@@ -232,6 +227,11 @@
       "jam": "10:00",
       "mm": 0.0,
       "kebarangkalian": 9
+    },
+    {
+      "jam": "11:00",
+      "mm": 0.1,
+      "kebarangkalian": 12
     }
   ],
   "status_rumah": {
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "d334169cddc4bdf2f0c74ce925bd9c13",
+      "hash": "c4d48d1b3198b7aaf800be7b406c2911",
       "sejarah": [
+        {
+          "hash": "c4d48d1b3198b7aaf800be7b406c2911",
+          "masa": "30/12 12:01 PM"
+        },
         {
           "hash": "d334169cddc4bdf2f0c74ce925bd9c13",
           "masa": "30/12 11:55 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "70b612689ac1a0cc6ae29d3c9a7860fd",
           "masa": "30/12 11:30 AM"
-        },
-        {
-          "hash": "d47b1ff2322c71c9f40af68a52d5bd96",
-          "masa": "30/12 11:25 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "af3ff9aebb02b508e5adec69cb5a1f1f",
+      "hash": "fc89afc0312d247f8af45ab42928fd42",
       "sejarah": [
+        {
+          "hash": "fc89afc0312d247f8af45ab42928fd42",
+          "masa": "30/12 12:01 PM"
+        },
         {
           "hash": "af3ff9aebb02b508e5adec69cb5a1f1f",
           "masa": "30/12 11:55 AM"
@@ -294,22 +298,22 @@
         {
           "hash": "13e1907f340686a5f0f16d4e415392d2",
           "masa": "30/12 11:35 AM"
-        },
-        {
-          "hash": "d41f2daf5213dba0d8e9f8692cf7d8d5",
-          "masa": "30/12 11:30 AM"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "5549714daf90e8f97e292274c03a903d",
+      "hash": "97f8a31b1b60a30e615689170ea50c3d",
       "sejarah": [
+        {
+          "hash": "97f8a31b1b60a30e615689170ea50c3d",
+          "masa": "30/12 12:01 PM"
+        },
         {
           "hash": "5549714daf90e8f97e292274c03a903d",
           "masa": "30/12 11:55 AM"
@@ -325,10 +329,6 @@
         {
           "hash": "a226cd8789b23206ff5559e4ed9e1e6e",
           "masa": "30/12 11:40 AM"
-        },
-        {
-          "hash": "5d3e587d0bc191ff5a3b68e16dcc2f1b",
-          "masa": "30/12 11:35 AM"
         }
       ]
     }
