@@ -96,6 +96,15 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
         rekod_sebelum = lama.get("aras_sebelum", aras)
         masa_sebelum = lama.get("masa_sebelum", masa_jps)
 
+    # --- PEAK TRACKER (Paras Air Tertinggi Hari Ini) ---
+    puncak_tarikh = lama.get("puncak_tarikh", "")
+    puncak_aras = float(lama.get("puncak_aras", 0.0) or 0.0)
+    puncak_masa = lama.get("puncak_masa", "-")
+    if puncak_tarikh != TARIKH_HARI_INI or aras >= puncak_aras or puncak_aras == 0.0:
+        puncak_tarikh = TARIKH_HARI_INI
+        puncak_aras = round(aras, 3)
+        puncak_masa = masa_jps
+
     sejarah = list(lama.get("sejarah", []))
     if not sejarah and lama.get("masa_jps") and lama.get("masa_jps") != masa_jps:
         sejarah.append({
@@ -133,6 +142,9 @@ def simpan_wl(t, aras, masa_jps, normal=21.227, alert=22.7, warning=23.2, danger
         "alert": alert,
         "warning": warning,
         "danger": danger,
+        "puncak_tarikh": puncak_tarikh,
+        "puncak_aras": puncak_aras,
+        "puncak_masa": puncak_masa,
         "sejarah": sejarah
     }
 
@@ -483,7 +495,7 @@ hasil["status_rumah"] = {
     "sumber": " • ".join(sumber_senarai)
 }
 
-# 6. GALERI 5 GAMBAR UNIK CCTV JPS
+# 6. GALERI 5 GAMBAR UNIK CCTV JPS (+ MASA_ISO UNTUK KESAN GAMBAR PEGUN)
 os.makedirs("cctv", exist_ok=True)
 for cam in CCTV_TARGETS:
     key = cam["key"]
@@ -492,6 +504,7 @@ for cam in CCTV_TARGETS:
 
     lama_cam = hasil["cctv"].get(key, {})
     sejarah_cam = list(lama_cam.get("sejarah", []))
+    masa_iso_terkini = lama_cam.get("masa_iso", NOW.isoformat())
 
     try:
         r_img = requests.get(url_img, timeout=15, verify=False)
@@ -509,9 +522,11 @@ for cam in CCTV_TARGETS:
                 with open(f"cctv/{key}_1.jpg", "wb") as ft:
                     ft.write(r_img.content)
 
+                masa_iso_terkini = NOW.isoformat()
                 sejarah_cam.insert(0, {
                     "hash": hash_baru,
-                    "masa": MASA_PENDEK
+                    "masa": MASA_PENDEK,
+                    "masa_iso": masa_iso_terkini
                 })
                 sejarah_cam = sejarah_cam[:5]
             else:
@@ -522,6 +537,7 @@ for cam in CCTV_TARGETS:
             hasil["cctv"][key] = {
                 "nama": cam["nama"],
                 "hash": hash_baru,
+                "masa_iso": masa_iso_terkini,
                 "sejarah": sejarah_cam
             }
     except Exception:
