@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "01/01/2027 04:55:34",
-  "dikemaskini_iso": "2027-01-01T04:55:34.186255+08:00",
+  "dikemaskini_pada": "01/01/2027 05:00:54",
+  "dikemaskini_iso": "2027-01-01T05:00:54.836590+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -117,11 +117,6 @@
   },
   "ramalan_cuaca": [
     {
-      "jam": "04:00",
-      "mm": 0.6,
-      "kebarangkalian": 46
-    },
-    {
       "jam": "05:00",
       "mm": 0.2,
       "kebarangkalian": 41
@@ -235,6 +230,11 @@
       "jam": "03:00",
       "mm": 0.0,
       "kebarangkalian": 10
+    },
+    {
+      "jam": "04:00",
+      "mm": 0.0,
+      "kebarangkalian": 10
     }
   ],
   "status_rumah": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "7278a3dd757036441bc5c9d9d9f33db9",
-      "masa_iso": "2027-01-01T04:55:34.186255+08:00",
+      "hash": "2e86ed2404e2cd443cec7463b72706ab",
+      "masa_iso": "2027-01-01T05:00:54.836590+08:00",
       "sejarah": [
+        {
+          "hash": "2e86ed2404e2cd443cec7463b72706ab",
+          "masa": "01/01 05:00 AM",
+          "masa_iso": "2027-01-01T05:00:54.836590+08:00"
+        },
         {
           "hash": "7278a3dd757036441bc5c9d9d9f33db9",
           "masa": "01/01 04:55 AM",
@@ -276,17 +281,12 @@
           "hash": "038b4e2a84aad5c034430b33e14a6e5f",
           "masa": "01/01 04:35 AM",
           "masa_iso": "2027-01-01T04:35:36.059081+08:00"
-        },
-        {
-          "hash": "ef3794e754b04f4e388b722fce851b77",
-          "masa": "01/01 04:30 AM",
-          "masa_iso": "2027-01-01T04:30:49.906555+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
@@ -321,16 +321,21 @@
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp"
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "33e58c9a4810a8ce4853aeca2e69df98",
-      "masa_iso": "2027-01-01T04:55:34.186255+08:00",
+      "hash": "75b365577524e1dcbd009f43565b1008",
+      "masa_iso": "2027-01-01T05:00:54.836590+08:00",
       "sejarah": [
+        {
+          "hash": "75b365577524e1dcbd009f43565b1008",
+          "masa": "01/01 05:00 AM",
+          "masa_iso": "2027-01-01T05:00:54.836590+08:00"
+        },
         {
           "hash": "33e58c9a4810a8ce4853aeca2e69df98",
           "masa": "01/01 04:55 AM",
@@ -350,17 +355,12 @@
           "hash": "3ab5f18a13b40b5e5692c1d350075bf1",
           "masa": "01/01 04:40 AM",
           "masa_iso": "2027-01-01T04:40:51.843149+08:00"
-        },
-        {
-          "hash": "abc069af2c30c2a4824ac6b78c1ee9bf",
-          "masa": "01/01 04:35 AM",
-          "masa_iso": "2027-01-01T04:35:36.059081+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "nota": "Paras air sungai tidak berubah."
       }
     }
   }
