@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 07:01:05",
-  "dikemaskini_iso": "2027-01-01T07:01:05.296879+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "01/01/2027 07:05:40",
+  "dikemaskini_iso": "2027-01-01T07:05:40.539683+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.35,
-      "beza": 0.012,
-      "aras_sebelum": 21.338,
+      "aras": 21.343,
+      "beza": -0.007,
+      "aras_sebelum": 21.35,
       "masa_sebelum": "01/01/2027 06:45:00",
-      "masa_jps": "01/01/2027 06:45:00",
-      "normal": 20.8,
+      "masa_jps": "01/01/2027 07:00:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -21,6 +21,11 @@
       "puncak_aras": 21.421,
       "puncak_masa": "31/12/2026 23:55:00",
       "sejarah": [
+        {
+          "aras": 21.343,
+          "masa_jps": "01/01/2027 07:00:00",
+          "beza": -0.007
+        },
         {
           "aras": 21.35,
           "masa_jps": "01/01/2027 06:45:00",
@@ -40,11 +45,6 @@
           "aras": 21.35,
           "masa_jps": "01/01/2027 06:00:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.35,
-          "masa_jps": "01/01/2027 05:45:00",
-          "beza": 0.0
         }
       ]
     }
@@ -57,7 +57,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 06:45:00",
+      "masa_jps": "01/01/2027 07:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -72,7 +72,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 06:30:00",
+      "masa_jps": "01/01/2027 06:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -291,9 +291,14 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "87398ba09a803fde59217ff8fb76d596",
-      "masa_iso": "2027-01-01T07:01:05.296879+08:00",
+      "hash": "39e67b0c0b8cbbf9d482a2bb73156477",
+      "masa_iso": "2027-01-01T07:05:40.539683+08:00",
       "sejarah": [
+        {
+          "hash": "39e67b0c0b8cbbf9d482a2bb73156477",
+          "masa": "01/01 07:05 AM",
+          "masa_iso": "2027-01-01T07:05:40.539683+08:00"
+        },
         {
           "hash": "87398ba09a803fde59217ff8fb76d596",
           "masa": "01/01 07:01 AM",
@@ -313,11 +318,6 @@
           "hash": "f88faf55433c4dfaeac8993c84e4f117",
           "masa": "01/01 06:40 AM",
           "masa_iso": "2027-01-01T06:40:42.335893+08:00"
-        },
-        {
-          "hash": "377996037febbc94bb1de049292dd501",
-          "masa": "01/01 06:31 AM",
-          "masa_iso": "2027-01-01T06:31:03.959107+08:00"
         }
       ],
       "analisis": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "ff343642a0abb151cdd5542c4e01a703",
-      "masa_iso": "2027-01-01T07:01:05.296879+08:00",
+      "hash": "24647961b7358bb72547f30c8502541d",
+      "masa_iso": "2027-01-01T07:05:40.539683+08:00",
       "sejarah": [
+        {
+          "hash": "24647961b7358bb72547f30c8502541d",
+          "masa": "01/01 07:05 AM",
+          "masa_iso": "2027-01-01T07:05:40.539683+08:00"
+        },
         {
           "hash": "ff343642a0abb151cdd5542c4e01a703",
           "masa": "01/01 07:01 AM",
@@ -350,11 +355,6 @@
           "hash": "77ea5e916205e4d7191ede9b04fdb5ad",
           "masa": "01/01 06:45 AM",
           "masa_iso": "2027-01-01T06:45:49.967601+08:00"
-        },
-        {
-          "hash": "b3d304cb9d0e7d6632c8eb1088373f02",
-          "masa": "01/01 06:40 AM",
-          "masa_iso": "2027-01-01T06:40:42.335893+08:00"
         }
       ],
       "analisis": {
