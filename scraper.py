@@ -527,7 +527,7 @@ for cam in CCTV_TARGETS:
     except Exception:
         pass
 
-# 7. ANALISIS VISUAL CCTV GUNA GEMINI AI (SIANG & MALAM)
+# 7. ANALISIS VISUAL CCTV GUNA GEMINI AI (SIANG & MALAM - SEMUA LOKASI)
 def analisis_visual_cctv(cam_key):
     p1 = f"cctv/{cam_key}_1.jpg"
     p2 = f"cctv/{cam_key}_2.jpg"
@@ -571,7 +571,7 @@ def analisis_visual_cctv(cam_key):
             return {
                 "status": "Ralat API Gemini",
                 "warna": "#f59e0b",
-               "nota": res.text[:100]
+                "nota": res.text[:100]
             }
 
         teks = res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -594,10 +594,11 @@ def analisis_visual_cctv(cam_key):
             "nota": "Akan cuba semula pusingan seterusnya"
         }
 
-if "cam2" in hasil["cctv"]:
-    analisis_cam2 = analisis_visual_cctv("cam2")
-    if analisis_cam2:
-        hasil["cctv"]["cam2"]["analisis"] = analisis_cam2
+for cam_key in ("cam1", "cam2", "cam3"):
+    if cam_key in hasil["cctv"]:
+        analisis_cam = analisis_visual_cctv(cam_key)
+        if analisis_cam:
+            hasil["cctv"][cam_key]["analisis"] = analisis_cam
 
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump(hasil, f, indent=2, ensure_ascii=False)
