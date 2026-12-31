@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "31/12/2026 20:17:52",
-  "dikemaskini_iso": "2026-12-31T20:17:52.254903+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "31/12/2026 20:20:42",
+  "dikemaskini_iso": "2026-12-31T20:20:42.948277+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.37,
-      "beza": 0.002,
-      "aras_sebelum": 21.368,
+      "aras": 21.374,
+      "beza": 0.004,
+      "aras_sebelum": 21.37,
       "masa_sebelum": "31/12/2026 20:00:00",
-      "masa_jps": "31/12/2026 20:00:00",
-      "normal": 20.8,
+      "masa_jps": "31/12/2026 20:15:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.374,
+          "masa_jps": "31/12/2026 20:15:00",
+          "beza": 0.004
+        },
         {
           "aras": 21.37,
           "masa_jps": "31/12/2026 20:00:00",
@@ -37,11 +42,6 @@
           "aras": 21.35,
           "masa_jps": "31/12/2026 19:15:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.35,
-          "masa_jps": "31/12/2026 19:00:00",
-          "beza": -0.01
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.0,
       "hujan_harian": 42.5,
-      "masa_jps": "31/12/2026 20:00:00",
+      "masa_jps": "31/12/2026 20:15:00",
       "sedang_hujan": false,
       "mula_teks": "06:35 PM",
       "mula_iso": "2026-12-31T18:35:40.908204+08:00",
@@ -89,7 +89,7 @@
       "mula_teks": "07:15 PM",
       "mula_iso": "2026-12-31T19:15:48.728485+08:00",
       "tamat_teks": "Sedang Hujan",
-      "tempoh": "1 jam 2 minit",
+      "tempoh": "1 jam 4 minit",
       "pegun_sejak": "2026-12-31T20:15:45.063964+08:00"
     },
     "rf_setia_kuang": {
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-31T18:35:40.908204+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "1 jam 42 minit",
+    "tempoh": "1 jam 45 minit",
     "hujan_1jam": 0.5,
     "hujan_harian": 42.5,
     "met_amaran": "",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "2cf3ac2e2e707921d30a824007356f29",
+      "hash": "4db1a2b3b4cfc9ccc6eabc16d5799d4a",
       "sejarah": [
+        {
+          "hash": "4db1a2b3b4cfc9ccc6eabc16d5799d4a",
+          "masa": "31/12 08:20 PM"
+        },
         {
           "hash": "2cf3ac2e2e707921d30a824007356f29",
           "masa": "31/12 08:15 PM"
@@ -268,22 +272,22 @@
         {
           "hash": "52b3485ced49c244549e854169e8a841",
           "masa": "31/12 08:01 PM"
-        },
-        {
-          "hash": "f6c819c1866c2937464b9b79c60c9e7e",
-          "masa": "31/12 07:55 PM"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "nota": "Paras air sungai tidak menunjukkan sebarang perubahan ketara."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "46256c68a219ab01e0aaebe06f6bff14",
+      "hash": "ab5595da49f89957d752347ea2919316",
       "sejarah": [
+        {
+          "hash": "ab5595da49f89957d752347ea2919316",
+          "masa": "31/12 08:20 PM"
+        },
         {
           "hash": "46256c68a219ab01e0aaebe06f6bff14",
           "masa": "31/12 08:15 PM"
@@ -299,22 +303,22 @@
         {
           "hash": "df4b33a0e773ed4f375a131552cea59b",
           "masa": "31/12 07:55 PM"
-        },
-        {
-          "hash": "7f60ec0ccf9654cbb75260c47126284c",
-          "masa": "31/12 07:50 PM"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kekal tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "773682ab7002273c33541a08f61e6cf5",
+      "hash": "68f5258cb846edc71bbc9ad1b04bced0",
       "sejarah": [
+        {
+          "hash": "68f5258cb846edc71bbc9ad1b04bced0",
+          "masa": "31/12 08:20 PM"
+        },
         {
           "hash": "773682ab7002273c33541a08f61e6cf5",
           "masa": "31/12 08:15 PM"
@@ -330,10 +334,6 @@
         {
           "hash": "8b169aee61f94e0e668a31124fc8bd19",
           "masa": "31/12 08:01 PM"
-        },
-        {
-          "hash": "655d661319619426dfadeea6b2a9f8d7",
-          "masa": "31/12 07:55 PM"
         }
       ],
       "analisis": {
