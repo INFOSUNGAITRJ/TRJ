@@ -1,27 +1,27 @@
 {
-  "dikemaskini_pada": "31/12/2026 09:25:44",
-  "dikemaskini_iso": "2026-12-31T09:25:44.128510+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "31/12/2026 09:31:00",
+  "dikemaskini_iso": "2026-12-31T09:31:00.095608+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.408,
-      "beza": 0.008,
-      "aras_sebelum": 21.4,
-      "masa_sebelum": "31/12/2026 09:00:00",
+      "aras": 21.4,
+      "beza": -0.008,
+      "aras_sebelum": 21.408,
+      "masa_sebelum": "31/12/2026 09:15:00",
       "masa_jps": "31/12/2026 09:15:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
         {
-          "aras": 21.408,
+          "aras": 21.4,
           "masa_jps": "31/12/2026 09:15:00",
-          "beza": 0.008
+          "beza": 0.0
         },
         {
           "aras": 21.4,
@@ -84,7 +84,7 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.0,
       "hujan_harian": 21.0,
-      "masa_jps": "31/12/2026 09:00:00",
+      "masa_jps": "31/12/2026 09:15:00",
       "sedang_hujan": false,
       "mula_teks": "06:15 AM",
       "mula_iso": "2026-12-31T06:15:48.296007+08:00",
@@ -242,7 +242,7 @@
     "mula_iso": "2026-12-31T05:25:41.344568+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "4 jam",
+    "tempoh": "4 jam 5 minit",
     "hujan_1jam": 0.8,
     "hujan_harian": 35.0,
     "met_amaran": "",
@@ -303,13 +303,17 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "nota": "Paras air sungai tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "f00305e97c0f01075e7ea883ed9ded76",
+      "hash": "e1f5700470355633af4982a249a0272e",
       "sejarah": [
+        {
+          "hash": "e1f5700470355633af4982a249a0272e",
+          "masa": "31/12 09:31 AM"
+        },
         {
           "hash": "f00305e97c0f01075e7ea883ed9ded76",
           "masa": "31/12 09:25 AM"
@@ -325,10 +329,6 @@
         {
           "hash": "6c2aea615ed412e0b66270c7299d4ec1",
           "masa": "31/12 09:10 AM"
-        },
-        {
-          "hash": "fb34ae127fedd939824ceceb7b5e1238",
-          "masa": "31/12 09:05 AM"
         }
       ]
     }
