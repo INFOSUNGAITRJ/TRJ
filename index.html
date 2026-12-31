@@ -18,6 +18,7 @@
     .trend-pill { padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
     .level-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 4px 0; }
     .level-big { font-size: 42px; font-weight: 900; line-height: 1; }
+    .peak-pill { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 7px; background: #0f172a; border: 1px solid #334155; font-size: 11.5px; color: #cbd5e1; }
     .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0; }
     .bar-fill { height: 100%; transition: width 0.5s ease; }
     .thresholds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 11px; }
@@ -74,7 +75,8 @@
     .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
     .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cam-time { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid #334155; }
-    .cam-ai-box { margin-top: 8px; padding: 6px 10px; border-radius: 7px; background: #0f172a; border: 1px solid #334155; font-size: 11.5px; color: #cbd5e1; text-align: center; }
+    .cam-age { margin-top: 6px; font-size: 11px; font-weight: 700; text-align: center; color: #94a3b8; }
+    .cam-ai-box { margin-top: 6px; padding: 6px 10px; border-radius: 7px; background: #0f172a; border: 1px solid #334155; font-size: 11.5px; color: #cbd5e1; text-align: center; }
     .cam-hist-link { display: block; width: 100%; text-align: center; margin-top: 10px; padding: 9px 12px; background: #0f172a; border: 1px solid #0284c7; color: #38bdf8; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; transition: background 0.2s; }
     .cam-hist-link:hover { background: #0c4a6e; color: #fff; }
 
@@ -121,6 +123,7 @@
       <div id="main-trend" class="trend-pill" style="background:#334155; color:#cbd5e1;">▬ 0.000m KEKAL</div>
     </div>
     <div style="font-size:12px; color:#94a3b8; margin-top:4px;" id="main-time">Kemaskini Rasmi JPS: -</div>
+    <div class="peak-pill" id="main-peak" style="display:none;"></div>
 
     <div class="wl-history-wrap">
       <div class="wl-history-title">
@@ -160,7 +163,7 @@
     </div>
   </div>
 
-  <!-- 4. KAMERA CCTV (SEMUA 3 LOKASI ADA ANALISIS VISUAL AI VISION) -->
+  <!-- 4. KAMERA CCTV (AI VISION + STATUS UMUR GAMBAR) -->
   <div class="cctv-grid">
     <div class="card" style="margin:0; border-color:#22c55e;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -171,6 +174,7 @@
         <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya">
         <span class="cam-time" id="time-cam1">JPS Live</span>
       </div>
+      <div id="age-cam1" class="cam-age">Menyemak umur gambar...</div>
       <div id="analisis-cam1" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam1', 'Taman Rahmat Jaya', '232')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
@@ -186,6 +190,7 @@
         <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang">
         <span class="cam-time" id="time-cam2">JPS Live</span>
       </div>
+      <div id="age-cam2" class="cam-age">Menyemak umur gambar...</div>
       <div id="analisis-cam2" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam2', 'Kg. Melayu Sri Kundang', '3')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
@@ -201,6 +206,7 @@
         <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang">
         <span class="cam-time" id="time-cam3">JPS Live</span>
       </div>
+      <div id="age-cam3" class="cam-age">Menyemak umur gambar...</div>
       <div id="analisis-cam3" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam3', 'Jalan B27 Rawang', '230')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
@@ -318,6 +324,20 @@ function ringkasMasa(masaStr) {
   return masaStr;
 }
 
+function formatUmurGambar(masaIso) {
+  if (!masaIso) return { teks: "● Menunggu cap masa baharu", warna: "#94a3b8" };
+  const t = new Date(masaIso).getTime();
+  if (isNaN(t)) return { teks: "● Menunggu cap masa baharu", warna: "#94a3b8" };
+  const minit = Math.max(0, Math.floor((Date.now() - t) / 60000));
+  if (minit < 1) return { teks: "● Gambar segar • baru dikemas kini", warna: "#22c55e" };
+  if (minit < 30) return { teks: `● Gambar segar • dikemas kini ${minit} minit lepas`, warna: "#22c55e" };
+  if (minit < 60) return { teks: `● Dikemas kini ${minit} minit lepas`, warna: "#eab308" };
+  const jam = Math.floor(minit / 60);
+  const baki = minit % 60;
+  const teksJam = baki > 0 ? `${jam} jam ${baki} minit` : `${jam} jam`;
+  return { teks: `⚠️ Gambar pegun ${teksJam} (Mungkin server JPS hang)`, warna: "#f97316" };
+}
+
 function paparkanSejarah(senarai) {
   const grid = document.getElementById("wl-history-grid");
   if (!grid || !senarai || senarai.length === 0) return;
@@ -357,7 +377,7 @@ function paparkanSejarah(senarai) {
   }).join("");
 }
 
-function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList, normal, alertL, warnL, dangerL) {
+function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList, normal, alertL, warnL, dangerL, puncakAras, puncakMasa) {
   let label = "NORMAL", color = "#16a34a", bg = "#14532d", pct = 35;
   if (aras >= dangerL) { label = "BAHAYA"; color = "#dc2626"; bg = "#7f1d1d"; pct = 100; }
   else if (aras >= warnL) { label = "AMARAN"; color = "#ea580c"; bg = "#7c2d12"; pct = 82; }
@@ -383,6 +403,17 @@ function paparkanAras(aras, masaJps, sebAras, sebMasa, sejarahList, normal, aler
   }
 
   document.getElementById("main-time").innerHTML = `Kemaskini Rasmi JPS: <b>${masaJps}</b>`;
+
+  const peakEl = document.getElementById("main-peak");
+  if (peakEl && puncakAras > 0) {
+    let pColor = "#4ade80";
+    if (puncakAras >= dangerL) pColor = "#f87171";
+    else if (puncakAras >= warnL) pColor = "#fb923c";
+    else if (puncakAras >= alertL) pColor = "#facc15";
+    peakEl.style.display = "inline-block";
+    peakEl.innerHTML = `📈 Puncak Hari Ini: <b style="color:${pColor};">${Number(puncakAras).toFixed(3)} m</b> <span style="color:#94a3b8;">(${ringkasMasa(puncakMasa)})</span>`;
+  }
+
   document.getElementById("main-bar").style.width = pct + "%";
   document.getElementById("main-bar").style.background = color;
 
@@ -494,17 +525,17 @@ async function muatData() {
     }
 
     const utama = data.water_level && data.water_level.kundang_f2;
-    let warnaAmaranAi = "#22c55e"; // Normal: Hijau
+    let warnaAmaranAi = "#22c55e";
     if (utama) {
       const arasSemasa = Number(utama.aras);
       const alertL = Number(utama.alert || 22.7);
       const warnL = Number(utama.warning || 23.2);
       const dangerL = Number(utama.danger || 23.7);
 
-      if (arasSemasa >= dangerL) warnaAmaranAi = "#ef4444";      // Bahaya: Merah
-      else if (arasSemasa >= warnL) warnaAmaranAi = "#f97316";   // Amaran: Jingga
-      else if (arasSemasa >= alertL) warnaAmaranAi = "#eab308";  // Waspada: Kuning
-      else warnaAmaranAi = "#22c55e";                            // Normal: Hijau
+      if (arasSemasa >= dangerL) warnaAmaranAi = "#ef4444";
+      else if (arasSemasa >= warnL) warnaAmaranAi = "#f97316";
+      else if (arasSemasa >= alertL) warnaAmaranAi = "#eab308";
+      else warnaAmaranAi = "#22c55e";
 
       document.getElementById("main-station-title").innerText = `STESEN UTAMA • ${utama.nama} (ID: ${utama.id})`;
       document.getElementById("header-subtitle").innerText = `Stesen Aktif: ${utama.nama} (${utama.id}) • Sambungan JPS • 3 CCTV`;
@@ -518,14 +549,24 @@ async function muatData() {
         Number(utama.normal || 21.227),
         alertL,
         warnL,
-        dangerL
+        dangerL,
+        Number(utama.puncak_aras || 0),
+        utama.puncak_masa || "-"
       );
       document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
     }
 
-    // Papar Lencana Analisis Visual AI Vision untuk SEMUA 3 KAMERA (Warna ikut amaran paras air)
     ["cam1", "cam2", "cam3"].forEach(camKey => {
-      const an = dataCctvGlobal[camKey] && dataCctvGlobal[camKey].analisis;
+      const info = dataCctvGlobal[camKey] || {};
+      const elAge = document.getElementById(`age-${camKey}`);
+      if (elAge) {
+        const iso = info.masa_iso || (info.sejarah && info.sejarah[0] && info.sejarah[0].masa_iso);
+        const umur = formatUmurGambar(iso);
+        elAge.style.color = umur.warna;
+        elAge.innerText = umur.teks;
+      }
+
+      const an = info.analisis;
       const elAn = document.getElementById(`analisis-${camKey}`);
       if (an && elAn) {
         elAn.style.borderColor = warnaAmaranAi;
