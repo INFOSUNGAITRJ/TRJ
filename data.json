@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 01:55:35",
-  "dikemaskini_iso": "2027-01-01T01:55:35.877205+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "01/01/2027 02:01:15",
+  "dikemaskini_iso": "2027-01-01T02:01:15.015662+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.384,
-      "beza": -0.006,
-      "aras_sebelum": 21.39,
-      "masa_sebelum": "01/01/2027 01:30:00",
+      "aras": 21.39,
+      "beza": 0.006,
+      "aras_sebelum": 21.384,
+      "masa_sebelum": "01/01/2027 01:45:00",
       "masa_jps": "01/01/2027 01:45:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -22,9 +22,9 @@
       "puncak_masa": "31/12/2026 23:55:00",
       "sejarah": [
         {
-          "aras": 21.384,
+          "aras": 21.39,
           "masa_jps": "01/01/2027 01:45:00",
-          "beza": -0.006
+          "beza": 0.0
         },
         {
           "aras": 21.39,
@@ -87,7 +87,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 01:30:00",
+      "masa_jps": "01/01/2027 01:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -116,11 +116,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "01:00",
-      "mm": 0.4,
-      "kebarangkalian": 62
-    },
     {
       "jam": "02:00",
       "mm": 0.2,
@@ -235,6 +230,11 @@
       "jam": "00:00",
       "mm": 0.0,
       "kebarangkalian": 23
+    },
+    {
+      "jam": "01:00",
+      "mm": 0.0,
+      "kebarangkalian": 16
     }
   ],
   "status_rumah": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "63849d9c18b7da5ff3e5c97f5c3cf25e",
-      "masa_iso": "2027-01-01T01:55:35.877205+08:00",
+      "hash": "4918e378fa2eabf0402c4d506aef556d",
+      "masa_iso": "2027-01-01T02:01:15.015662+08:00",
       "sejarah": [
+        {
+          "hash": "4918e378fa2eabf0402c4d506aef556d",
+          "masa": "01/01 02:01 AM",
+          "masa_iso": "2027-01-01T02:01:15.015662+08:00"
+        },
         {
           "hash": "63849d9c18b7da5ff3e5c97f5c3cf25e",
           "masa": "01/01 01:55 AM",
@@ -276,17 +281,12 @@
           "hash": "5b21920881737f5caed4a106589c9566",
           "masa": "01/01 01:40 AM",
           "masa_iso": "2027-01-01T01:40:42.821795+08:00"
-        },
-        {
-          "hash": "8d5f2ddf570e096ecaf6318101791ecc",
-          "masa": "01/01 01:30 AM",
-          "masa_iso": "2027-01-01T01:30:57.184043+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "nota": "Paras air sungai tidak berubah."
       }
     },
     "cam2": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "c33f7964fa59cc456cca691cf89d9a7d",
-      "masa_iso": "2027-01-01T01:55:35.877205+08:00",
+      "hash": "3ed977ba0c79b691a7572b4ad824de23",
+      "masa_iso": "2027-01-01T02:01:15.015662+08:00",
       "sejarah": [
+        {
+          "hash": "3ed977ba0c79b691a7572b4ad824de23",
+          "masa": "01/01 02:01 AM",
+          "masa_iso": "2027-01-01T02:01:15.015662+08:00"
+        },
         {
           "hash": "c33f7964fa59cc456cca691cf89d9a7d",
           "masa": "01/01 01:55 AM",
@@ -350,11 +355,6 @@
           "hash": "8b26727cdd3a393c80b445a2814b299d",
           "masa": "01/01 01:40 AM",
           "masa_iso": "2027-01-01T01:40:42.821795+08:00"
-        },
-        {
-          "hash": "0568236bb7c22e7f98b818047af63caf",
-          "masa": "01/01 01:30 AM",
-          "masa_iso": "2027-01-01T01:30:57.184043+08:00"
         }
       ],
       "analisis": {
