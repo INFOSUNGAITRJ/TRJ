@@ -1,23 +1,28 @@
 {
-  "dikemaskini_pada": "31/12/2026 10:31:10",
-  "dikemaskini_iso": "2026-12-31T10:31:10.160537+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "31/12/2026 10:35:38",
+  "dikemaskini_iso": "2026-12-31T10:35:38.181581+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
       "aras": 21.39,
       "beza": -0.009,
       "aras_sebelum": 21.399,
       "masa_sebelum": "31/12/2026 10:15:00",
-      "masa_jps": "31/12/2026 10:15:00",
-      "normal": 20.8,
+      "masa_jps": "31/12/2026 10:30:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "sejarah": [
+        {
+          "aras": 21.39,
+          "masa_jps": "31/12/2026 10:30:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.39,
           "masa_jps": "31/12/2026 10:15:00",
@@ -37,11 +42,6 @@
           "aras": 21.4,
           "masa_jps": "31/12/2026 09:30:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.4,
-          "masa_jps": "31/12/2026 09:15:00",
-          "beza": 0.0
         }
       ]
     }
@@ -54,7 +54,7 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.0,
       "hujan_harian": 35.0,
-      "masa_jps": "31/12/2026 10:15:00",
+      "masa_jps": "31/12/2026 10:30:00",
       "sedang_hujan": false,
       "mula_teks": "06:15 AM",
       "mula_iso": "2026-12-31T06:15:48.296007+08:00",
@@ -69,7 +69,7 @@
       "tarikh": "2026-12-31",
       "hujan_1jam": 0.0,
       "hujan_harian": 17.5,
-      "masa_jps": "31/12/2026 10:00:00",
+      "masa_jps": "31/12/2026 10:15:00",
       "sedang_hujan": false,
       "mula_teks": "06:15 AM",
       "mula_iso": "2026-12-31T06:15:48.296007+08:00",
@@ -251,8 +251,12 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "1b31f59ddf750f99fcdba5cb16633a15",
+      "hash": "2e0a5f26836537f1b62ac3c57a2c16b9",
       "sejarah": [
+        {
+          "hash": "2e0a5f26836537f1b62ac3c57a2c16b9",
+          "masa": "31/12 10:35 AM"
+        },
         {
           "hash": "1b31f59ddf750f99fcdba5cb16633a15",
           "masa": "31/12 10:31 AM"
@@ -268,17 +272,17 @@
         {
           "hash": "1771c26757887f748a3d67113759adfe",
           "masa": "31/12 10:10 AM"
-        },
-        {
-          "hash": "3823a56d7465a16ea379286c8aa6e0bd",
-          "masa": "31/12 10:05 AM"
         }
       ]
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "38c5f405b12119c2a18da5dce60a9c73",
+      "hash": "6af32b2e2d07b7e7e61534d0592c533f",
       "sejarah": [
+        {
+          "hash": "6af32b2e2d07b7e7e61534d0592c533f",
+          "masa": "31/12 10:35 AM"
+        },
         {
           "hash": "38c5f405b12119c2a18da5dce60a9c73",
           "masa": "31/12 10:31 AM"
@@ -294,22 +298,22 @@
         {
           "hash": "fd852b97fb5c9333e34322496280c0d5",
           "masa": "31/12 10:10 AM"
-        },
-        {
-          "hash": "a4b5113182e88da94b14496268e92dc5",
-          "masa": "31/12 10:05 AM"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "b4cd6069656051da964d5ec472fe6803",
+      "hash": "cdf78d576b1d0a55707123a07cb9acd6",
       "sejarah": [
+        {
+          "hash": "cdf78d576b1d0a55707123a07cb9acd6",
+          "masa": "31/12 10:35 AM"
+        },
         {
           "hash": "b4cd6069656051da964d5ec472fe6803",
           "masa": "31/12 10:31 AM"
@@ -325,10 +329,6 @@
         {
           "hash": "5313167972b469c898a1a803ca37e6c7",
           "masa": "31/12 10:15 AM"
-        },
-        {
-          "hash": "c29b6ec9fe8449b9875e8e8d98c9f047",
-          "masa": "31/12 10:10 AM"
         }
       ]
     }
