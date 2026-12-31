@@ -74,6 +74,7 @@
     .cam-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
     .cam-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cam-time { position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid #334155; }
+    .cam-ai-box { margin-top: 8px; padding: 6px 10px; border-radius: 7px; background: #0f172a; border: 1px solid #334155; font-size: 11.5px; color: #cbd5e1; text-align: center; }
     .cam-hist-link { display: block; width: 100%; text-align: center; margin-top: 10px; padding: 9px 12px; background: #0f172a; border: 1px solid #0284c7; color: #38bdf8; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; transition: background 0.2s; }
     .cam-hist-link:hover { background: #0c4a6e; color: #fff; }
 
@@ -159,7 +160,7 @@
     </div>
   </div>
 
-  <!-- 4. KAMERA CCTV (BESAR + ANALISIS VISUAL CAM2 + 1 PAUTAN SEJARAH 5 GAMBAR) -->
+  <!-- 4. KAMERA CCTV (SEMUA 3 LOKASI ADA ANALISIS VISUAL AI VISION) -->
   <div class="cctv-grid">
     <div class="card" style="margin:0; border-color:#22c55e;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -170,6 +171,7 @@
         <img id="img-cam1" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/232.jpg" alt="CCTV Taman Rahmat Jaya">
         <span class="cam-time" id="time-cam1">JPS Live</span>
       </div>
+      <div id="analisis-cam1" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam1', 'Taman Rahmat Jaya', '232')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
       </button>
@@ -184,9 +186,7 @@
         <img id="img-cam2" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/3.jpg" alt="CCTV Kg. Melayu Sri Kundang">
         <span class="cam-time" id="time-cam2">JPS Live</span>
       </div>
-      <div id="analisis-cam2" style="margin-top:8px; padding:6px 10px; border-radius:7px; background:#0f172a; border:1px solid #334155; font-size:11.5px; color:#cbd5e1; text-align:center;">
-        Analisis Visual: Menunggu data...
-      </div>
+      <div id="analisis-cam2" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam2', 'Kg. Melayu Sri Kundang', '3')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
       </button>
@@ -201,6 +201,7 @@
         <img id="img-cam3" src="https://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/230.jpg" alt="CCTV Jalan B27 Rawang">
         <span class="cam-time" id="time-cam3">JPS Live</span>
       </div>
+      <div id="analisis-cam3" class="cam-ai-box">Analisis Visual: Menunggu data...</div>
       <button class="cam-hist-link" onclick="bukaGaleri('cam3', 'Jalan B27 Rawang', '230')">
         📂 Lihat Sejarah 5 Gambar Terakhir ➔
       </button>
@@ -485,14 +486,6 @@ async function muatData() {
 
     dataCctvGlobal = data.cctv || {};
 
-    // Papar Lencana Analisis Visual Tebing CCTV cam2
-    const an2 = dataCctvGlobal.cam2 && dataCctvGlobal.cam2.analisis;
-    const elAn2 = document.getElementById("analisis-cam2");
-    if (an2 && elAn2) {
-      elAn2.style.borderColor = an2.warna || "#334155";
-      elAn2.innerHTML = `<b style="color:${an2.warna};">${an2.status}</b><br><span style="font-size:10.5px; color:#94a3b8;">${an2.nota}</span>`;
-    }
-
     if (data.status_rumah) {
       paparkanStatusRumah(data.status_rumah);
     }
@@ -501,23 +494,44 @@ async function muatData() {
     }
 
     const utama = data.water_level && data.water_level.kundang_f2;
+    let warnaAmaranAi = "#22c55e"; // Normal: Hijau
     if (utama) {
+      const arasSemasa = Number(utama.aras);
+      const alertL = Number(utama.alert || 22.7);
+      const warnL = Number(utama.warning || 23.2);
+      const dangerL = Number(utama.danger || 23.7);
+
+      if (arasSemasa >= dangerL) warnaAmaranAi = "#ef4444";      // Bahaya: Merah
+      else if (arasSemasa >= warnL) warnaAmaranAi = "#f97316";   // Amaran: Jingga
+      else if (arasSemasa >= alertL) warnaAmaranAi = "#eab308";  // Waspada: Kuning
+      else warnaAmaranAi = "#22c55e";                            // Normal: Hijau
+
       document.getElementById("main-station-title").innerText = `STESEN UTAMA • ${utama.nama} (ID: ${utama.id})`;
       document.getElementById("header-subtitle").innerText = `Stesen Aktif: ${utama.nama} (${utama.id}) • Sambungan JPS • 3 CCTV`;
 
       paparkanAras(
-        Number(utama.aras),
+        arasSemasa,
         utama.masa_jps,
         Number(utama.aras_sebelum || utama.aras),
         utama.masa_sebelum,
         utama.sejarah || [],
         Number(utama.normal || 21.227),
-        Number(utama.alert || 22.7),
-        Number(utama.warning || 23.2),
-        Number(utama.danger || 23.7)
+        alertL,
+        warnL,
+        dangerL
       );
       document.getElementById("masa-semak").innerText = data.dikemaskini_pada || "-";
     }
+
+    // Papar Lencana Analisis Visual AI Vision untuk SEMUA 3 KAMERA (Warna ikut amaran paras air)
+    ["cam1", "cam2", "cam3"].forEach(camKey => {
+      const an = dataCctvGlobal[camKey] && dataCctvGlobal[camKey].analisis;
+      const elAn = document.getElementById(`analisis-${camKey}`);
+      if (an && elAn) {
+        elAn.style.borderColor = warnaAmaranAi;
+        elAn.innerHTML = `<b style="color:${warnaAmaranAi};">${an.status}</b><br><span style="font-size:10.5px; color:${warnaAmaranAi}; opacity:0.9;">${an.nota}</span>`;
+      }
+    });
 
     const rf = data.rainfall || {};
     const rfList = [rf.rf_desa_kundang, rf.rf_batu_arang, rf.rf_sri_kundang, rf.rf_setia_kuang].filter(Boolean);
