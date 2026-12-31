@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 05:40:44",
-  "dikemaskini_iso": "2027-01-01T05:40:44.327768+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "01/01/2027 05:45:46",
+  "dikemaskini_iso": "2027-01-01T05:45:46.535780+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.346,
-      "beza": -0.004,
-      "aras_sebelum": 21.35,
-      "masa_sebelum": "01/01/2027 05:15:00",
+      "aras": 21.35,
+      "beza": 0.004,
+      "aras_sebelum": 21.346,
+      "masa_sebelum": "01/01/2027 05:30:00",
       "masa_jps": "01/01/2027 05:30:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -22,9 +22,9 @@
       "puncak_masa": "31/12/2026 23:55:00",
       "sejarah": [
         {
-          "aras": 21.346,
+          "aras": 21.35,
           "masa_jps": "01/01/2027 05:30:00",
-          "beza": -0.004
+          "beza": 0.0
         },
         {
           "aras": 21.35,
@@ -87,7 +87,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 05:15:00",
+      "masa_jps": "01/01/2027 05:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -286,14 +286,19 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "4c1292d0d04d91237e717ca0969f6742",
-      "masa_iso": "2027-01-01T05:40:44.327768+08:00",
+      "hash": "d8f1604a1ae3575ed90ef3e483281544",
+      "masa_iso": "2027-01-01T05:45:46.535780+08:00",
       "sejarah": [
+        {
+          "hash": "d8f1604a1ae3575ed90ef3e483281544",
+          "masa": "01/01 05:45 AM",
+          "masa_iso": "2027-01-01T05:45:46.535780+08:00"
+        },
         {
           "hash": "4c1292d0d04d91237e717ca0969f6742",
           "masa": "01/01 05:40 AM",
@@ -313,24 +318,24 @@
           "hash": "eddee09f872b0305c7ceb62e4781e810",
           "masa": "01/01 05:20 AM",
           "masa_iso": "2027-01-01T05:20:46.484405+08:00"
-        },
-        {
-          "hash": "a1d4cd643fd405c66b0839f0a117e8d1",
-          "masa": "01/01 05:15 AM",
-          "masa_iso": "2027-01-01T05:15:43.873443+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "1adc2350e738835c21fe1bb9220af89b",
-      "masa_iso": "2027-01-01T05:40:44.327768+08:00",
+      "hash": "50f57be96fffd96c18235c3907ecaafe",
+      "masa_iso": "2027-01-01T05:45:46.535780+08:00",
       "sejarah": [
+        {
+          "hash": "50f57be96fffd96c18235c3907ecaafe",
+          "masa": "01/01 05:45 AM",
+          "masa_iso": "2027-01-01T05:45:46.535780+08:00"
+        },
         {
           "hash": "1adc2350e738835c21fe1bb9220af89b",
           "masa": "01/01 05:40 AM",
@@ -350,17 +355,12 @@
           "hash": "8fb4915920e821ea1e207d6472e3918f",
           "masa": "01/01 05:25 AM",
           "masa_iso": "2027-01-01T05:25:36.794858+08:00"
-        },
-        {
-          "hash": "04f15c5a069a8c227ccaf7164b627d1d",
-          "masa": "01/01 05:20 AM",
-          "masa_iso": "2027-01-01T05:20:46.484405+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     }
   }
