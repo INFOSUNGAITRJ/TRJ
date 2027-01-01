@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 13:30:50",
-  "dikemaskini_iso": "2027-01-01T13:30:50.324513+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "01/01/2027 13:35:32",
+  "dikemaskini_iso": "2027-01-01T13:35:32.007137+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.32,
-      "beza": -0.029,
-      "aras_sebelum": 21.349,
-      "masa_sebelum": "01/01/2027 13:10:00",
-      "masa_jps": "01/01/2027 13:15:00",
-      "normal": 20.8,
+      "aras": 21.353,
+      "beza": 0.033,
+      "aras_sebelum": 21.32,
+      "masa_sebelum": "01/01/2027 13:15:00",
+      "masa_jps": "01/01/2027 13:30:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -21,6 +21,11 @@
       "puncak_aras": 21.421,
       "puncak_masa": "31/12/2026 23:55:00",
       "sejarah": [
+        {
+          "aras": 21.353,
+          "masa_jps": "01/01/2027 13:30:00",
+          "beza": 0.033
+        },
         {
           "aras": 21.32,
           "masa_jps": "01/01/2027 13:15:00",
@@ -40,11 +45,6 @@
           "aras": 21.353,
           "masa_jps": "01/01/2027 13:00:00",
           "beza": 0.033
-        },
-        {
-          "aras": 21.32,
-          "masa_jps": "01/01/2027 12:45:00",
-          "beza": 0.0
         }
       ]
     }
@@ -57,7 +57,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 13:15:00",
+      "masa_jps": "01/01/2027 13:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -72,7 +72,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "01/01/2027 13:00:00",
+      "masa_jps": "01/01/2027 13:15:00",
       "sedang_hujan": false,
       "mula_teks": "12:01 AM",
       "mula_iso": "2027-01-01T00:01:03.493692+08:00",
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "649afb9576e41db73e2532e2ceb5f448",
-      "masa_iso": "2027-01-01T13:30:50.324513+08:00",
+      "hash": "6c384858fe44ae606134406c46388b51",
+      "masa_iso": "2027-01-01T13:35:32.007137+08:00",
       "sejarah": [
+        {
+          "hash": "6c384858fe44ae606134406c46388b51",
+          "masa": "01/01 01:35 PM",
+          "masa_iso": "2027-01-01T13:35:32.007137+08:00"
+        },
         {
           "hash": "649afb9576e41db73e2532e2ceb5f448",
           "masa": "01/01 01:30 PM",
@@ -276,11 +281,6 @@
           "hash": "9fcf16078997ee0820d6fbb46d648852",
           "masa": "01/01 01:11 PM",
           "masa_iso": "2027-01-01T13:11:03.452835+08:00"
-        },
-        {
-          "hash": "d92283d2874ac2e14002d31eefa24ea3",
-          "masa": "01/01 01:05 PM",
-          "masa_iso": "2027-01-01T13:05:35.636661+08:00"
         }
       ],
       "analisis": {
@@ -291,9 +291,14 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "0abe7fa5d3b1c3b525c23358eed43ff9",
-      "masa_iso": "2027-01-01T13:30:50.324513+08:00",
+      "hash": "81b78e78799bc84ab75b09af70ad3bad",
+      "masa_iso": "2027-01-01T13:35:32.007137+08:00",
       "sejarah": [
+        {
+          "hash": "81b78e78799bc84ab75b09af70ad3bad",
+          "masa": "01/01 01:35 PM",
+          "masa_iso": "2027-01-01T13:35:32.007137+08:00"
+        },
         {
           "hash": "0abe7fa5d3b1c3b525c23358eed43ff9",
           "masa": "01/01 01:30 PM",
@@ -313,11 +318,6 @@
           "hash": "b2abb6de48e62ff13c712bffd2bd8915",
           "masa": "01/01 01:15 PM",
           "masa_iso": "2027-01-01T13:15:45.629213+08:00"
-        },
-        {
-          "hash": "a43edfaa446f14a4cde636ce946e21cd",
-          "masa": "01/01 01:05 PM",
-          "masa_iso": "2027-01-01T13:05:35.636661+08:00"
         }
       ],
       "analisis": {
