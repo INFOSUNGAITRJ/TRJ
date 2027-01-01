@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "02/01/2027 07:20:53",
-  "dikemaskini_iso": "2027-01-02T07:20:53.687786+08:00",
+  "dikemaskini_pada": "02/01/2027 07:25:39",
+  "dikemaskini_iso": "2027-01-02T07:25:39.622518+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -119,17 +119,17 @@
     {
       "jam": "07:00",
       "mm": 0.0,
-      "kebarangkalian": 0
+      "kebarangkalian": 1
     },
     {
       "jam": "08:00",
       "mm": 0.0,
-      "kebarangkalian": 0
+      "kebarangkalian": 2
     },
     {
       "jam": "09:00",
       "mm": 0.0,
-      "kebarangkalian": 0
+      "kebarangkalian": 1
     },
     {
       "jam": "10:00",
@@ -169,72 +169,72 @@
     {
       "jam": "17:00",
       "mm": 0.3,
-      "kebarangkalian": 67
+      "kebarangkalian": 69
     },
     {
       "jam": "18:00",
       "mm": 0.6,
-      "kebarangkalian": 63
+      "kebarangkalian": 69
     },
     {
       "jam": "19:00",
       "mm": 0.3,
-      "kebarangkalian": 49
+      "kebarangkalian": 61
     },
     {
       "jam": "20:00",
       "mm": 2.7,
-      "kebarangkalian": 41
+      "kebarangkalian": 57
     },
     {
       "jam": "21:00",
       "mm": 12.2,
-      "kebarangkalian": 49
+      "kebarangkalian": 66
     },
     {
       "jam": "22:00",
       "mm": 0.8,
-      "kebarangkalian": 62
+      "kebarangkalian": 80
     },
     {
       "jam": "23:00",
       "mm": 0.2,
-      "kebarangkalian": 67
+      "kebarangkalian": 84
     },
     {
       "jam": "00:00",
       "mm": 0.0,
-      "kebarangkalian": 53
+      "kebarangkalian": 70
     },
     {
       "jam": "01:00",
       "mm": 0.0,
-      "kebarangkalian": 30
+      "kebarangkalian": 47
     },
     {
       "jam": "02:00",
       "mm": 0.0,
-      "kebarangkalian": 12
+      "kebarangkalian": 27
     },
     {
       "jam": "03:00",
       "mm": 0.0,
-      "kebarangkalian": 7
+      "kebarangkalian": 16
     },
     {
       "jam": "04:00",
       "mm": 0.0,
-      "kebarangkalian": 7
+      "kebarangkalian": 9
     },
     {
       "jam": "05:00",
       "mm": 0.0,
-      "kebarangkalian": 8
+      "kebarangkalian": 4
     },
     {
       "jam": "06:00",
       "mm": 0.0,
-      "kebarangkalian": 9
+      "kebarangkalian": 2
     }
   ],
   "status_rumah": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "5509165be85da6e61a684f960c114d9d",
-      "masa_iso": "2027-01-02T07:20:53.687786+08:00",
+      "hash": "1d2f426533389da628691cd34aa21d15",
+      "masa_iso": "2027-01-02T07:25:39.622518+08:00",
       "sejarah": [
+        {
+          "hash": "1d2f426533389da628691cd34aa21d15",
+          "masa": "02/01 07:25 AM",
+          "masa_iso": "2027-01-02T07:25:39.622518+08:00"
+        },
         {
           "hash": "5509165be85da6e61a684f960c114d9d",
           "masa": "02/01 07:20 AM",
@@ -276,17 +281,12 @@
           "hash": "bf3e44904b6b76f9c1c66f228ef0477b",
           "masa": "02/01 07:00 AM",
           "masa_iso": "2027-01-02T07:00:58.991882+08:00"
-        },
-        {
-          "hash": "3cc3e28cd4ca2eb6e9b68a3bdfdd050f",
-          "masa": "02/01 06:55 AM",
-          "masa_iso": "2027-01-02T06:55:38.645133+08:00"
         }
       ],
       "analisis": {
-        "status": "Ralat API Gemini",
-        "warna": "#f59e0b",
-        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
@@ -321,16 +321,21 @@
         }
       ],
       "analisis": {
-        "status": "Ralat API Gemini",
-        "warna": "#f59e0b",
-        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai kekal sama."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "e0100c4628bdd5cbba9eaef09eb5274a",
-      "masa_iso": "2027-01-02T07:20:53.687786+08:00",
+      "hash": "77d2b410edc542cfdf803f4fbf822a94",
+      "masa_iso": "2027-01-02T07:25:39.622518+08:00",
       "sejarah": [
+        {
+          "hash": "77d2b410edc542cfdf803f4fbf822a94",
+          "masa": "02/01 07:25 AM",
+          "masa_iso": "2027-01-02T07:25:39.622518+08:00"
+        },
         {
           "hash": "e0100c4628bdd5cbba9eaef09eb5274a",
           "masa": "02/01 07:20 AM",
@@ -350,11 +355,6 @@
           "hash": "a3dc4192dbd00f31ffc61baf89a700c8",
           "masa": "02/01 07:05 AM",
           "masa_iso": "2027-01-02T07:05:35.027573+08:00"
-        },
-        {
-          "hash": "48aaf25e9290bdb6d411e3c8bf0b34e3",
-          "masa": "02/01 07:00 AM",
-          "masa_iso": "2027-01-02T07:00:58.991882+08:00"
         }
       ],
       "analisis": {
