@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "02/01/2027 07:05:35",
-  "dikemaskini_iso": "2027-01-02T07:05:35.027573+08:00",
+  "dikemaskini_pada": "02/01/2027 07:10:39",
+  "dikemaskini_iso": "2027-01-02T07:10:39.747942+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "bf3e44904b6b76f9c1c66f228ef0477b",
-      "masa_iso": "2027-01-02T07:00:58.991882+08:00",
+      "hash": "7ef98caa44ac990d743831dd71e49b1c",
+      "masa_iso": "2027-01-02T07:10:39.747942+08:00",
       "sejarah": [
+        {
+          "hash": "7ef98caa44ac990d743831dd71e49b1c",
+          "masa": "02/01 07:10 AM",
+          "masa_iso": "2027-01-02T07:10:39.747942+08:00"
+        },
         {
           "hash": "bf3e44904b6b76f9c1c66f228ef0477b",
           "masa": "02/01 07:00 AM",
@@ -276,24 +281,24 @@
           "hash": "9b435fee688ab534bb51d249869f4c98",
           "masa": "02/01 06:46 AM",
           "masa_iso": "2027-01-02T06:46:00.296362+08:00"
-        },
-        {
-          "hash": "97251526406421f1714eed8a86f92241",
-          "masa": "02/01 06:40 AM",
-          "masa_iso": "2027-01-02T06:40:43.969677+08:00"
         }
       ],
       "analisis": {
         "status": "Ralat API Gemini",
         "warna": "#f59e0b",
-        "nota": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp"
+        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "8707211224067a3201cba31d3bf6fffd",
-      "masa_iso": "2027-01-02T07:00:58.991882+08:00",
+      "hash": "98cc602ac5991758e8970be5004f8c37",
+      "masa_iso": "2027-01-02T07:10:39.747942+08:00",
       "sejarah": [
+        {
+          "hash": "98cc602ac5991758e8970be5004f8c37",
+          "masa": "02/01 07:10 AM",
+          "masa_iso": "2027-01-02T07:10:39.747942+08:00"
+        },
         {
           "hash": "8707211224067a3201cba31d3bf6fffd",
           "masa": "02/01 07:00 AM",
@@ -313,24 +318,24 @@
           "hash": "354f4dfbc8792a25a70817ee8f917d69",
           "masa": "02/01 06:46 AM",
           "masa_iso": "2027-01-02T06:46:00.296362+08:00"
-        },
-        {
-          "hash": "b60dbc38040878b6de2710d417925d15",
-          "masa": "02/01 06:40 AM",
-          "masa_iso": "2027-01-02T06:40:43.969677+08:00"
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "a3dc4192dbd00f31ffc61baf89a700c8",
-      "masa_iso": "2027-01-02T07:05:35.027573+08:00",
+      "hash": "aaab647464b9f249b55041d3d27ef103",
+      "masa_iso": "2027-01-02T07:10:39.747942+08:00",
       "sejarah": [
+        {
+          "hash": "aaab647464b9f249b55041d3d27ef103",
+          "masa": "02/01 07:10 AM",
+          "masa_iso": "2027-01-02T07:10:39.747942+08:00"
+        },
         {
           "hash": "a3dc4192dbd00f31ffc61baf89a700c8",
           "masa": "02/01 07:05 AM",
@@ -350,17 +355,12 @@
           "hash": "c9c28ad79f192d905acbdc8e4074932e",
           "masa": "02/01 06:50 AM",
           "masa_iso": "2027-01-02T06:50:41.751022+08:00"
-        },
-        {
-          "hash": "7fa3c8c2ffca5a19215ba652fd4c34ad",
-          "masa": "02/01 06:46 AM",
-          "masa_iso": "2027-01-02T06:46:00.296362+08:00"
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
       }
     }
   }
