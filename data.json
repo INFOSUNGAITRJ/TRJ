@@ -1,26 +1,31 @@
 {
-  "dikemaskini_pada": "02/01/2027 00:30:49",
-  "dikemaskini_iso": "2027-01-02T00:30:49.700503+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "02/01/2027 00:35:36",
+  "dikemaskini_iso": "2027-01-02T00:35:36.503690+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.33,
-      "beza": -0.002,
-      "aras_sebelum": 21.332,
-      "masa_sebelum": "02/01/2027 00:00:00",
-      "masa_jps": "02/01/2027 00:15:00",
-      "normal": 20.8,
+      "aras": 21.336,
+      "beza": 0.006,
+      "aras_sebelum": 21.33,
+      "masa_sebelum": "02/01/2027 00:15:00",
+      "masa_jps": "02/01/2027 00:30:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "puncak_tarikh": "2027-01-02",
-      "puncak_aras": 21.332,
-      "puncak_masa": "02/01/2027 00:00:00",
+      "puncak_aras": 21.336,
+      "puncak_masa": "02/01/2027 00:30:00",
       "sejarah": [
+        {
+          "aras": 21.336,
+          "masa_jps": "02/01/2027 00:30:00",
+          "beza": 0.006
+        },
         {
           "aras": 21.33,
           "masa_jps": "02/01/2027 00:15:00",
@@ -40,11 +45,6 @@
           "aras": 21.34,
           "masa_jps": "01/01/2027 23:30:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.34,
-          "masa_jps": "01/01/2027 23:15:00",
-          "beza": 0.0
         }
       ]
     }
@@ -56,8 +56,8 @@
       "nama": "Taman Desa Kundang",
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
-      "hujan_harian": 0.5,
-      "masa_jps": "02/01/2027 00:00:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "02/01/2027 00:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -71,8 +71,8 @@
       "nama": "Batu Arang",
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
-      "hujan_harian": 15.0,
-      "masa_jps": "01/01/2027 23:45:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "02/01/2027 00:15:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -247,9 +247,9 @@
     "tamat_iso": "2027-01-02T00:05:35.616369+08:00",
     "tempoh": "< 5 minit",
     "hujan_1jam": 0.0,
-    "hujan_harian": 0.5,
+    "hujan_harian": 0.0,
     "met_amaran": "",
-    "sumber": "Tolok Fizikal JPS"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
@@ -286,7 +286,7 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kekal sama."
       }
     },
     "cam2": {
