@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 17:45:40",
-  "dikemaskini_iso": "2027-01-01T17:45:40.934304+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "01/01/2027 17:50:44",
+  "dikemaskini_iso": "2027-01-01T17:50:44.468095+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
       "aras": 21.45,
       "beza": -0.028,
       "aras_sebelum": 21.478,
       "masa_sebelum": "01/01/2027 17:30:00",
-      "masa_jps": "01/01/2027 17:30:00",
-      "normal": 20.8,
+      "masa_jps": "01/01/2027 17:45:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -21,6 +21,11 @@
       "puncak_aras": 21.56,
       "puncak_masa": "01/01/2027 16:45:00",
       "sejarah": [
+        {
+          "aras": 21.45,
+          "masa_jps": "01/01/2027 17:45:00",
+          "beza": 0.0
+        },
         {
           "aras": 21.45,
           "masa_jps": "01/01/2027 17:30:00",
@@ -40,11 +45,6 @@
           "aras": 21.54,
           "masa_jps": "01/01/2027 16:45:00",
           "beza": -0.018
-        },
-        {
-          "aras": 21.558,
-          "masa_jps": "01/01/2027 16:30:00",
-          "beza": 0.008
         }
       ]
     }
@@ -57,7 +57,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "01/01/2027 17:30:00",
+      "masa_jps": "01/01/2027 17:45:00",
       "sedang_hujan": false,
       "mula_teks": "04:16 PM",
       "mula_iso": "2027-01-01T16:16:00.812359+08:00",
@@ -72,7 +72,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 15.0,
-      "masa_jps": "01/01/2027 17:15:00",
+      "masa_jps": "01/01/2027 17:30:00",
       "sedang_hujan": false,
       "mula_teks": "04:00 PM",
       "mula_iso": "2027-01-01T16:00:59.740709+08:00",
@@ -245,7 +245,7 @@
     "mula_iso": "2027-01-01T17:15:41.919861+08:00",
     "tamat_teks": "Sedang Hujan",
     "tamat_iso": "",
-    "tempoh": "29 minit",
+    "tempoh": "35 minit",
     "hujan_1jam": 0.6,
     "hujan_harian": 5.0,
     "met_amaran": "",
@@ -286,14 +286,19 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "3fa87ecd3d8849f31b09ff1b61daccf2",
-      "masa_iso": "2027-01-01T17:45:40.934304+08:00",
+      "hash": "cec305ffb3d7711ec6d76fcef2054c85",
+      "masa_iso": "2027-01-01T17:50:44.468095+08:00",
       "sejarah": [
+        {
+          "hash": "cec305ffb3d7711ec6d76fcef2054c85",
+          "masa": "01/01 05:50 PM",
+          "masa_iso": "2027-01-01T17:50:44.468095+08:00"
+        },
         {
           "hash": "3fa87ecd3d8849f31b09ff1b61daccf2",
           "masa": "01/01 05:45 PM",
@@ -313,24 +318,24 @@
           "hash": "09e855378dfe84ba7f98c628cf8794ef",
           "masa": "01/01 05:20 PM",
           "masa_iso": "2027-01-01T17:20:43.905225+08:00"
-        },
-        {
-          "hash": "618d7ef8901f05c7d43d2121b8440805",
-          "masa": "01/01 05:15 PM",
-          "masa_iso": "2027-01-01T17:15:41.919861+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal sama."
+        "nota": "Paras air sungai kelihatan tidak berubah"
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "e6245a19d20b59894973c72fce67bc4a",
-      "masa_iso": "2027-01-01T17:45:40.934304+08:00",
+      "hash": "57115dfac72f85fd86d279d67482e236",
+      "masa_iso": "2027-01-01T17:50:44.468095+08:00",
       "sejarah": [
+        {
+          "hash": "57115dfac72f85fd86d279d67482e236",
+          "masa": "01/01 05:50 PM",
+          "masa_iso": "2027-01-01T17:50:44.468095+08:00"
+        },
         {
           "hash": "e6245a19d20b59894973c72fce67bc4a",
           "masa": "01/01 05:45 PM",
@@ -350,11 +355,6 @@
           "hash": "19720892456b95038b0b56905fcca9ed",
           "masa": "01/01 05:30 PM",
           "masa_iso": "2027-01-01T17:30:51.863046+08:00"
-        },
-        {
-          "hash": "9d7c1e06965c98117a23e167d0fbe4b4",
-          "masa": "01/01 05:25 PM",
-          "masa_iso": "2027-01-01T17:25:34.232794+08:00"
         }
       ],
       "analisis": {
