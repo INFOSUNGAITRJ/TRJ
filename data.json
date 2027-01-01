@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "02/01/2027 01:55:35",
-  "dikemaskini_iso": "2027-01-02T01:55:35.558547+08:00",
+  "dikemaskini_pada": "02/01/2027 02:00:57",
+  "dikemaskini_iso": "2027-01-02T02:00:57.220461+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
@@ -117,11 +117,6 @@
   },
   "ramalan_cuaca": [
     {
-      "jam": "01:00",
-      "mm": 0.0,
-      "kebarangkalian": 5
-    },
-    {
       "jam": "02:00",
       "mm": 0.0,
       "kebarangkalian": 8
@@ -235,6 +230,11 @@
       "jam": "00:00",
       "mm": 0.0,
       "kebarangkalian": 53
+    },
+    {
+      "jam": "01:00",
+      "mm": 0.0,
+      "kebarangkalian": 30
     }
   ],
   "status_rumah": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "5c9627fc1e71c713b903a5a220e60ab0",
-      "masa_iso": "2027-01-02T01:55:35.558547+08:00",
+      "hash": "d3b21e8b576a960b7943417443f1891f",
+      "masa_iso": "2027-01-02T02:00:57.220461+08:00",
       "sejarah": [
+        {
+          "hash": "d3b21e8b576a960b7943417443f1891f",
+          "masa": "02/01 02:00 AM",
+          "masa_iso": "2027-01-02T02:00:57.220461+08:00"
+        },
         {
           "hash": "5c9627fc1e71c713b903a5a220e60ab0",
           "masa": "02/01 01:55 AM",
@@ -276,24 +281,24 @@
           "hash": "b10ffc450d57e92bc19688fc3ba2833b",
           "masa": "02/01 01:40 AM",
           "masa_iso": "2027-01-02T01:40:41.400427+08:00"
-        },
-        {
-          "hash": "14413bf79a923f34ef0075ee651d1e8e",
-          "masa": "02/01 01:35 AM",
-          "masa_iso": "2027-01-02T01:35:35.514954+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "5bf1cb88b125ebed9202d13f3ea1da37",
-      "masa_iso": "2027-01-02T01:55:35.558547+08:00",
+      "hash": "22a2f4e64948f9a91244b5455faffa46",
+      "masa_iso": "2027-01-02T02:00:57.220461+08:00",
       "sejarah": [
+        {
+          "hash": "22a2f4e64948f9a91244b5455faffa46",
+          "masa": "02/01 02:00 AM",
+          "masa_iso": "2027-01-02T02:00:57.220461+08:00"
+        },
         {
           "hash": "5bf1cb88b125ebed9202d13f3ea1da37",
           "masa": "02/01 01:55 AM",
@@ -313,11 +318,6 @@
           "hash": "d21fc7c52cfb7642ded6464f150c375d",
           "masa": "02/01 01:35 AM",
           "masa_iso": "2027-01-02T01:35:35.514954+08:00"
-        },
-        {
-          "hash": "f6838ffe69ca2017be4ae135a573d513",
-          "masa": "02/01 01:25 AM",
-          "masa_iso": "2027-01-02T01:25:32.294814+08:00"
         }
       ],
       "analisis": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "bccd424a35d5846654b202deeb38537d",
-      "masa_iso": "2027-01-02T01:55:35.558547+08:00",
+      "hash": "5fd0e3b5a66e9568d061320338263eba",
+      "masa_iso": "2027-01-02T02:00:57.220461+08:00",
       "sejarah": [
+        {
+          "hash": "5fd0e3b5a66e9568d061320338263eba",
+          "masa": "02/01 02:00 AM",
+          "masa_iso": "2027-01-02T02:00:57.220461+08:00"
+        },
         {
           "hash": "bccd424a35d5846654b202deeb38537d",
           "masa": "02/01 01:55 AM",
@@ -350,17 +355,12 @@
           "hash": "bdfdfb8408c115b87c4593a5e0595db0",
           "masa": "02/01 01:40 AM",
           "masa_iso": "2027-01-02T01:40:41.400427+08:00"
-        },
-        {
-          "hash": "14e60670a62e7628f841546828ae1eba",
-          "masa": "02/01 01:30 AM",
-          "masa_iso": "2027-01-02T01:30:56.868893+08:00"
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Analisis AI Tertunda",
+        "warna": "#94a3b8",
+        "nota": "Akan cuba semula pusingan seterusnya"
       }
     }
   }
