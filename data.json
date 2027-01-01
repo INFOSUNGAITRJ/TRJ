@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "01/01/2027 12:25:37",
-  "dikemaskini_iso": "2027-01-01T12:25:37.029176+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "01/01/2027 12:30:52",
+  "dikemaskini_iso": "2027-01-01T12:30:52.822047+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.348,
-      "beza": 0.038,
-      "aras_sebelum": 21.31,
-      "masa_sebelum": "01/01/2027 12:00:00",
-      "masa_jps": "01/01/2027 12:10:00",
-      "normal": 21.23,
+      "aras": 21.32,
+      "beza": -0.028,
+      "aras_sebelum": 21.348,
+      "masa_sebelum": "01/01/2027 12:10:00",
+      "masa_jps": "01/01/2027 12:15:00",
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -21,6 +21,11 @@
       "puncak_aras": 21.421,
       "puncak_masa": "31/12/2026 23:55:00",
       "sejarah": [
+        {
+          "aras": 21.32,
+          "masa_jps": "01/01/2027 12:15:00",
+          "beza": -0.028
+        },
         {
           "aras": 21.348,
           "masa_jps": "01/01/2027 12:10:00",
@@ -40,11 +45,6 @@
           "aras": 21.31,
           "masa_jps": "01/01/2027 11:30:00",
           "beza": -0.035
-        },
-        {
-          "aras": 21.345,
-          "masa_jps": "01/01/2027 11:25:00",
-          "beza": 0.035
         }
       ]
     }
@@ -87,7 +87,7 @@
       "tarikh": "2027-01-01",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.5,
-      "masa_jps": "01/01/2027 12:00:00",
+      "masa_jps": "01/01/2027 12:15:00",
       "sedang_hujan": false,
       "mula_teks": "11:45 AM",
       "mula_iso": "2027-01-01T11:45:37.378234+08:00",
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "675c34b5e33bd7acd400a7500c7bb2bd",
-      "masa_iso": "2027-01-01T12:25:37.029176+08:00",
+      "hash": "386e129f791d961d39bbe5a752b7b2b8",
+      "masa_iso": "2027-01-01T12:30:52.822047+08:00",
       "sejarah": [
+        {
+          "hash": "386e129f791d961d39bbe5a752b7b2b8",
+          "masa": "01/01 12:30 PM",
+          "masa_iso": "2027-01-01T12:30:52.822047+08:00"
+        },
         {
           "hash": "675c34b5e33bd7acd400a7500c7bb2bd",
           "masa": "01/01 12:25 PM",
@@ -276,11 +281,6 @@
           "hash": "0a8c80880f2129cf5114845660a6476e",
           "masa": "01/01 12:10 PM",
           "masa_iso": "2027-01-01T12:10:58.547580+08:00"
-        },
-        {
-          "hash": "b69cdf7ef896f00b3dde81e08212bd8d",
-          "masa": "01/01 12:05 PM",
-          "masa_iso": "2027-01-01T12:05:36.875446+08:00"
         }
       ],
       "analisis": {
@@ -291,9 +291,14 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "db43b23950fadd78a50239906390c9f5",
-      "masa_iso": "2027-01-01T12:25:37.029176+08:00",
+      "hash": "68953724f2043b34b979d3708ae85135",
+      "masa_iso": "2027-01-01T12:30:52.822047+08:00",
       "sejarah": [
+        {
+          "hash": "68953724f2043b34b979d3708ae85135",
+          "masa": "01/01 12:30 PM",
+          "masa_iso": "2027-01-01T12:30:52.822047+08:00"
+        },
         {
           "hash": "db43b23950fadd78a50239906390c9f5",
           "masa": "01/01 12:25 PM",
@@ -313,11 +318,6 @@
           "hash": "719d254865f6047e3b061dd645aa7b8d",
           "masa": "01/01 12:10 PM",
           "masa_iso": "2027-01-01T12:10:58.547580+08:00"
-        },
-        {
-          "hash": "e5d80f8c4cae98c6404f1164b13d7002",
-          "masa": "01/01 12:00 PM",
-          "masa_iso": "2027-01-01T12:00:59.292735+08:00"
         }
       ],
       "analisis": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "82e0bd661e9595cac7fd871b9072477f",
-      "masa_iso": "2027-01-01T12:25:37.029176+08:00",
+      "hash": "210355e03474e152e1939098d7037255",
+      "masa_iso": "2027-01-01T12:30:52.822047+08:00",
       "sejarah": [
+        {
+          "hash": "210355e03474e152e1939098d7037255",
+          "masa": "01/01 12:30 PM",
+          "masa_iso": "2027-01-01T12:30:52.822047+08:00"
+        },
         {
           "hash": "82e0bd661e9595cac7fd871b9072477f",
           "masa": "01/01 12:25 PM",
@@ -350,17 +355,12 @@
           "hash": "5f2831c1a153a18a696b0561c59a2029",
           "masa": "01/01 12:10 PM",
           "masa_iso": "2027-01-01T12:10:58.547580+08:00"
-        },
-        {
-          "hash": "15973e9f88e1a7554e0e93637e470d4c",
-          "masa": "01/01 12:05 PM",
-          "masa_iso": "2027-01-01T12:05:36.875446+08:00"
         }
       ],
       "analisis": {
-        "status": "Ralat API Gemini",
-        "warna": "#f59e0b",
-        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai kekal tidak berubah."
       }
     }
   }
