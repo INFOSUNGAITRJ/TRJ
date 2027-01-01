@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "02/01/2027 07:45:38",
-  "dikemaskini_iso": "2027-01-02T07:45:38.691638+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
+  "dikemaskini_pada": "02/01/2027 07:50:44",
+  "dikemaskini_iso": "2027-01-02T07:50:44.989212+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "3215480",
-      "nama": "KG. MELAYU SERI KUNDANG",
+      "id": "BGBK0034",
+      "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.32,
-      "beza": -0.004,
-      "aras_sebelum": 21.324,
+      "aras": 21.324,
+      "beza": 0.004,
+      "aras_sebelum": 21.32,
       "masa_sebelum": "02/01/2027 07:30:00",
-      "masa_jps": "02/01/2027 07:30:00",
-      "normal": 20.8,
+      "masa_jps": "02/01/2027 07:45:00",
+      "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -21,6 +21,11 @@
       "puncak_aras": 21.336,
       "puncak_masa": "02/01/2027 00:30:00",
       "sejarah": [
+        {
+          "aras": 21.324,
+          "masa_jps": "02/01/2027 07:45:00",
+          "beza": 0.004
+        },
         {
           "aras": 21.32,
           "masa_jps": "02/01/2027 07:30:00",
@@ -40,11 +45,6 @@
           "aras": 21.32,
           "masa_jps": "02/01/2027 06:45:00",
           "beza": 0.0
-        },
-        {
-          "aras": 21.32,
-          "masa_jps": "02/01/2027 06:30:00",
-          "beza": 0.0
         }
       ]
     }
@@ -57,7 +57,7 @@
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "02/01/2027 07:30:00",
+      "masa_jps": "02/01/2027 07:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -72,7 +72,7 @@
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "02/01/2027 07:15:00",
+      "masa_jps": "02/01/2027 07:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -291,9 +291,14 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "686a30f982446d3b8273d4d02d1ef7e2",
-      "masa_iso": "2027-01-02T07:45:38.691638+08:00",
+      "hash": "797ba573cb62500ded0f7c56e542e254",
+      "masa_iso": "2027-01-02T07:50:44.989212+08:00",
       "sejarah": [
+        {
+          "hash": "797ba573cb62500ded0f7c56e542e254",
+          "masa": "02/01 07:50 AM",
+          "masa_iso": "2027-01-02T07:50:44.989212+08:00"
+        },
         {
           "hash": "686a30f982446d3b8273d4d02d1ef7e2",
           "masa": "02/01 07:45 AM",
@@ -313,11 +318,6 @@
           "hash": "b78678aa252ac75521ce71143fff614e",
           "masa": "02/01 07:20 AM",
           "masa_iso": "2027-01-02T07:20:53.687786+08:00"
-        },
-        {
-          "hash": "41169840c052a37c2e43cc835b082a6c",
-          "masa": "02/01 07:15 AM",
-          "masa_iso": "2027-01-02T07:15:44.845566+08:00"
         }
       ],
       "analisis": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "7778c02b04db6094481d9992b7467c83",
-      "masa_iso": "2027-01-02T07:45:38.691638+08:00",
+      "hash": "a9a6c2c8a52f4c9cac239de441afbb5d",
+      "masa_iso": "2027-01-02T07:50:44.989212+08:00",
       "sejarah": [
+        {
+          "hash": "a9a6c2c8a52f4c9cac239de441afbb5d",
+          "masa": "02/01 07:50 AM",
+          "masa_iso": "2027-01-02T07:50:44.989212+08:00"
+        },
         {
           "hash": "7778c02b04db6094481d9992b7467c83",
           "masa": "02/01 07:45 AM",
@@ -350,11 +355,6 @@
           "hash": "77d2b410edc542cfdf803f4fbf822a94",
           "masa": "02/01 07:25 AM",
           "masa_iso": "2027-01-02T07:25:39.622518+08:00"
-        },
-        {
-          "hash": "e0100c4628bdd5cbba9eaef09eb5274a",
-          "masa": "02/01 07:20 AM",
-          "masa_iso": "2027-01-02T07:20:53.687786+08:00"
         }
       ],
       "analisis": {
