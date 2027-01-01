@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "02/01/2027 05:50:44",
-  "dikemaskini_iso": "2027-01-02T05:50:44.039767+08:00",
+  "dikemaskini_pada": "02/01/2027 05:55:47",
+  "dikemaskini_iso": "2027-01-02T05:55:47.263016+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "00688be56d4b96044ecc9a12c5b3647d",
-      "masa_iso": "2027-01-02T05:50:44.039767+08:00",
+      "hash": "25606a2e6387141a4227213de5df52b5",
+      "masa_iso": "2027-01-02T05:55:47.263016+08:00",
       "sejarah": [
+        {
+          "hash": "25606a2e6387141a4227213de5df52b5",
+          "masa": "02/01 05:55 AM",
+          "masa_iso": "2027-01-02T05:55:47.263016+08:00"
+        },
         {
           "hash": "00688be56d4b96044ecc9a12c5b3647d",
           "masa": "02/01 05:50 AM",
@@ -276,24 +281,24 @@
           "hash": "a6471ed2bed50eceba0af16a61b85af3",
           "masa": "02/01 05:35 AM",
           "masa_iso": "2027-01-02T05:35:36.179991+08:00"
-        },
-        {
-          "hash": "37407b0b14c7a310f3d2c912f9c29c2b",
-          "masa": "02/01 05:30 AM",
-          "masa_iso": "2027-01-02T05:30:45.748382+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kekal tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "4cc5cfb8f0812c22959c8d95e2347f65",
-      "masa_iso": "2027-01-02T05:50:44.039767+08:00",
+      "hash": "cfa4c330d3fbc702da7d9c73ad6b7f8d",
+      "masa_iso": "2027-01-02T05:55:47.263016+08:00",
       "sejarah": [
+        {
+          "hash": "cfa4c330d3fbc702da7d9c73ad6b7f8d",
+          "masa": "02/01 05:55 AM",
+          "masa_iso": "2027-01-02T05:55:47.263016+08:00"
+        },
         {
           "hash": "4cc5cfb8f0812c22959c8d95e2347f65",
           "masa": "02/01 05:50 AM",
@@ -313,24 +318,24 @@
           "hash": "7486bd0bd76b5f5bb7503c14db2ba4ee",
           "masa": "02/01 05:35 AM",
           "masa_iso": "2027-01-02T05:35:36.179991+08:00"
-        },
-        {
-          "hash": "918a6da9d6c5de7be6574eda9b0728ea",
-          "masa": "02/01 05:30 AM",
-          "masa_iso": "2027-01-02T05:30:45.748382+08:00"
         }
       ],
       "analisis": {
-        "status": "Ralat API Gemini",
-        "warna": "#f59e0b",
-        "nota": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai kekal tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "93e7201fc7d20915d77753a5cb90f42b",
-      "masa_iso": "2027-01-02T05:50:44.039767+08:00",
+      "hash": "70271203de5f2afd2f686ef53ef01640",
+      "masa_iso": "2027-01-02T05:55:47.263016+08:00",
       "sejarah": [
+        {
+          "hash": "70271203de5f2afd2f686ef53ef01640",
+          "masa": "02/01 05:55 AM",
+          "masa_iso": "2027-01-02T05:55:47.263016+08:00"
+        },
         {
           "hash": "93e7201fc7d20915d77753a5cb90f42b",
           "masa": "02/01 05:50 AM",
@@ -350,17 +355,12 @@
           "hash": "34466f2a65ccb8673ade96b8823bbfd7",
           "masa": "02/01 05:35 AM",
           "masa_iso": "2027-01-02T05:35:36.179991+08:00"
-        },
-        {
-          "hash": "eec3e7e9597b133edd43e51a7c47347d",
-          "masa": "02/01 05:30 AM",
-          "masa_iso": "2027-01-02T05:30:45.748382+08:00"
         }
       ],
       "analisis": {
-        "status": "▬ Air Stabil (AI Vision)",
-        "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "status": "Ralat API Gemini",
+        "warna": "#f59e0b",
+        "nota": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
       }
     }
   }
