@@ -1,6 +1,6 @@
 {
-  "dikemaskini_pada": "02/01/2027 21:05:35",
-  "dikemaskini_iso": "2027-01-02T21:05:35.278132+08:00",
+  "dikemaskini_pada": "02/01/2027 21:10:57",
+  "dikemaskini_iso": "2027-01-02T21:10:57.482417+08:00",
   "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
@@ -239,24 +239,29 @@
   ],
   "status_rumah": {
     "tarikh": "2027-01-02",
-    "sedang_hujan": true,
+    "sedang_hujan": false,
     "pernah_hujan": true,
     "mula_teks": "08:55 PM",
     "mula_iso": "2027-01-02T20:55:46.927844+08:00",
-    "tamat_teks": "Sedang Hujan",
-    "tamat_iso": "",
-    "tempoh": "9 minit",
-    "hujan_1jam": 1.1,
-    "hujan_harian": 1.1,
+    "tamat_teks": "09:10 PM",
+    "tamat_iso": "2027-01-02T21:10:57.482417+08:00",
+    "tempoh": "15 minit",
+    "hujan_1jam": 0.0,
+    "hujan_harian": 0.0,
     "met_amaran": "",
-    "sumber": "Satelit 15m (1.13 mm)"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "72c664fde3a76ac57acba80196cce059",
-      "masa_iso": "2027-01-02T21:05:35.278132+08:00",
+      "hash": "ea0456913f98f756c296d9f2c5bb5d86",
+      "masa_iso": "2027-01-02T21:10:57.482417+08:00",
       "sejarah": [
+        {
+          "hash": "ea0456913f98f756c296d9f2c5bb5d86",
+          "masa": "02/01 09:10 PM",
+          "masa_iso": "2027-01-02T21:10:57.482417+08:00"
+        },
         {
           "hash": "72c664fde3a76ac57acba80196cce059",
           "masa": "02/01 09:05 PM",
@@ -276,11 +281,6 @@
           "hash": "18ceb43eaa02d21aa7de7814c5fc6e9d",
           "masa": "02/01 08:50 PM",
           "masa_iso": "2027-01-02T20:50:58.917907+08:00"
-        },
-        {
-          "hash": "cf03b3738e94700410cffeebcf938827",
-          "masa": "02/01 08:45 PM",
-          "masa_iso": "2027-01-02T20:45:44.759551+08:00"
         }
       ],
       "analisis": {
@@ -291,9 +291,14 @@
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "bc85970c3f9f5689b5254f2a9503cc3f",
-      "masa_iso": "2027-01-02T21:00:55.663709+08:00",
+      "hash": "303999c7bc0e252cae10a7376ab06493",
+      "masa_iso": "2027-01-02T21:10:57.482417+08:00",
       "sejarah": [
+        {
+          "hash": "303999c7bc0e252cae10a7376ab06493",
+          "masa": "02/01 09:10 PM",
+          "masa_iso": "2027-01-02T21:10:57.482417+08:00"
+        },
         {
           "hash": "bc85970c3f9f5689b5254f2a9503cc3f",
           "masa": "02/01 09:00 PM",
@@ -313,24 +318,24 @@
           "hash": "ebe61f02741b3f86991a25598bffce68",
           "masa": "02/01 08:45 PM",
           "masa_iso": "2027-01-02T20:45:44.759551+08:00"
-        },
-        {
-          "hash": "8a79523de21237d8bf14427881e731d5",
-          "masa": "02/01 08:40 PM",
-          "masa_iso": "2027-01-02T20:40:42.210462+08:00"
         }
       ],
       "analisis": {
-        "status": "Analisis AI Tertunda",
-        "warna": "#94a3b8",
-        "nota": "Akan cuba semula pusingan seterusnya"
+        "status": "▬ Air Stabil (AI Vision)",
+        "warna": "#38bdf8",
+        "nota": "Paras air sungai tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "652b74f8298e2b57b254d5e92923f97e",
-      "masa_iso": "2027-01-02T21:05:35.278132+08:00",
+      "hash": "5d74d2b062a94198cbab2a6bcf8dcfd8",
+      "masa_iso": "2027-01-02T21:10:57.482417+08:00",
       "sejarah": [
+        {
+          "hash": "5d74d2b062a94198cbab2a6bcf8dcfd8",
+          "masa": "02/01 09:10 PM",
+          "masa_iso": "2027-01-02T21:10:57.482417+08:00"
+        },
         {
           "hash": "652b74f8298e2b57b254d5e92923f97e",
           "masa": "02/01 09:05 PM",
@@ -350,11 +355,6 @@
           "hash": "68c11a4034d4183dbb120fcf1c7ebd43",
           "masa": "02/01 08:50 PM",
           "masa_iso": "2027-01-02T20:50:58.917907+08:00"
-        },
-        {
-          "hash": "172d70134ff570afc198721ce22a43b1",
-          "masa": "02/01 08:45 PM",
-          "masa_iso": "2027-01-02T20:45:44.759551+08:00"
         }
       ],
       "analisis": {
