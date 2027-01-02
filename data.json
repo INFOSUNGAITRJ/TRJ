@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "02/01/2027 19:10:40",
-  "dikemaskini_iso": "2027-01-02T19:10:40.210007+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "02/01/2027 19:15:39",
+  "dikemaskini_iso": "2027-01-02T19:15:39.371488+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.32,
-      "beza": 0.01,
-      "aras_sebelum": 21.31,
-      "masa_sebelum": "02/01/2027 18:45:00",
+      "aras": 21.31,
+      "beza": -0.01,
+      "aras_sebelum": 21.32,
+      "masa_sebelum": "02/01/2027 19:00:00",
       "masa_jps": "02/01/2027 19:00:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -22,9 +22,9 @@
       "puncak_masa": "02/01/2027 13:45:00",
       "sejarah": [
         {
-          "aras": 21.32,
+          "aras": 21.31,
           "masa_jps": "02/01/2027 19:00:00",
-          "beza": 0.01
+          "beza": 0.0
         },
         {
           "aras": 21.31,
@@ -87,7 +87,7 @@
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "02/01/2027 18:45:00",
+      "masa_jps": "02/01/2027 19:00:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -239,17 +239,17 @@
   ],
   "status_rumah": {
     "tarikh": "2027-01-02",
-    "sedang_hujan": false,
+    "sedang_hujan": true,
     "pernah_hujan": true,
-    "mula_teks": "05:30 PM",
-    "mula_iso": "2027-01-02T17:30:49.157552+08:00",
-    "tamat_teks": "06:45 PM",
-    "tamat_iso": "2027-01-02T18:45:37.649932+08:00",
-    "tempoh": "1 jam 14 minit",
-    "hujan_1jam": 0.1,
-    "hujan_harian": 0.1,
+    "mula_teks": "07:15 PM",
+    "mula_iso": "2027-01-02T19:15:39.371488+08:00",
+    "tamat_teks": "Sedang Hujan",
+    "tamat_iso": "",
+    "tempoh": "< 5 minit",
+    "hujan_1jam": 1.5,
+    "hujan_harian": 1.5,
     "met_amaran": "",
-    "sumber": "Tolok JPS + METMalaysia + Satelit"
+    "sumber": "Satelit 15m (1.53 mm)"
   },
   "cctv": {
     "cam1": {
@@ -286,14 +286,19 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai kelihatan stabil dan sama."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "a555a2289f99b3291335de3279a79791",
-      "masa_iso": "2027-01-02T19:10:40.210007+08:00",
+      "hash": "8eb2cb35bdbb3e0c1790a2e6f7dcbc16",
+      "masa_iso": "2027-01-02T19:15:39.371488+08:00",
       "sejarah": [
+        {
+          "hash": "8eb2cb35bdbb3e0c1790a2e6f7dcbc16",
+          "masa": "02/01 07:15 PM",
+          "masa_iso": "2027-01-02T19:15:39.371488+08:00"
+        },
         {
           "hash": "a555a2289f99b3291335de3279a79791",
           "masa": "02/01 07:10 PM",
@@ -313,17 +318,12 @@
           "hash": "91a59afde8ad0d46ea3af8cd72a13bab",
           "masa": "02/01 06:50 PM",
           "masa_iso": "2027-01-02T18:50:40.707901+08:00"
-        },
-        {
-          "hash": "b33b135d819f0a74ee31b62cec4b993b",
-          "masa": "02/01 06:45 PM",
-          "masa_iso": "2027-01-02T18:45:37.649932+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air tidak berubah."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     },
     "cam3": {
@@ -360,7 +360,7 @@
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan kekal stabil."
+        "nota": "Paras air sungai kelihatan tidak berubah."
       }
     }
   }
