@@ -1,19 +1,19 @@
 {
-  "dikemaskini_pada": "02/01/2027 21:55:34",
-  "dikemaskini_iso": "2027-01-02T21:55:34.124169+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
+  "dikemaskini_pada": "02/01/2027 22:00:55",
+  "dikemaskini_iso": "2027-01-02T22:00:55.061372+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (3215480)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
-      "id": "BGBK0034",
-      "nama": "KG. MELAYU SERI KUNDANG (F2)",
+      "id": "3215480",
+      "nama": "KG. MELAYU SERI KUNDANG",
       "utama": true,
-      "aras": 21.326,
-      "beza": -0.004,
-      "aras_sebelum": 21.33,
-      "masa_sebelum": "02/01/2027 21:30:00",
+      "aras": 21.33,
+      "beza": 0.004,
+      "aras_sebelum": 21.326,
+      "masa_sebelum": "02/01/2027 21:45:00",
       "masa_jps": "02/01/2027 21:45:00",
-      "normal": 21.23,
+      "normal": 20.8,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
@@ -22,9 +22,9 @@
       "puncak_masa": "02/01/2027 13:45:00",
       "sejarah": [
         {
-          "aras": 21.326,
+          "aras": 21.33,
           "masa_jps": "02/01/2027 21:45:00",
-          "beza": -0.004
+          "beza": 0.0
         },
         {
           "aras": 21.33,
@@ -87,7 +87,7 @@
       "tarikh": "2027-01-02",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "02/01/2027 21:30:00",
+      "masa_jps": "02/01/2027 21:45:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-02T00:00:58.114480+08:00",
@@ -116,11 +116,6 @@
     "aktif": []
   },
   "ramalan_cuaca": [
-    {
-      "jam": "21:00",
-      "mm": 4.5,
-      "kebarangkalian": 84
-    },
     {
       "jam": "22:00",
       "mm": 0.4,
@@ -235,6 +230,11 @@
       "jam": "20:00",
       "mm": 0.1,
       "kebarangkalian": 88
+    },
+    {
+      "jam": "21:00",
+      "mm": 0.0,
+      "kebarangkalian": 70
     }
   ],
   "status_rumah": {
@@ -254,9 +254,14 @@
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "45f221860a88183bfdc9db933925183b",
-      "masa_iso": "2027-01-02T21:50:43.676722+08:00",
+      "hash": "e643752c2092a714e1804f1f1d92c462",
+      "masa_iso": "2027-01-02T22:00:55.061372+08:00",
       "sejarah": [
+        {
+          "hash": "e643752c2092a714e1804f1f1d92c462",
+          "masa": "02/01 10:00 PM",
+          "masa_iso": "2027-01-02T22:00:55.061372+08:00"
+        },
         {
           "hash": "45f221860a88183bfdc9db933925183b",
           "masa": "02/01 09:50 PM",
@@ -276,11 +281,6 @@
           "hash": "6f72b49731a32b86fcff956f6f2f3382",
           "masa": "02/01 09:30 PM",
           "masa_iso": "2027-01-02T21:30:53.444284+08:00"
-        },
-        {
-          "hash": "b085675af453bf980d6ae688affa1f17",
-          "masa": "02/01 09:25 PM",
-          "masa_iso": "2027-01-02T21:25:35.811219+08:00"
         }
       ],
       "analisis": {
@@ -328,9 +328,14 @@
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "59fcce3483a3c62a1e0747c2116f6962",
-      "masa_iso": "2027-01-02T21:55:34.124169+08:00",
+      "hash": "f0a1608e8d30ae238697f65f0587f305",
+      "masa_iso": "2027-01-02T22:00:55.061372+08:00",
       "sejarah": [
+        {
+          "hash": "f0a1608e8d30ae238697f65f0587f305",
+          "masa": "02/01 10:00 PM",
+          "masa_iso": "2027-01-02T22:00:55.061372+08:00"
+        },
         {
           "hash": "59fcce3483a3c62a1e0747c2116f6962",
           "masa": "02/01 09:55 PM",
@@ -350,17 +355,12 @@
           "hash": "de40f6e21105f3317477df087d9a6ea0",
           "masa": "02/01 09:40 PM",
           "masa_iso": "2027-01-02T21:40:40.475791+08:00"
-        },
-        {
-          "hash": "c4b8c4126d4ca424ed21229c196f8ee0",
-          "masa": "02/01 09:35 PM",
-          "masa_iso": "2027-01-02T21:35:35.277772+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai kelihatan tidak berubah."
+        "nota": "Paras air sungai tidak berubah."
       }
     }
   }
