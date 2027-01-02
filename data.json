@@ -1,26 +1,31 @@
 {
-  "dikemaskini_pada": "03/01/2027 00:30:51",
-  "dikemaskini_iso": "2027-01-03T00:30:51.434115+08:00",
-  "sumber_aktif": "InfoBanjir JPS Selangor (Sandaran) (BGBK0034)",
+  "dikemaskini_pada": "03/01/2027 00:35:36",
+  "dikemaskini_iso": "2027-01-03T00:35:36.566280+08:00",
+  "sumber_aktif": "InfoBanjir JPS Selangor (BGBK0034)",
   "water_level": {
     "kundang_f2": {
       "key": "kundang_f2",
       "id": "BGBK0034",
       "nama": "KG. MELAYU SERI KUNDANG (F2)",
       "utama": true,
-      "aras": 21.38,
-      "beza": -0.001,
-      "aras_sebelum": 21.381,
-      "masa_sebelum": "03/01/2027 00:15:00",
-      "masa_jps": "03/01/2027 00:15",
+      "aras": 21.409,
+      "beza": 0.029,
+      "aras_sebelum": 21.38,
+      "masa_sebelum": "03/01/2027 00:15",
+      "masa_jps": "03/01/2027 00:30:00",
       "normal": 21.23,
       "alert": 22.7,
       "warning": 23.2,
       "danger": 23.7,
       "puncak_tarikh": "2027-01-03",
-      "puncak_aras": 21.381,
-      "puncak_masa": "03/01/2027 00:15:00",
+      "puncak_aras": 21.409,
+      "puncak_masa": "03/01/2027 00:30:00",
       "sejarah": [
+        {
+          "aras": 21.409,
+          "masa_jps": "03/01/2027 00:30:00",
+          "beza": 0.029
+        },
         {
           "aras": 21.38,
           "masa_jps": "03/01/2027 00:15",
@@ -40,11 +45,6 @@
           "aras": 21.351,
           "masa_jps": "02/01/2027 23:55:00",
           "beza": 0.001
-        },
-        {
-          "aras": 21.35,
-          "masa_jps": "02/01/2027 23:45:00",
-          "beza": 0.001
         }
       ]
     }
@@ -57,7 +57,7 @@
       "tarikh": "2027-01-03",
       "hujan_1jam": 0.0,
       "hujan_harian": 0.0,
-      "masa_jps": "03/01/2027 00:15:00",
+      "masa_jps": "03/01/2027 00:30:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-03T00:00:55.035478+08:00",
@@ -71,8 +71,8 @@
       "nama": "Batu Arang",
       "tarikh": "2027-01-03",
       "hujan_1jam": 0.0,
-      "hujan_harian": 17.0,
-      "masa_jps": "03/01/2027 00:00:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "03/01/2027 00:15:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-03T00:00:55.035478+08:00",
@@ -86,8 +86,8 @@
       "nama": "Kg. Melayu Sri Kundang",
       "tarikh": "2027-01-03",
       "hujan_1jam": 0.0,
-      "hujan_harian": 9.5,
-      "masa_jps": "03/01/2027 00:00:00",
+      "hujan_harian": 0.0,
+      "masa_jps": "03/01/2027 00:15:00",
       "sedang_hujan": false,
       "mula_teks": "12:00 AM",
       "mula_iso": "2027-01-03T00:00:55.035478+08:00",
@@ -247,16 +247,21 @@
     "tamat_iso": "2027-01-03T00:05:34.250205+08:00",
     "tempoh": "< 5 minit",
     "hujan_1jam": 0.0,
-    "hujan_harian": 9.5,
+    "hujan_harian": 0.0,
     "met_amaran": "",
-    "sumber": "Tolok Fizikal JPS"
+    "sumber": "Tolok JPS + METMalaysia + Satelit"
   },
   "cctv": {
     "cam1": {
       "nama": "Taman Rahmat Jaya",
-      "hash": "13a1181ca51f1cf9a3aa146198156179",
-      "masa_iso": "2027-01-03T00:30:51.434115+08:00",
+      "hash": "402edba1545052cdd7f4a2f95013cb44",
+      "masa_iso": "2027-01-03T00:35:36.566280+08:00",
       "sejarah": [
+        {
+          "hash": "402edba1545052cdd7f4a2f95013cb44",
+          "masa": "03/01 12:35 AM",
+          "masa_iso": "2027-01-03T00:35:36.566280+08:00"
+        },
         {
           "hash": "13a1181ca51f1cf9a3aa146198156179",
           "masa": "03/01 12:30 AM",
@@ -276,24 +281,24 @@
           "hash": "30f3f9aa127a03070700e7535559803e",
           "masa": "03/01 12:10 AM",
           "masa_iso": "2027-01-03T00:10:39.108220+08:00"
-        },
-        {
-          "hash": "506c006ed4af38061fb9b7548e15ca1b",
-          "masa": "03/01 12:05 AM",
-          "masa_iso": "2027-01-03T00:05:34.250205+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air sungai tidak berubah."
+        "nota": "Paras air sungai tidak menunjukkan sebarang perubahan ketara."
       }
     },
     "cam2": {
       "nama": "Kg. Melayu Sri Kundang",
-      "hash": "52941693f548fb30738472e1016e1f88",
-      "masa_iso": "2027-01-03T00:30:51.434115+08:00",
+      "hash": "70977395adf309f45a286e68b6f1f309",
+      "masa_iso": "2027-01-03T00:35:36.566280+08:00",
       "sejarah": [
+        {
+          "hash": "70977395adf309f45a286e68b6f1f309",
+          "masa": "03/01 12:35 AM",
+          "masa_iso": "2027-01-03T00:35:36.566280+08:00"
+        },
         {
           "hash": "52941693f548fb30738472e1016e1f88",
           "masa": "03/01 12:30 AM",
@@ -313,24 +318,24 @@
           "hash": "574f4fa859bd68e395f56a2d0332e65b",
           "masa": "03/01 12:16 AM",
           "masa_iso": "2027-01-03T00:16:35.043519+08:00"
-        },
-        {
-          "hash": "3968e53778c0c923e7fd790d939c16e4",
-          "masa": "03/01 12:10 AM",
-          "masa_iso": "2027-01-03T00:10:39.108220+08:00"
         }
       ],
       "analisis": {
         "status": "▬ Air Stabil (AI Vision)",
         "warna": "#38bdf8",
-        "nota": "Paras air tidak berubah."
+        "nota": "Paras air sungai kekal tidak berubah."
       }
     },
     "cam3": {
       "nama": "Jalan B27 Rawang",
-      "hash": "7e67de809d844f927e1bf812dd1fcd96",
-      "masa_iso": "2027-01-03T00:30:51.434115+08:00",
+      "hash": "de4d1ea88d0133d7c6c30eeb984b1e0b",
+      "masa_iso": "2027-01-03T00:35:36.566280+08:00",
       "sejarah": [
+        {
+          "hash": "de4d1ea88d0133d7c6c30eeb984b1e0b",
+          "masa": "03/01 12:35 AM",
+          "masa_iso": "2027-01-03T00:35:36.566280+08:00"
+        },
         {
           "hash": "7e67de809d844f927e1bf812dd1fcd96",
           "masa": "03/01 12:30 AM",
@@ -350,11 +355,6 @@
           "hash": "9bcede18a4493e2da619c7d1b0ef7241",
           "masa": "03/01 12:10 AM",
           "masa_iso": "2027-01-03T00:10:39.108220+08:00"
-        },
-        {
-          "hash": "6dccc74282666404e8e9319ba1565a48",
-          "masa": "03/01 12:00 AM",
-          "masa_iso": "2027-01-03T00:00:55.035478+08:00"
         }
       ],
       "analisis": {
